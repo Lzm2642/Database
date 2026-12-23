@@ -1,0 +1,26 @@
+{
+  "id": "Q11",
+  "started": "2026-12-15T14:37:26.693281+00:00",
+  "request_sha256": "6840b4b9ffc7367c4ce2376fadbdf32617e8b4fa809ef57746228f2b826cf5b3",
+  "version": 1,
+  "config": {
+    "endpoint": "http://127.0.0.1:18414/v1/chat/completions",
+    "model": "qwen2.5-3b-instruct-q4_k_m",
+    "temperature": 0,
+    "max_tokens": 1536,
+    "timeout_seconds": 300
+  },
+  "actual_model": "qwen2.5-3b-instruct-q4_k_m",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 40,
+    "prompt_tokens": 5672,
+    "total_tokens": 5712,
+    "prompt_tokens_details": {
+      "cached_tokens": 5649
+    }
+  },
+  "finished": "2026-12-15T14:37:30.425732+00:00",
+  "status": "received",
+  "sql_sha256": "b74f0cc3508a171ea0f551fad43015a163ad26f651334a42115e2cdefd63df8b"
+}

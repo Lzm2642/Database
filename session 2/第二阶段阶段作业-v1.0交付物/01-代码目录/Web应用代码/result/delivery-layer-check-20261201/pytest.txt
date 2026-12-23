@@ -1,0 +1,3 @@
+..................................................................       [100%]
+- generated xml file: E:\Desktop\数据库\实验\session 2\第二阶段阶段作业-v1.0交付物\01-代码目录\Web应用代码\result\delivery-layer-check-20261201\pytest.xml -
+66 passed in 82.41s (0:01:22)

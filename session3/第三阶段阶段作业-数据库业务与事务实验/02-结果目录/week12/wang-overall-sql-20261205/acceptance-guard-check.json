@@ -1,0 +1,7 @@
+{
+  "missing_required_file_rejected": true,
+  "database_accessed": false,
+  "original_file_unchanged": true,
+  "message": "第12周交付文件缺失，拒绝部分验收：restock_transaction.sql",
+  "sql_only_not_reported_as_full": true
+}

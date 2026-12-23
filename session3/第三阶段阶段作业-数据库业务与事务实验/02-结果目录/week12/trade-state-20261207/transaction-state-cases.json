@@ -1,0 +1,47 @@
+{
+  "tests": [
+    {
+      "classname": "tests.test_order_trade_state",
+      "name": "test_committed_trade_can_be_revoked_while_production_stays_queued[clerk]",
+      "time": "1.447"
+    },
+    {
+      "classname": "tests.test_order_trade_state",
+      "name": "test_committed_trade_can_be_revoked_while_production_stays_queued[customer]",
+      "time": "1.385"
+    },
+    {
+      "classname": "tests.test_order_trade_state",
+      "name": "test_staff_and_customer_pages_separate_trade_from_production",
+      "time": "1.725"
+    },
+    {
+      "classname": "tests.test_order_trade_state",
+      "name": "test_revocation_never_restores_consumed_or_inconsistent_orders[started]",
+      "time": "1.156"
+    },
+    {
+      "classname": "tests.test_order_trade_state",
+      "name": "test_revocation_never_restores_consumed_or_inconsistent_orders[finished]",
+      "time": "1.333"
+    },
+    {
+      "classname": "tests.test_order_trade_state",
+      "name": "test_revocation_never_restores_consumed_or_inconsistent_orders[inconsistent_finish]",
+      "time": "1.244"
+    },
+    {
+      "classname": "tests.test_order_trade_state",
+      "name": "test_cancel_and_start_race_allows_only_one_operation",
+      "time": "0.980"
+    },
+    {
+      "classname": "tests.test_order_trade_state",
+      "name": "test_existing_queue_threshold_is_still_enforced",
+      "time": "1.337"
+    }
+  ],
+  "new_test_count": 8,
+  "total_passed": 369,
+  "full_validation_passed": true
+}

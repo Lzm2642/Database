@@ -1,0 +1,35 @@
+【已废弃·历史留档】本文是乙版（order_type / platform_id / delivery_platform）的接口说明，最终未采用；
+定版接口以 week3/第三周分工方案.md 与 week3/README.md 为准，两版差异见 week3/两版设计差异说明.md。
+请勿按本文执行或引用。
+
+【组员B → 组员C 接口说明】2026-09-30
+
+一、我（组员B）交付了什么
+- 03_create_business_tables.sql：12 张业务表
+- 04_add_constraints.sql：25 个外键 + 4 条业务约束
+- 详细说明见 B模块说明.md
+
+二、C 插数据必须遵守的约定（重要，逐条看）
+1. 订单来源映射：第二周样例的"到店/自提"填 order_type='STORE'，"外卖"填 'DELIVERY'；
+   外卖平台用 platform_id：美团外卖=1、饿了么=2（建议用名称查 delivery_platform 表拿 id，别写死）。
+2. 会员缺口：A 只插了张三(1)、李四(2)。第二周样例订单用到了王五、赵六，
+   需要你在 05 脚本里补插这两名会员。
+3. 金额自洽：order_item.unit_price 填含规格加价的快照价；
+   orders.amount = 各明细 quantity × unit_price 之和。
+4. 库存流水符号（有 CHECK 约束强制）：inventory_log 的
+   入库/恢复为正、出库/预扣/报损为负、盘点调整可正可负；
+   material_id 引用 inventory 表，所以先插 inventory 再插 inventory_log。
+5. 取消订单：付款失败 → payment_method/pay_time 留空；
+   付款后取消 → 填 cancel_reason/cancel_time/refund_amount。
+6. 专属字段：platform_order_no、delivery_status 只在外卖单填；
+   pickup_no（取餐号）只填到店单。
+7. 执行环境：SSMS 里执行没有任何限制。如果改用 sqlcmd 执行 05 脚本，
+   请在脚本开头加一行：SET QUOTED_IDENTIFIER ON;
+   （orders 表上有过滤唯一索引，SSMS 之外的客户端默认选项不满足要求）
+
+三、统一执行顺序
+01 → 02 → 03 → 04 → 05 → 06，最后用 07_full_setup.sql 整合
+
+四、我建的 12 张表清单（供你 05/06 引用）
+spec、option、product_spec_price、recipe、inventory、material_batch、
+orders、order_item、restock_request、restock_record、inventory_log、loss_record

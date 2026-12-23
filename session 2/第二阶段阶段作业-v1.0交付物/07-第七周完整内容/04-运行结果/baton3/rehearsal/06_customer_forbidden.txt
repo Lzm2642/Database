@@ -1,0 +1,7 @@
+=== 06 顾客越权与 CSRF ===
+GET /orders -> 403
+HTTP/1.1 403 FORBIDDEN
+Content-Type: application/json
+Vary: Cookie
+
+{"data":null,"error":{"code":"E2002","message":"页面已过期，请刷新后重试"},"ok":false,"request_id":"2547be2bdf304a2fa1a8cb311aedbcab"}

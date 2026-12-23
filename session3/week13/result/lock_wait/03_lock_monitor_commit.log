@@ -1,0 +1,3 @@
+session_id|blocking_session_id|wait_type|wait_time|wait_resource
+----------|-------------------|---------|---------|-------------
+52|51|LCK_M_X|1006|KEY: 6:72057594047299584 (61a06abd401c)

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}库存 · 喜茶门店管理系统{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>库存</h1>
+    <p class="muted">共 {{ rows|length }} 条 · 当前可用库存不含过期、尚未入库或状态不可用的批次；库存预警线预警按可用量计算。点击原料编码可查看详情。</p>
+  </div>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>原料编码</th>
+        <th>原料名称</th>
+        <th>单位</th>
+        <th>当前可用库存</th>
+        <th>库存预警线</th>
+        <th>补货缺口</th>
+        <th>状态</th>
+        <th>库位</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+        <tr>
+          <td><a href="{{ url_for('inventory.detail',material_id=row.material_id) }}">{{ row.material_code }}</a></td>
+          <td>{{ row.material_name }}</td>
+          <td>{{ row.unit }}</td>
+          <td>{{ row.available_quantity }}</td>
+          <td>{{ row.safety_stock }}</td>
+          <td>{{ row.gap }}</td>
+          <td>
+            <span class="pill {{ 'off' if row.stock_status == '缺货' else 'warn' if row.stock_status in ('预警','未设阈值','待核对') else 'on' }}">{{ row.stock_status }}</span>
+          </td>
+          <td>{{ row.storage_location or '—' }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

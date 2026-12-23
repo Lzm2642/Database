@@ -1,0 +1,2285 @@
+{
+  "passed": true,
+  "output": "session3\\week13\\result\\isolation\\run-653c8fb1",
+  "database": "HeyTeaStoreDB_W2Test_3adee5a39837",
+  "metadata": {
+    "version": "Microsoft SQL Server 2025 (RTM) - 17.0.1000.7 (X64) \n\tOct 21 2025 12:05:57 \n\tCopyright (C) 2025 Microsoft Corporation\n\tExpress Edition (64-bit) on Windows 10 Home China 10.0 <X64> (Build 22631: ) (Hypervisor)\n",
+    "database_name": "HeyTeaStoreDB_W2Test_3adee5a39837",
+    "rcsi": false
+  },
+  "A_spid": 51,
+  "B_spid": 53,
+  "monitor_spid": 55,
+  "final_sessions": [
+    {
+      "session_id": 51,
+      "open_transactions": 0,
+      "lock_timeout": -1,
+      "transaction_isolation_level": 2
+    },
+    {
+      "session_id": 53,
+      "open_transactions": 0,
+      "lock_timeout": -1,
+      "transaction_isolation_level": 2
+    }
+  ],
+  "cases": [
+    {
+      "case": "dirty_read",
+      "first": "15.00",
+      "after_rollback": "10.00",
+      "six_business_tables_restored": true
+    },
+    {
+      "case": "read_committed",
+      "wait_observed": true,
+      "read": "10.00"
+    },
+    {
+      "case": "rc_lock_hint",
+      "wait_observed": true,
+      "read": "10.00"
+    },
+    {
+      "case": "nonrepeatable_read",
+      "first": "10.00",
+      "second": "15.00"
+    },
+    {
+      "case": "repeatable_read",
+      "first": "10.00",
+      "second": "10.00",
+      "B_wait_observed": true,
+      "after_B_commit": "15.00"
+    }
+  ],
+  "rcsi_unchanged": true,
+  "database_deleted": true,
+  "events": [
+    {
+      "step": "initial sessions",
+      "utc": "2026-12-06T07:35:33.287639+00:00",
+      "data": [
+        {
+          "session_id": 51,
+          "transaction_isolation_level": 2
+        },
+        {
+          "session_id": 53,
+          "transaction_isolation_level": 2
+        }
+      ]
+    },
+    {
+      "step": "reset P10 Q8 and batch consistency",
+      "utc": "2026-12-06T07:35:33.327400+00:00",
+      "data": [
+        {
+          "material_id": 2,
+          "quantity": "10.00",
+          "batch_remaining": "10.00"
+        },
+        {
+          "material_id": 3,
+          "quantity": "8.00",
+          "batch_remaining": "8.00"
+        }
+      ]
+    },
+    {
+      "step": "reset approved request",
+      "utc": "2026-12-06T07:35:33.334105+00:00",
+      "data": [
+        {
+          "request_id": 17,
+          "material_id": 2,
+          "quantity": "5.00",
+          "status": "已通过",
+          "received_time": null,
+          "record_count": 0
+        }
+      ]
+    },
+    {
+      "step": "dirty A1 start",
+      "utc": "2026-12-06T07:35:33.341093+00:00",
+      "data": null
+    },
+    {
+      "step": "dirty A1 completed",
+      "utc": "2026-12-06T07:35:33.346847+00:00",
+      "data": [
+        [
+          {
+            "A_SPID": 51,
+            "db_name": "HeyTeaStoreDB_W2Test_3adee5a39837",
+            "step_time": "2026-12-06T07:35:33.3450973Z"
+          }
+        ],
+        [
+          {
+            "request_id": 17,
+            "material_id": 2,
+            "batch_id": 33,
+            "record_id": 12,
+            "quantity": "5.00",
+            "already_received": false
+          }
+        ],
+        [
+          {
+            "step": "A1 未提交",
+            "quantity": "15.00",
+            "open_transactions": 1
+          }
+        ]
+      ]
+    },
+    {
+      "step": "dirty B1 start",
+      "utc": "2026-12-06T07:35:33.346857+00:00",
+      "data": null
+    },
+    {
+      "step": "dirty B1 completed",
+      "utc": "2026-12-06T07:35:33.348247+00:00",
+      "data": [
+        [
+          {
+            "B_SPID": 53,
+            "quantity": "15.00",
+            "step_time": "2026-12-06T07:35:33.3470981Z"
+          }
+        ]
+      ]
+    },
+    {
+      "step": "dirty A2 rollback start",
+      "utc": "2026-12-06T07:35:33.348262+00:00",
+      "data": null
+    },
+    {
+      "step": "dirty A2 rollback completed",
+      "utc": "2026-12-06T07:35:33.349956+00:00",
+      "data": [
+        [
+          {
+            "step": "A2 回滚",
+            "quantity": "10.00",
+            "open_transactions": 0
+          }
+        ]
+      ]
+    },
+    {
+      "step": "dirty B2 start",
+      "utc": "2026-12-06T07:35:33.349962+00:00",
+      "data": null
+    },
+    {
+      "step": "dirty B2 completed",
+      "utc": "2026-12-06T07:35:33.351490+00:00",
+      "data": [
+        [
+          {
+            "step": "B2 回滚后",
+            "quantity": "10.00"
+          }
+        ],
+        [
+          {
+            "open_transactions": 0
+          }
+        ]
+      ]
+    },
+    {
+      "step": "rollback restores request/batch/log/audit",
+      "utc": "2026-12-06T07:35:33.354606+00:00",
+      "data": [
+        {
+          "request_id": 17,
+          "material_id": 2,
+          "quantity": "5.00",
+          "status": "已通过",
+          "received_time": null,
+          "record_count": 0
+        }
+      ]
+    },
+    {
+      "step": "reset P10 Q8 and batch consistency",
+      "utc": "2026-12-06T07:35:33.382662+00:00",
+      "data": [
+        {
+          "material_id": 2,
+          "quantity": "10.00",
+          "batch_remaining": "10.00"
+        },
+        {
+          "material_id": 3,
+          "quantity": "8.00",
+          "batch_remaining": "8.00"
+        }
+      ]
+    },
+    {
+      "step": "reset approved request",
+      "utc": "2026-12-06T07:35:33.382999+00:00",
+      "data": [
+        {
+          "request_id": 18,
+          "material_id": 2,
+          "quantity": "5.00",
+          "status": "已通过",
+          "received_time": null,
+          "record_count": 0
+        }
+      ]
+    },
+    {
+      "step": "RC A1 uncommitted receipt start",
+      "utc": "2026-12-06T07:35:33.383007+00:00",
+      "data": null
+    },
+    {
+      "step": "RC A1 uncommitted receipt completed",
+      "utc": "2026-12-06T07:35:33.386222+00:00",
+      "data": [
+        [
+          {
+            "A_SPID": 51,
+            "db_name": "HeyTeaStoreDB_W2Test_3adee5a39837",
+            "step_time": "2026-12-06T07:35:33.3847777Z"
+          }
+        ],
+        [
+          {
+            "request_id": 18,
+            "material_id": 2,
+            "batch_id": 34,
+            "record_id": 13,
+            "quantity": "5.00",
+            "already_received": false
+          }
+        ],
+        [
+          {
+            "step": "A1 未提交",
+            "quantity": "15.00",
+            "open_transactions": 1
+          }
+        ]
+      ]
+    },
+    {
+      "step": "RC B3 native read start",
+      "utc": "2026-12-06T07:35:33.386498+00:00",
+      "data": null
+    },
+    {
+      "step": "blocking evidence",
+      "utc": "2026-12-06T07:35:33.560228+00:00",
+      "data": {
+        "requests": [
+          {
+            "session_id": 53,
+            "blocking_session_id": 51,
+            "wait_type": "LCK_M_S",
+            "wait_time": 32,
+            "wait_resource": "KEY: 5:72057594048806912 (61a06abd401c)"
+          }
+        ],
+        "locks": [
+          {
+            "request_session_id": 53,
+            "resource_type": "DATABASE",
+            "request_mode": "S",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "DATABASE",
+            "request_mode": "S",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(ffffffffffff)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(ffffffffffff)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "PAGE",
+            "request_mode": "IS",
+            "request_status": "GRANT",
+            "resource_description": "1:560                                                                                                                                                                                                                                                           ",
+            "table_name": "employee"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "PAGE",
+            "request_mode": "IS",
+            "request_status": "GRANT",
+            "resource_description": "1:632                                                                                                                                                                                                                                                           ",
+            "table_name": "inventory"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "PAGE",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "1:632                                                                                                                                                                                                                                                           ",
+            "table_name": "inventory"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "PAGE",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "1:640                                                                                                                                                                                                                                                           ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "PAGE",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "1:648                                                                                                                                                                                                                                                           ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "PAGE",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "1:656                                                                                                                                                                                                                                                           ",
+            "table_name": "restock_request"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "PAGE",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "1:664                                                                                                                                                                                                                                                           ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "PAGE",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "1:680                                                                                                                                                                                                                                                           ",
+            "table_name": "inventory_log"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(415dea877bb0)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "PAGE",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "1:888                                                                                                                                                                                                                                                           ",
+            "table_name": "inventory_audit"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "S",
+            "request_status": "GRANT",
+            "resource_description": "(98ec012aa510)                                                                                                                                                                                                                                                  ",
+            "table_name": "employee"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(98ec012aa510)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(98ec012aa510)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeX-X",
+            "request_status": "GRANT",
+            "resource_description": "(e8a66f387cfa)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(e8a66f387cfa)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(089241b7b846)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(d123aa1a66e6)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(a169c408bf0c)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(8194443284a0)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(8194443284a0)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(f1de2a205d4a)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(286fc18d83ea)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(c85bef024756)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(b81181109ebc)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(61a06abd401c)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "X",
+            "request_status": "GRANT",
+            "resource_description": "(61a06abd401c)                                                                                                                                                                                                                                                  ",
+            "table_name": "inventory"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "S",
+            "request_status": "WAIT",
+            "resource_description": "(61a06abd401c)                                                                                                                                                                                                                                                  ",
+            "table_name": "inventory"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(61a06abd401c)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(11ea04af99f6)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "OBJECT",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(6995c1f8f5b2)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeX-X",
+            "request_status": "GRANT",
+            "resource_description": "(70ed84e0d402)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "OBJECT",
+            "request_mode": "IS",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "OBJECT",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "OBJECT",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "OBJECT",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(0932b31cce2f)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(7978dd0e17c5)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(a0c936a3c965)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(a0c936a3c965)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(d08358b1108f)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(d08358b1108f)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(40fd182c0dd9)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(30b7763ed433)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "X",
+            "request_status": "GRANT",
+            "resource_description": "(e9069d930a93)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_request"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "X",
+            "request_status": "GRANT",
+            "resource_description": "(8c752d5f60d8)                                                                                                                                                                                                                                                  ",
+            "table_name": "inventory_audit"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(994cf381d379)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(b9b173bbe8d5)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(b9b173bbe8d5)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(c9fb1da9313f)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(c9fb1da9313f)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(104af604ef9f)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(600098163675)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(f07ed88b2b23)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "X",
+            "request_status": "GRANT",
+            "resource_description": "(577673c4baf9)                                                                                                                                                                                                                                                  ",
+            "table_name": "inventory_log"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(59855d342c69)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(59855d342c69)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(29cf3326f583)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "OBJECT",
+            "request_mode": "IS",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "OBJECT",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "X",
+            "request_status": "GRANT",
+            "resource_description": "(485805173424)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "OBJECT",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          }
+        ]
+      }
+    },
+    {
+      "step": "RC A2 rollback start",
+      "utc": "2026-12-06T07:35:33.560248+00:00",
+      "data": null
+    },
+    {
+      "step": "RC A2 rollback completed",
+      "utc": "2026-12-06T07:35:33.560733+00:00",
+      "data": [
+        [
+          {
+            "step": "A2 回滚",
+            "quantity": "10.00",
+            "open_transactions": 0
+          }
+        ]
+      ]
+    },
+    {
+      "step": "RC B3 native read completed",
+      "utc": "2026-12-06T07:35:33.561362+00:00",
+      "data": [
+        [
+          {
+            "step": "B3 RC",
+            "quantity": "10.00"
+          }
+        ],
+        [
+          {
+            "is_read_committed_snapshot_on": false
+          }
+        ]
+      ]
+    },
+    {
+      "step": "reset P10 Q8 and batch consistency",
+      "utc": "2026-12-06T07:35:33.588962+00:00",
+      "data": [
+        {
+          "material_id": 2,
+          "quantity": "10.00",
+          "batch_remaining": "10.00"
+        },
+        {
+          "material_id": 3,
+          "quantity": "8.00",
+          "batch_remaining": "8.00"
+        }
+      ]
+    },
+    {
+      "step": "reset approved request",
+      "utc": "2026-12-06T07:35:33.589138+00:00",
+      "data": [
+        {
+          "request_id": 19,
+          "material_id": 2,
+          "quantity": "5.00",
+          "status": "已通过",
+          "received_time": null,
+          "record_count": 0
+        }
+      ]
+    },
+    {
+      "step": "RC A1 uncommitted receipt start",
+      "utc": "2026-12-06T07:35:33.589145+00:00",
+      "data": null
+    },
+    {
+      "step": "RC A1 uncommitted receipt completed",
+      "utc": "2026-12-06T07:35:33.592437+00:00",
+      "data": [
+        [
+          {
+            "A_SPID": 51,
+            "db_name": "HeyTeaStoreDB_W2Test_3adee5a39837",
+            "step_time": "2026-12-06T07:35:33.5909604Z"
+          }
+        ],
+        [
+          {
+            "request_id": 19,
+            "material_id": 2,
+            "batch_id": 35,
+            "record_id": 14,
+            "quantity": "5.00",
+            "already_received": false
+          }
+        ],
+        [
+          {
+            "step": "A1 未提交",
+            "quantity": "15.00",
+            "open_transactions": 1
+          }
+        ]
+      ]
+    },
+    {
+      "step": "RC B4 locked read start",
+      "utc": "2026-12-06T07:35:33.592557+00:00",
+      "data": null
+    },
+    {
+      "step": "blocking evidence",
+      "utc": "2026-12-06T07:35:33.777651+00:00",
+      "data": {
+        "requests": [
+          {
+            "session_id": 53,
+            "blocking_session_id": 51,
+            "wait_type": "LCK_M_S",
+            "wait_time": 50,
+            "wait_resource": "KEY: 5:72057594048806912 (61a06abd401c)"
+          }
+        ],
+        "locks": [
+          {
+            "request_session_id": 53,
+            "resource_type": "DATABASE",
+            "request_mode": "S",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "DATABASE",
+            "request_mode": "S",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(ffffffffffff)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(ffffffffffff)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "PAGE",
+            "request_mode": "IS",
+            "request_status": "GRANT",
+            "resource_description": "1:560                                                                                                                                                                                                                                                           ",
+            "table_name": "employee"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "PAGE",
+            "request_mode": "IS",
+            "request_status": "GRANT",
+            "resource_description": "1:632                                                                                                                                                                                                                                                           ",
+            "table_name": "inventory"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "PAGE",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "1:632                                                                                                                                                                                                                                                           ",
+            "table_name": "inventory"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "PAGE",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "1:640                                                                                                                                                                                                                                                           ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "PAGE",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "1:648                                                                                                                                                                                                                                                           ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "PAGE",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "1:656                                                                                                                                                                                                                                                           ",
+            "table_name": "restock_request"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "PAGE",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "1:664                                                                                                                                                                                                                                                           ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "PAGE",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "1:680                                                                                                                                                                                                                                                           ",
+            "table_name": "inventory_log"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(415dea877bb0)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "PAGE",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "1:888                                                                                                                                                                                                                                                           ",
+            "table_name": "inventory_audit"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "S",
+            "request_status": "GRANT",
+            "resource_description": "(98ec012aa510)                                                                                                                                                                                                                                                  ",
+            "table_name": "employee"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(98ec012aa510)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(98ec012aa510)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(e8a66f387cfa)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(089241b7b846)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeX-X",
+            "request_status": "GRANT",
+            "resource_description": "(089241b7b846)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(d123aa1a66e6)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(a169c408bf0c)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(8194443284a0)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(8194443284a0)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(f1de2a205d4a)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(286fc18d83ea)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(c85bef024756)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(b81181109ebc)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "X",
+            "request_status": "GRANT",
+            "resource_description": "(1cbf8aa616a1)                                                                                                                                                                                                                                                  ",
+            "table_name": "inventory_audit"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(61a06abd401c)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "X",
+            "request_status": "GRANT",
+            "resource_description": "(61a06abd401c)                                                                                                                                                                                                                                                  ",
+            "table_name": "inventory"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "S",
+            "request_status": "WAIT",
+            "resource_description": "(61a06abd401c)                                                                                                                                                                                                                                                  ",
+            "table_name": "inventory"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(61a06abd401c)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(11ea04af99f6)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "OBJECT",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeX-X",
+            "request_status": "GRANT",
+            "resource_description": "(89a1ef77310e)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(6995c1f8f5b2)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "OBJECT",
+            "request_mode": "IS",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "OBJECT",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "OBJECT",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "OBJECT",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(0932b31cce2f)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(7978dd0e17c5)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(a0c936a3c965)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(a0c936a3c965)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(d08358b1108f)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(d08358b1108f)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(40fd182c0dd9)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(30b7763ed433)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(994cf381d379)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "X",
+            "request_status": "GRANT",
+            "resource_description": "(b7425d4b7e45)                                                                                                                                                                                                                                                  ",
+            "table_name": "inventory_log"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(b9b173bbe8d5)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(b9b173bbe8d5)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(c9fb1da9313f)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(c9fb1da9313f)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(104af604ef9f)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "X",
+            "request_status": "GRANT",
+            "resource_description": "(104af604ef9f)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_request"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(600098163675)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(f07ed88b2b23)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(59855d342c69)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(59855d342c69)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(29cf3326f583)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "OBJECT",
+            "request_mode": "IS",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "OBJECT",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "X",
+            "request_status": "GRANT",
+            "resource_description": "(485805173424)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "OBJECT",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          }
+        ]
+      }
+    },
+    {
+      "step": "RC A2 rollback start",
+      "utc": "2026-12-06T07:35:33.777682+00:00",
+      "data": null
+    },
+    {
+      "step": "RC A2 rollback completed",
+      "utc": "2026-12-06T07:35:33.778462+00:00",
+      "data": [
+        [
+          {
+            "step": "A2 回滚",
+            "quantity": "10.00",
+            "open_transactions": 0
+          }
+        ]
+      ]
+    },
+    {
+      "step": "RC B4 locked read completed",
+      "utc": "2026-12-06T07:35:33.778701+00:00",
+      "data": [
+        [
+          {
+            "step": "B4 RC加锁提示",
+            "quantity": "10.00"
+          }
+        ],
+        [
+          {
+            "open_transactions": 0
+          }
+        ]
+      ]
+    },
+    {
+      "step": "reset P10 Q8 and batch consistency",
+      "utc": "2026-12-06T07:35:33.807126+00:00",
+      "data": [
+        {
+          "material_id": 2,
+          "quantity": "10.00",
+          "batch_remaining": "10.00"
+        },
+        {
+          "material_id": 3,
+          "quantity": "8.00",
+          "batch_remaining": "8.00"
+        }
+      ]
+    },
+    {
+      "step": "reset approved request",
+      "utc": "2026-12-06T07:35:33.807512+00:00",
+      "data": [
+        {
+          "request_id": 20,
+          "material_id": 2,
+          "quantity": "5.00",
+          "status": "已通过",
+          "received_time": null,
+          "record_count": 0
+        }
+      ]
+    },
+    {
+      "step": "nonrepeatable A1 start",
+      "utc": "2026-12-06T07:35:33.807519+00:00",
+      "data": null
+    },
+    {
+      "step": "nonrepeatable A1 completed",
+      "utc": "2026-12-06T07:35:33.808735+00:00",
+      "data": [
+        [
+          {
+            "A_SPID": 51,
+            "step": "A1 RC首读",
+            "quantity": "10.00"
+          }
+        ]
+      ]
+    },
+    {
+      "step": "nonrepeatable B1 commit start",
+      "utc": "2026-12-06T07:35:33.808744+00:00",
+      "data": null
+    },
+    {
+      "step": "nonrepeatable B1 commit completed",
+      "utc": "2026-12-06T07:35:33.812802+00:00",
+      "data": [
+        [
+          {
+            "request_id": 20,
+            "material_id": 2,
+            "batch_id": 36,
+            "record_id": 15,
+            "quantity": "5.00",
+            "already_received": false
+          }
+        ],
+        [
+          {
+            "B_SPID": 53,
+            "step": "B1 已提交",
+            "quantity": "15.00",
+            "open_transactions": 0
+          }
+        ]
+      ]
+    },
+    {
+      "step": "nonrepeatable A2 commit start",
+      "utc": "2026-12-06T07:35:33.812808+00:00",
+      "data": null
+    },
+    {
+      "step": "nonrepeatable A2 commit completed",
+      "utc": "2026-12-06T07:35:33.814239+00:00",
+      "data": [
+        [
+          {
+            "step": "A2 RC二读",
+            "quantity": "15.00"
+          }
+        ],
+        [
+          {
+            "open_transactions": 0
+          }
+        ]
+      ]
+    },
+    {
+      "step": "RC committed receipt document",
+      "utc": "2026-12-06T07:35:33.814707+00:00",
+      "data": [
+        {
+          "request_id": 20,
+          "material_id": 2,
+          "quantity": "5.00",
+          "status": "已入库",
+          "received_time": "2026-12-06 15:35:33.810000",
+          "record_count": 1
+        }
+      ]
+    },
+    {
+      "step": "reset P10 Q8 and batch consistency",
+      "utc": "2026-12-06T07:35:33.843175+00:00",
+      "data": [
+        {
+          "material_id": 2,
+          "quantity": "10.00",
+          "batch_remaining": "10.00"
+        },
+        {
+          "material_id": 3,
+          "quantity": "8.00",
+          "batch_remaining": "8.00"
+        }
+      ]
+    },
+    {
+      "step": "reset approved request",
+      "utc": "2026-12-06T07:35:33.843601+00:00",
+      "data": [
+        {
+          "request_id": 21,
+          "material_id": 2,
+          "quantity": "5.00",
+          "status": "已通过",
+          "received_time": null,
+          "record_count": 0
+        }
+      ]
+    },
+    {
+      "step": "repeatable A3 start",
+      "utc": "2026-12-06T07:35:33.843614+00:00",
+      "data": null
+    },
+    {
+      "step": "repeatable A3 completed",
+      "utc": "2026-12-06T07:35:33.844442+00:00",
+      "data": [
+        [
+          {
+            "step": "A3 RR首读",
+            "quantity": "10.00"
+          }
+        ]
+      ]
+    },
+    {
+      "step": "repeatable B2 commit start",
+      "utc": "2026-12-06T07:35:33.844524+00:00",
+      "data": null
+    },
+    {
+      "step": "blocking evidence",
+      "utc": "2026-12-06T07:35:34.019917+00:00",
+      "data": {
+        "requests": [
+          {
+            "session_id": 53,
+            "blocking_session_id": 51,
+            "wait_type": "LCK_M_X",
+            "wait_time": 50,
+            "wait_resource": "KEY: 5:72057594048806912 (61a06abd401c)"
+          }
+        ],
+        "locks": [
+          {
+            "request_session_id": 53,
+            "resource_type": "DATABASE",
+            "request_mode": "S",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "DATABASE",
+            "request_mode": "S",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(ffffffffffff)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(ffffffffffff)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "PAGE",
+            "request_mode": "IS",
+            "request_status": "GRANT",
+            "resource_description": "1:560                                                                                                                                                                                                                                                           ",
+            "table_name": "employee"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "PAGE",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "1:632                                                                                                                                                                                                                                                           ",
+            "table_name": "inventory"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "PAGE",
+            "request_mode": "IS",
+            "request_status": "GRANT",
+            "resource_description": "1:632                                                                                                                                                                                                                                                           ",
+            "table_name": "inventory"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "PAGE",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "1:640                                                                                                                                                                                                                                                           ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "PAGE",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "1:648                                                                                                                                                                                                                                                           ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "PAGE",
+            "request_mode": "IU",
+            "request_status": "GRANT",
+            "resource_description": "1:656                                                                                                                                                                                                                                                           ",
+            "table_name": "restock_request"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "PAGE",
+            "request_mode": "IU",
+            "request_status": "GRANT",
+            "resource_description": "1:664                                                                                                                                                                                                                                                           ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(415dea877bb0)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "S",
+            "request_status": "GRANT",
+            "resource_description": "(98ec012aa510)                                                                                                                                                                                                                                                  ",
+            "table_name": "employee"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(98ec012aa510)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(98ec012aa510)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(e8a66f387cfa)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(089241b7b846)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "U",
+            "request_status": "GRANT",
+            "resource_description": "(d123aa1a66e6)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_request"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(d123aa1a66e6)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(a169c408bf0c)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(8194443284a0)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(8194443284a0)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(f1de2a205d4a)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(f1de2a205d4a)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(286fc18d83ea)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(c85bef024756)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(b81181109ebc)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(61a06abd401c)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "U",
+            "request_status": "GRANT",
+            "resource_description": "(61a06abd401c)                                                                                                                                                                                                                                                  ",
+            "table_name": "inventory"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "KEY",
+            "request_mode": "S",
+            "request_status": "GRANT",
+            "resource_description": "(61a06abd401c)                                                                                                                                                                                                                                                  ",
+            "table_name": "inventory"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "X",
+            "request_status": "CONVERT",
+            "resource_description": "(61a06abd401c)                                                                                                                                                                                                                                                  ",
+            "table_name": "inventory"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(61a06abd401c)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(11ea04af99f6)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "OBJECT",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(6995c1f8f5b2)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 51,
+            "resource_type": "OBJECT",
+            "request_mode": "IS",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "OBJECT",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "OBJECT",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(0932b31cce2f)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(7978dd0e17c5)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(a0c936a3c965)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(a0c936a3c965)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(d08358b1108f)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(d08358b1108f)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(40fd182c0dd9)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(30b7763ed433)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(994cf381d379)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(b9b173bbe8d5)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(b9b173bbe8d5)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(c9fb1da9313f)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(c9fb1da9313f)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(104af604ef9f)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(600098163675)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(f07ed88b2b23)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(59855d342c69)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(59855d342c69)                                                                                                                                                                                                                                                  ",
+            "table_name": "restock_record"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(29cf3326f583)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeS-U",
+            "request_status": "GRANT",
+            "resource_description": "(b184d8fe5d7b)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "OBJECT",
+            "request_mode": "IS",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "OBJECT",
+            "request_mode": "IX",
+            "request_status": "GRANT",
+            "resource_description": "                                                                                                                                                                                                                                                                ",
+            "table_name": null
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "RangeX-X",
+            "request_status": "GRANT",
+            "resource_description": "(48c8b369b877)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          },
+          {
+            "request_session_id": 53,
+            "resource_type": "KEY",
+            "request_mode": "X",
+            "request_status": "GRANT",
+            "resource_description": "(485805173424)                                                                                                                                                                                                                                                  ",
+            "table_name": "material_batch"
+          }
+        ]
+      }
+    },
+    {
+      "step": "repeatable A4 commit start",
+      "utc": "2026-12-06T07:35:34.019936+00:00",
+      "data": null
+    },
+    {
+      "step": "repeatable A4 commit completed",
+      "utc": "2026-12-06T07:35:34.021290+00:00",
+      "data": [
+        [
+          {
+            "step": "A4 RR二读",
+            "quantity": "10.00"
+          }
+        ],
+        [
+          {
+            "open_transactions": 0
+          }
+        ]
+      ]
+    },
+    {
+      "step": "repeatable B2 commit completed",
+      "utc": "2026-12-06T07:35:34.023582+00:00",
+      "data": [
+        [
+          {
+            "request_id": 21,
+            "material_id": 2,
+            "batch_id": 37,
+            "record_id": 16,
+            "quantity": "5.00",
+            "already_received": false
+          }
+        ],
+        [
+          {
+            "step": "B2 放行后",
+            "quantity": "15.00",
+            "open_transactions": 0
+          }
+        ]
+      ]
+    },
+    {
+      "step": "RR released receipt document",
+      "utc": "2026-12-06T07:35:34.024611+00:00",
+      "data": [
+        {
+          "request_id": 21,
+          "material_id": 2,
+          "quantity": "5.00",
+          "status": "已入库",
+          "received_time": "2026-12-06 15:35:33.847000",
+          "record_count": 1
+        }
+      ]
+    },
+    {
+      "step": "cleanup A start",
+      "utc": "2026-12-06T07:35:34.024852+00:00",
+      "data": null
+    },
+    {
+      "step": "cleanup A completed",
+      "utc": "2026-12-06T07:35:34.026543+00:00",
+      "data": [
+        [
+          {
+            "session_id": 51,
+            "open_transactions": 0,
+            "transaction_isolation_level": 2
+          }
+        ]
+      ]
+    },
+    {
+      "step": "cleanup B start",
+      "utc": "2026-12-06T07:35:34.027835+00:00",
+      "data": null
+    },
+    {
+      "step": "cleanup B completed",
+      "utc": "2026-12-06T07:35:34.028276+00:00",
+      "data": [
+        [
+          {
+            "session_id": 53,
+            "open_transactions": 0,
+            "transaction_isolation_level": 2
+          }
+        ]
+      ]
+    }
+  ]
+}

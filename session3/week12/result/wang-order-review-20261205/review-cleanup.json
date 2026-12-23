@@ -1,0 +1,10 @@
+{
+  "database": "HeyTeaStoreDB_W2Test_552d55218ad4",
+  "probe_rows_remaining": {
+    "orders": 0,
+    "material": 0,
+    "product": 0
+  },
+  "database_deleted": true,
+  "pytest_rerun": false
+}

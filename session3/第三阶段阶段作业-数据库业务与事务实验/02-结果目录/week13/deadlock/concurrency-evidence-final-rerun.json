@@ -1,0 +1,359 @@
+{
+  "database": "HeyTeaStoreDB_W2Test_c17c5ee46cb5",
+  "metadata": {
+    "version": "Microsoft SQL Server 2025 (RTM) - 17.0.1000.7 (X64) ",
+    "database_name": "HeyTeaStoreDB_W2Test_c17c5ee46cb5",
+    "rcsi": false
+  },
+  "A_spid": 82,
+  "B_spid": 83,
+  "deadlock": {
+    "A2": [
+      {
+        "order_id": 59,
+        "order_no": "W13-BIZ-A",
+        "status": "已完成",
+        "stock_action": "补扣库存",
+        "log_rows": 3,
+        "prehold_rows": 0
+      },
+      {
+        "step": "A1 成功提交",
+        "status": "已完成",
+        "core_qty": "3.00"
+      },
+      {
+        "open_transactions": 0
+      }
+    ],
+    "B2": [
+      {
+        "step": "B1 失败回滚",
+        "error_number": 54004,
+        "error_message": "原料库存不足，不能完成订单",
+        "xact_state": 0
+      },
+      {
+        "open_transactions": 0
+      }
+    ],
+    "errors": [
+      [
+        "B",
+        {
+          "step": "B2 收到错误（可能被当作牺牲品）",
+          "error_number": 1205,
+          "error_message": "事务(进程 ID 83)与另一个进程被死锁在 锁 资源上，并且已被选作死锁牺牲品。请重新运行该事务。",
+          "xact_state": -1,
+          "open_transactions": 1
+        }
+      ]
+    ],
+    "inventory_after_rollback": [
+      [
+        89,
+        4
+      ],
+      [
+        90,
+        9
+      ]
+    ]
+  },
+  "fixed": {
+    "A2": [
+      {
+        "step": "A2 提交",
+        "P_value": null,
+        "Q_value": "4.00",
+        "open_transactions": 0,
+        "step_seconds": 0.003
+      },
+      {
+        "step": "A2 结束后的库存",
+        "material_id": 89,
+        "quantity": "4.00",
+        "step_seconds": 0.003
+      }
+    ],
+    "B1": [
+      {
+        "B_SPID": 83,
+        "db_name": "HeyTeaStoreDB_W2Test_c17c5ee46cb5",
+        "lock_order": "material_id 升序",
+        "start_time": "2026-12-07T02:46:04.6413926Z",
+        "step_seconds": 0.015
+      },
+      {
+        "step": "B1 已按升序等到 P(90) 的排他锁（A 已提交），接着执行 B2 取 Q",
+        "P_value": "9.00",
+        "open_transactions": 1,
+        "step_seconds": 0.015
+      }
+    ],
+    "B2": [
+      {
+        "step": "B2 提交",
+        "P_value": "13.00",
+        "Q_value": "10.00",
+        "open_transactions": 0,
+        "step_seconds": 0.003
+      },
+      {
+        "step": "B2 结束后的库存",
+        "material_id": 89,
+        "quantity": "10.00",
+        "step_seconds": 0.003
+      },
+      {
+        "step": "B2 结束后的库存",
+        "material_id": 90,
+        "quantity": "13.00",
+        "step_seconds": 0.003
+      }
+    ],
+    "inventory_final": [
+      [
+        89,
+        10
+      ],
+      [
+        90,
+        13
+      ]
+    ]
+  },
+  "stock_race": {
+    "A": [
+      {
+        "order_id": 59,
+        "order_no": "W13-BIZ-A",
+        "status": "已完成",
+        "stock_action": "补扣库存",
+        "log_rows": 3,
+        "prehold_rows": 0
+      },
+      {
+        "step": "A1 成功提交",
+        "status": "已完成",
+        "core_qty": "3.00"
+      },
+      {
+        "open_transactions": 0
+      }
+    ],
+    "B": [
+      {
+        "step": "B1 失败回滚",
+        "error_number": 54004,
+        "error_message": "原料库存不足，不能完成订单",
+        "xact_state": 0
+      },
+      {
+        "open_transactions": 0
+      }
+    ],
+    "errors": [
+      {
+        "step": "B1 失败回滚",
+        "error_number": 54004,
+        "error_message": "原料库存不足，不能完成订单",
+        "xact_state": 0
+      }
+    ],
+    "core_qty": 3
+  },
+  "events": [
+    {
+      "step": "baseline reset output",
+      "utc": "2026-12-07T02:46:01.953088+00:00",
+      "data": [
+        "----------- ------------ ----------",
+        "          2         5.00 已通过       ",
+        "          3         6.00 已通过       ",
+        "open_transactions",
+        "-----------------",
+        "                0"
+      ]
+    },
+    {
+      "step": "metadata",
+      "utc": "2026-12-07T02:46:02.017156+00:00",
+      "data": {
+        "db": {
+          "version": "Microsoft SQL Server 2025 (RTM) - 17.0.1000.7 (X64) ",
+          "database_name": "HeyTeaStoreDB_W2Test_c17c5ee46cb5",
+          "rcsi": false
+        },
+        "A_spid": 82,
+        "B_spid": 83,
+        "sessions": [
+          {
+            "session_id": 82,
+            "transaction_isolation_level": 2
+          },
+          {
+            "session_id": 83,
+            "transaction_isolation_level": 2
+          }
+        ]
+      }
+    },
+    {
+      "step": "A waits B (before B2)",
+      "utc": "2026-12-07T02:46:02.037292+00:00",
+      "data": [
+        {
+          "session_id": 82,
+          "blocking_session_id": 83,
+          "wait_type": "LCK_M_X",
+          "wait_time": 0,
+          "wait_resource": "KEY: 7:72057594048806912 (9a8b5dabb681)"
+        }
+      ]
+    },
+    {
+      "step": "deadlock",
+      "utc": "2026-12-07T02:46:04.648661+00:00",
+      "data": {
+        "victim": "B",
+        "errors": [
+          [
+            "B",
+            {
+              "step": "B2 收到错误（可能被当作牺牲品）",
+              "error_number": 1205,
+              "error_message": "事务(进程 ID 83)与另一个进程被死锁在 锁 资源上，并且已被选作死锁牺牲品。请重新运行该事务。",
+              "xact_state": -1,
+              "open_transactions": 1
+            }
+          ]
+        ],
+        "inventory": [
+          [
+            89,
+            4
+          ],
+          [
+            90,
+            9
+          ]
+        ],
+        "expected": [
+          [
+            89,
+            4
+          ],
+          [
+            90,
+            9
+          ]
+        ],
+        "circular_wait_observed": true,
+        "a_waited_b_sampled": true
+      }
+    },
+    {
+      "step": "B waits A on P (fixed)",
+      "utc": "2026-12-07T02:46:04.664347+00:00",
+      "data": [
+        {
+          "session_id": 83,
+          "blocking_session_id": 82,
+          "wait_type": "LCK_M_X",
+          "wait_time": 10,
+          "wait_resource": "KEY: 7:72057594048806912 (7abf7324723d)"
+        }
+      ]
+    },
+    {
+      "step": "fixed durations",
+      "utc": "2026-12-07T02:46:04.670772+00:00",
+      "data": {
+        "b1_seconds": 0.015,
+        "a2_seconds": 0.003,
+        "b_waited_a_sampled": true,
+        "queued_evidence": true
+      }
+    },
+    {
+      "step": "fixed",
+      "utc": "2026-12-07T02:46:04.671009+00:00",
+      "data": {
+        "errors": [],
+        "inventory": [
+          [
+            89,
+            10
+          ],
+          [
+            90,
+            13
+          ]
+        ],
+        "b_waited_a_sampled": true,
+        "queued_evidence": true,
+        "duration": {
+          "b1": 0.015,
+          "a2": 0.003
+        }
+      }
+    },
+    {
+      "step": "stock race prepared",
+      "utc": "2026-12-07T02:46:04.685022+00:00",
+      "data": [
+        {
+          "step": "A0 前置数据",
+          "order_no": "W13-BIZ-A",
+          "pickup_no": "W13A",
+          "status": "排队中",
+          "product_id": 2,
+          "cups": 1,
+          "unit_price": "29.00",
+          "original_amount": "29.00",
+          "amount": "29.00",
+          "core_qty": "8.00"
+        },
+        {
+          "step": "A0 前置数据",
+          "order_no": "W13-BIZ-B",
+          "pickup_no": "W13B",
+          "status": "排队中",
+          "product_id": 2,
+          "cups": 1,
+          "unit_price": "29.00",
+          "original_amount": "29.00",
+          "amount": "29.00",
+          "core_qty": "8.00"
+        }
+      ]
+    },
+    {
+      "step": "stock race",
+      "utc": "2026-12-07T02:46:04.809331+00:00",
+      "data": {
+        "finished": 1,
+        "queued": 1,
+        "errors": [
+          {
+            "step": "B1 失败回滚",
+            "error_number": 54004,
+            "error_message": "原料库存不足，不能完成订单",
+            "xact_state": 0
+          }
+        ],
+        "core_qty": 3
+      }
+    },
+    {
+      "step": "stock race recycled",
+      "utc": "2026-12-07T02:46:04.847004+00:00",
+      "data": {
+        "P": 10,
+        "Q": 8,
+        "biz_orders_removed": 2
+      }
+    }
+  ]
+}

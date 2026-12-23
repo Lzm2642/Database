@@ -1,0 +1,15 @@
+2026-10-28 第二棒准备复查验证
+正常预期清单：6个用例离线核算通过，exit_code=0
+PASS 错误预期被拒绝：基线金额错误；exit_code=1
+PASS 错误预期被拒绝：遗漏原料库存预期；exit_code=1
+PASS 错误预期被拒绝：批次金额错误；exit_code=1
+PASS 错误预期被拒绝：恢复流水条数错误；exit_code=1
+PASS 错误预期被拒绝：先到期先出分配错误；exit_code=1
+PASS 错误预期被拒绝：不足用例实际充足；exit_code=1
+PASS 错误预期被拒绝：不足用例需求错误；exit_code=1
+PASS 错误预期被拒绝：并发失败数量错误；exit_code=1
+PASS 错误预期被拒绝：并发记录增量错误；exit_code=1
+PASS 错误预期被拒绝：未知用例被忽略；exit_code=1
+PASS 合成用例重排后仍能完整核算；exit_code=0
+Python语法、现有Markdown链接、SQL BOM+CRLF检查通过
+以上为准备工具验证；应用下单/取消/并发、测试库初始化与夹具写入仍未执行。

@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block title %}{{ '自助点单' if customer else '店员下单' }} · 喜茶门店管理系统{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{{ '自助点单' if customer else '店员下单' }}</h1>
+<p class="muted">可选中杯、大杯与加料。每杯每种加料限一份，金额以提交结果为准。</p></div></div>
+<form class="card" method="post" action="{{ url_for('order.create') }}" id="order-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div id="cart"></div>
+  <button class="btn ghost" type="button" id="add-line">添加商品</button>
+  <p class="muted" id="estimate" aria-live="polite"></p>
+  {% if not customer %}
+  <div class="field"><label>会员ID（散客留空）<input name="member_id" type="number" min="1"></label></div>
+  <div class="field"><label>来源<select name="source" id="source"><option>到店</option><option>外卖</option></select></label></div>
+  <div id="delivery" hidden><div class="field"><label>平台<select name="platform"><option>美团</option><option>饿了么</option></select></label></div>
+  <div class="field"><label>平台订单号<input name="platform_order_no" maxlength="40"></label></div></div>
+  {% endif %}
+  <div class="field"><label>支付方式（课程模拟）<select name="payment_method"><option>微信</option><option>支付宝</option><option>现金</option></select></label></div>
+  <div class="field"><label>备注<input name="remark" maxlength="100"></label></div>
+  <button class="btn" type="submit" id="submit-order">确认下单</button>
+  <p class="muted">提交后保留商品与价格快照；需要更换商品或数量，请联系店员按规则取消后重新下单。</p>
+</form>
+<template id="line-template">
+  <div class="cart-line" style="margin-bottom:16px;padding:16px;border:1px solid #e4eae7;border-radius:12px">
+    <div class="filters" style="align-items:end">
+    <div class="field"><label>商品<select name="product_id" required>{% for p in products %}<option value="{{ p.product_id }}" data-price="{{ p.price }}">{{ p.product_name }} · ¥{{ p.price }}</option>{% endfor %}</select></label></div>
+    <div class="field"><label>数量<input name="quantity" type="number" value="1" min="1" max="1000" required></label></div>
+    <div class="field"><label>杯型<select data-field="cup">{% for o in options if o.spec_name == '杯型' %}<option value="{{ o.option_id }}" data-adjust="{{ o.price_adjust }}">{{ o.option_name }}</option>{% endfor %}</select></label></div>
+    {% for field,spec,default in [('temperature_option_id','温度','正常冰'),('sweetness_option_id','甜度','全糖')] %}
+    <div class="field"><label>{{ spec }}<select name="{{ field }}">{% for o in options if o.spec_name == spec %}<option value="{{ o.option_id }}" data-adjust="{{ o.price_adjust }}" {{ 'selected' if o.option_name == default else '' }}>{{ o.option_name }}</option>{% endfor %}</select></label></div>
+    {% endfor %}
+    <button type="button" class="btn ghost remove-line">移除</button>
+    </div>
+    <fieldset style="border:0;margin:12px 0 0;padding:0"><legend>每杯加料（可多选，每种一份）</legend>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">{% for o in options if o.spec_name == '加料' %}
+    <label style="display:inline-flex;align-items:center;gap:6px"><input style="width:auto" type="checkbox" data-field="addon" value="{{ o.option_id }}" data-adjust="{{ o.price_adjust }}">{{ o.option_name }} <span class="muted" data-addon-price>+¥{{ o.price_adjust }}</span></label>
+    {% endfor %}</div></fieldset>
+  </div>
+</template>
+<script>
+const cart = document.getElementById('cart');
+const overrides = new Map({{ price_overrides|tojson }}.map(row => [String(row.product_id)+':'+String(row.option_id), Math.round(Number(row.price_adjust)*100)]));
+function renumber() {
+  [...cart.children].forEach((line,index) => {
+    line.querySelector('[data-field=cup]').name = 'cup_option_id_'+index;
+    line.querySelectorAll('[data-field=addon]').forEach(input => input.name = 'addon_option_ids_'+index);
+  });
+}
+function estimate() {
+  let cents = 0;
+  cart.querySelectorAll('.cart-line').forEach(line => {
+    const selected = line.querySelector('[name=product_id]').selectedOptions[0];
+    const count = Number(line.querySelector('[name=quantity]').value);
+    if (selected && Number.isFinite(count)) {
+      line.querySelectorAll('[data-field=addon]').forEach(option => {
+        const key = selected.value+':'+option.value;
+        const price = overrides.has(key) ? overrides.get(key) : Math.round(Number(option.dataset.adjust)*100);
+        option.closest('label').querySelector('[data-addon-price]').textContent = '+¥'+(price/100).toFixed(2);
+      });
+      let unit = Math.round(Number(selected.dataset.price)*100);
+      const chosen = [...line.querySelectorAll('select')].filter(select => select.name !== 'product_id').map(select => select.selectedOptions[0]);
+      chosen.push(...line.querySelectorAll('[data-field=addon]:checked'));
+      chosen.filter(Boolean).forEach(option => {
+        const key = selected.value+':'+option.value;
+        unit += overrides.has(key) ? overrides.get(key) : Math.round(Number(option.dataset.adjust)*100);
+      });
+      cents += unit*count;
+    }
+  });
+  document.getElementById('estimate').textContent = '预估金额：¥' + (cents/100).toFixed(2);
+  document.getElementById('submit-order').disabled = cart.children.length === 0;
+}
+document.getElementById('add-line').onclick = () => { if(cart.children.length<50) {cart.append(document.getElementById('line-template').content.cloneNode(true));renumber();estimate();} };
+cart.addEventListener('click', e => {if(e.target.classList.contains('remove-line')) {e.target.closest('.cart-line').remove();renumber();estimate();}});
+cart.addEventListener('input', estimate);
+document.getElementById('add-line').click();
+const source = document.getElementById('source');
+if(source) source.onchange = () => document.getElementById('delivery').hidden = source.value !== '外卖';
+document.getElementById('order-form').addEventListener('submit', () => document.getElementById('submit-order').disabled = true);
+window.addEventListener('pageshow',estimate);
+</script>
+{% endblock %}

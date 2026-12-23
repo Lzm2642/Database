@@ -1,0 +1,2 @@
+# Keep generated CSV bytes stable across Windows and Linux checkouts.
+data/history_*.csv -text

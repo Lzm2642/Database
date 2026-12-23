@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}商品 · 喜茶门店管理系统{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>商品</h1>
+    <p class="muted">共 {{ products|length }} 条{% if current_keyword %}，关键字「{{ current_keyword }}」{% endif %}</p>
+  </div>
+  {% if current_user.role == 'manager' %}
+    <a class="btn" href="{{ url_for('product.new') }}">新增商品</a>
+  {% endif %}
+</div>
+
+<form class="filters" method="get" action="{{ url_for('product.index') }}">
+  <div class="field">
+    <label for="keyword">关键字</label>
+    <input id="keyword" name="keyword" value="{{ current_keyword }}" placeholder="编码 / 名称 / 描述">
+  </div>
+  <div class="field">
+    <label for="category_id">分类</label>
+    <select id="category_id" name="category_id">
+      <option value="">全部分类</option>
+      {% for category in categories %}
+        <option value="{{ category.category_id }}" {% if current_category == category.category_id %}selected{% endif %}>
+          {{ category.category_name }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <label for="status">状态</label>
+    <select id="status" name="status">
+      <option value="">全部状态</option>
+      {% for status in statuses %}
+        <option value="{{ status }}" {% if current_status == status %}selected{% endif %}>{{ status }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <button class="btn" type="submit">筛选</button>
+  </div>
+  <div class="field">
+    <a class="btn ghost" href="{{ url_for('product.index') }}">重置</a>
+  </div>
+</form>
+
+{% if products %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>编码</th>
+          <th>名称</th>
+          <th>分类</th>
+          <th>价格</th>
+          <th>状态</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for product in products %}
+          <tr>
+            <td>{{ product.product_code }}</td>
+            <td><a href="{{ url_for('product.detail', product_id=product.product_id) }}">{{ product.product_name }}</a></td>
+            <td>{{ product.category_name }}</td>
+            <td>{{ product.price }}</td>
+            <td>
+              <span class="pill {{ 'on' if product.status == '在售' else 'off' }}">{{ product.status }}</span>
+            </td>
+            <td>
+              <a class="btn ghost small" href="{{ url_for('product.detail', product_id=product.product_id) }}">详情</a>
+              {% if current_user.role == 'manager' %}
+                <a class="btn ghost small" href="{{ url_for('product.edit', product_id=product.product_id) }}">编辑</a>
+                <form method="post" action="{{ url_for('product.change_status', product_id=product.product_id) }}" style="display:inline;"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button class="btn small {{ 'danger' if product.status == '在售' else '' }}" type="submit">
+                    {{ '下架' if product.status == '在售' else '上架' }}
+                  </button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="card">
+    <p class="muted">没有符合条件的商品。</p>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "output": "session3\\week13\\result\\isolation\\run-18c0b8d7",
+  "database": "HeyTeaStoreDB_W2Test_0787b2bd498b",
+  "metadata": {
+    "version": "Microsoft SQL Server 2025 (RTM) - 17.0.1000.7 (X64) \n\tOct 21 2025 12:05:57 \n\tCopyright (C) 2025 Microsoft Corporation\n\tExpress Edition (64-bit) on Windows 10 Home China 10.0 <X64> (Build 22631: ) (Hypervisor)\n",
+    "database_name": "HeyTeaStoreDB_W2Test_0787b2bd498b",
+    "rcsi": false
+  },
+  "A_spid": 72,
+  "B_spid": 77,
+  "monitor_spid": 102,
+  "final_sessions": [
+    {
+      "session_id": 72,
+      "open_transactions": 0,
+      "lock_timeout": -1,
+      "transaction_isolation_level": 2
+    },
+    {
+      "session_id": 77,
+      "open_transactions": 0,
+      "lock_timeout": -1,
+      "transaction_isolation_level": 2
+    }
+  ],
+  "cases": [
+    {
+      "case": "dirty_read",
+      "first": "15.00",
+      "after_rollback": "10.00",
+      "six_business_tables_restored": true
+    },
+    {
+      "case": "read_committed",
+      "wait_observed": true,
+      "read": "10.00"
+    },
+    {
+      "case": "rc_lock_hint",
+      "wait_observed": true,
+      "read": "10.00"
+    },
+    {
+      "case": "nonrepeatable_read",
+      "first": "10.00",
+      "second": "15.00"
+    },
+    {
+      "case": "repeatable_read",
+      "first": "10.00",
+      "second": "10.00",
+      "B_wait_observed": true,
+      "after_B_commit": "15.00"
+    }
+  ],
+  "rcsi_unchanged": true,
+  "database_deleted": true
+}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}{{ product.product_name }} · 商品详情{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ product.product_name }}</h1>
+    <p class="muted">{{ product.product_code }} · {{ product.category_name }}</p>
+  </div>
+  <div class="form-actions" style="margin-top:0;">
+    <a class="btn ghost" href="{{ url_for('product.index') }}">返回列表</a>
+    {% if current_user.role == 'manager' %}
+      <a class="btn" href="{{ url_for('product.edit', product_id=product.product_id) }}">编辑</a>
+      <form method="post" action="{{ url_for('product.change_status', product_id=product.product_id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn {{ 'danger' if product.status == '在售' else '' }}" type="submit">
+          {{ '下架' if product.status == '在售' else '上架' }}
+        </button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+
+<section class="card">
+  <dl class="detail-grid">
+    <div><dt>商品编码</dt><dd>{{ product.product_code }}</dd></div>
+    <div><dt>商品名称</dt><dd>{{ product.product_name }}</dd></div>
+    <div><dt>分类</dt><dd>{{ product.category_name }}</dd></div>
+    <div><dt>基础价格</dt><dd>{{ product.price }}</dd></div>
+    <div>
+      <dt>状态</dt>
+      <dd><span class="pill {{ 'on' if product.status == '在售' else 'off' }}">{{ product.status }}</span></dd>
+    </div>
+    <div><dt>描述</dt><dd>{{ product.description or '—' }}</dd></div>
+  </dl>
+
+  <h2>规格加价</h2>
+  {% if specs %}
+    <div class="table-wrap" style="margin-top:10px;">
+      <table>
+        <thead><tr><th>规格</th><th>选项</th><th>默认加价</th><th>本商品实际加价</th></tr></thead>
+        <tbody>
+          {% for spec in specs %}
+            <tr>
+              <td>{{ spec.spec_name }}</td>
+              <td>{{ spec.option_name }}</td>
+              <td>{{ spec.option_adjust }}</td>
+              <td>{{ spec.spec_adjust if spec.spec_adjust is not none else spec.option_adjust }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="muted">该商品暂无规格加价记录。</p>
+  {% endif %}
+
+  <h2 style="margin-top:24px;">配方</h2>
+  {% if recipe %}
+    <div class="table-wrap" style="margin-top:10px;">
+      <table>
+        <thead><tr><th>原料编码</th><th>原料名称</th><th>用量</th><th>单位</th></tr></thead>
+        <tbody>
+          {% for item in recipe %}
+            <tr>
+              <td>{{ item.material_code }}</td>
+              <td>{{ item.material_name }}</td>
+              <td>{{ item.quantity }}</td>
+              <td>{{ item.unit }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="muted">该商品暂无配方记录。</p>
+  {% endif %}
+</section>
+{% endblock %}

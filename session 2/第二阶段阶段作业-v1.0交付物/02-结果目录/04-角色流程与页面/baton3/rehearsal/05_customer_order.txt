@@ -1,0 +1,7 @@
+=== 05 顾客自助点单全链路 ===
+HTTP/1.1 302 FOUND
+Location: /
+GET /my/order -> 200
+POST /orders -> {"data":{"amount":"32.00","order_id":59,"order_no":"W2128E7716389443E8BD","pickup_no":"1B7303E75D","status":"排队中"},"error":null,"ok":true,"redirect":"/my/order/result/59","request_id":"97a2268ce4b242fdabb0fb7e1b73853b"}
+order_id=59
+GET /my/order/result/59 -> 200

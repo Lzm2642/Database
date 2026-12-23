@@ -1,0 +1,16 @@
+﻿用例         主体                   操作                                       预期                                       实际                                       判定  
+---------- -------------------- ---------------------------------------- ---------------------------------------- ---------------------------------------- ----
+01         customer_user        SELECT product                           成功                                       成功                                       符合  
+02         customer_user        SELECT orders                            229 拒绝                                   错误 229                                   符合  
+03         customer_user        INSERT product                           229 拒绝                                   错误 229                                   符合  
+04         app_user             SELECT product                           成功                                       成功                                       符合  
+05         app_user             INSERT orders                            成功                                       成功                                       符合  
+06         app_user             DELETE orders                            229 拒绝                                   错误 229                                   符合  
+07         app_user             CREATE TABLE                             262 拒绝                                   错误 262                                   符合  
+08         app_user             UPDATE employee                          229 拒绝                                   错误 229                                   符合  
+符合          总数         
+----------- -----------
+          8           8
+角色数         残留订单        残留表        
+----------- ----------- -----------
+          2           0        NULL

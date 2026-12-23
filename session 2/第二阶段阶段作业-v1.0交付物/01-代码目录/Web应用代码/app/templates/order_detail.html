@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}订单 {{ order.order_no }} · 喜茶门店管理系统{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>订单 {{ order.order_no }}</h1>
+    <p class="muted">
+      <span class="pill {% if order.status == '已完成' %}on{% elif order.status == '已取消' %}off{% endif %}">
+        {{ order.status }}
+      </span>
+      · {{ order.source }}{% if order.platform %} · {{ order.platform }}{% endif %}
+    </p>
+  </div>
+  <a class="btn ghost" href="{{ url_for('order.index') }}">返回列表</a>
+</div>
+
+<section class="card">
+  <dl class="detail-grid">
+    <div><dt>会员</dt><dd>{{ order.member_name or '非会员' }}{% if order.member_phone %} · {{ order.member_phone }}{% endif %}</dd></div>
+    <div><dt>订单金额</dt><dd>{{ order.amount }}</dd></div>
+    <div><dt>支付方式</dt><dd>{{ order.payment_method or '—' }}</dd></div>
+    <div><dt>下单时间</dt><dd>{{ order.order_time }}</dd></div>
+    <div><dt>制作开始</dt><dd>{{ order.make_start_time or '—' }}</dd></div>
+    <div><dt>完成时间</dt><dd>{{ order.finish_time or '—' }}</dd></div>
+    <div><dt>取餐时间</dt><dd>{{ order.pickup_time or '—' }}</dd></div>
+    <div><dt>取餐号</dt><dd>{{ order.pickup_no or '—' }}</dd></div>
+    <div><dt>取消原因</dt><dd>{{ order.cancel_reason or '—' }}</dd></div>
+    <div><dt>退款金额</dt><dd>{{ order.refund_amount if order.refund_amount is not none else '—' }}</dd></div>
+    <div class="full"><dt>备注</dt><dd>{{ order.remark or '—' }}</dd></div>
+  </dl>
+
+  <h2>订单明细</h2>
+  <div class="table-wrap" style="margin-top:10px;">
+    <table>
+      <thead>
+        <tr>
+          <th>商品编码</th>
+          <th>商品名称</th>
+          <th>数量</th>
+          <th>单价</th>
+          <th>小计</th>
+          <th>定制</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+          <tr>
+            <td>{{ item.product_code }}</td>
+            <td>{{ item.product_name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.unit_price }}</td>
+            <td>{{ item.line_amount }}</td>
+            <td>{{ item.customization_label or '—' }}
+            {% if current_user.role in ('clerk','manager') and order.status == '排队中' and not order.make_start_time %}
+            <form method="post" action="{{ url_for('order.customization',order_id=order.order_id,item_id=item.order_item_id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><select name="temperature_option_id" aria-label="温度">{% for o in temperatures %}<option value="{{ o.option_id }}" {{ 'selected' if item.temperature_option_id == o.option_id else '' }}>{{ o.option_name }}</option>{% endfor %}</select><button class="btn ghost" type="submit">修改温度</button></form>
+            {% endif %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <p class="muted" style="margin-top:14px;">
+    明细合计：<strong>{{ item_total }}</strong> · 订单金额：<strong>{{ order.amount }}</strong>
+  </p>
+</section>
+{% if current_user.role in ('clerk', 'manager') and order.status in ('排队中', '制作中') %}
+<section class="card" style="margin-top:20px">
+  <h2>制作进度</h2>
+  {% if order.status == '排队中' and not order.make_start_time and not order.finish_time %}
+  <form method="post" action="{{ url_for('order.start',order_id=order.order_id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn" type="submit">开始制作</button>
+  </form>
+  {% elif order.status == '制作中' and order.make_start_time and not order.finish_time %}
+  <form method="post" action="{{ url_for('order.complete',order_id=order.order_id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn" type="submit">制作完成</button>
+  </form>
+  {% else %}<p class="muted">订单状态与制作时间不一致，请人工核查。</p>{% endif %}
+  <p class="muted">制作操作会记录时间；库存已在下单时预扣，不会重复扣减。制作完成不代表已取餐或已送达。</p>
+</section>
+{% endif %}
+{% if order.status == '排队中' and not order.make_start_time %}
+<section class="card" style="margin-top:20px"><h2>订单操作</h2>
+<form method="post" action="{{ url_for('order.remark',order_id=order.order_id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="field"><label>备注<input name="remark" maxlength="100" value="{{ order.remark or '' }}"></label></div><button class="btn" type="submit">保存备注</button></form>
+<form method="post" action="{{ url_for('order.cancel',order_id=order.order_id) }}" style="margin-top:20px"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="field"><label>取消原因<input name="reason" maxlength="50" required></label></div><button class="btn ghost" type="submit">取消订单</button><p class="muted">前方超过三杯且尚未开始制作时可取消。历史订单缺少完整预扣记录时须人工核查。</p></form></section>
+{% endif %}
+<section class="card" style="margin-top:20px"><h2>预扣与恢复流水</h2><table><thead><tr><th>原料ID</th><th>批次ID</th><th>类型</th><th>数量</th><th>时间</th></tr></thead><tbody>{% for l in logs %}<tr><td>{{ l.material_id }}</td><td>{{ l.batch_id or '—' }}</td><td>{{ l.change_type }}</td><td>{{ l.quantity }}</td><td>{{ l.change_time }}</td></tr>{% else %}<tr><td colspan="5">无记录</td></tr>{% endfor %}</tbody></table></section>
+{% endblock %}

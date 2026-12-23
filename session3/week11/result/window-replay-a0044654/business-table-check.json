@@ -1,0 +1,167 @@
+{
+  "before": {
+    "category": [
+      10,
+      1733976752
+    ],
+    "employee": [
+      5,
+      400158905
+    ],
+    "inventory": [
+      22,
+      34855904
+    ],
+    "inventory_audit": [
+      0,
+      null
+    ],
+    "inventory_log": [
+      46,
+      -291895812
+    ],
+    "loss_record": [
+      8,
+      1349204868
+    ],
+    "material": [
+      22,
+      1182516152
+    ],
+    "material_batch": [
+      12,
+      1203571802
+    ],
+    "material_supplier": [
+      0,
+      null
+    ],
+    "member": [
+      10,
+      210008187
+    ],
+    "option": [
+      17,
+      -1912334529
+    ],
+    "order_item": [
+      71,
+      2126666442
+    ],
+    "orders": [
+      42,
+      -178626079
+    ],
+    "product": [
+      11,
+      -1970942499
+    ],
+    "product_spec_price": [
+      4,
+      1787013517
+    ],
+    "recipe": [
+      24,
+      -576808569
+    ],
+    "restock_record": [
+      5,
+      1234268635
+    ],
+    "restock_request": [
+      8,
+      1763195766
+    ],
+    "spec": [
+      4,
+      187890
+    ],
+    "supplier": [
+      0,
+      null
+    ]
+  },
+  "after": {
+    "category": [
+      10,
+      1733976752
+    ],
+    "employee": [
+      5,
+      400158905
+    ],
+    "inventory": [
+      22,
+      34855904
+    ],
+    "inventory_audit": [
+      0,
+      null
+    ],
+    "inventory_log": [
+      46,
+      -291895812
+    ],
+    "loss_record": [
+      8,
+      1349204868
+    ],
+    "material": [
+      22,
+      1182516152
+    ],
+    "material_batch": [
+      12,
+      1203571802
+    ],
+    "material_supplier": [
+      0,
+      null
+    ],
+    "member": [
+      10,
+      210008187
+    ],
+    "option": [
+      17,
+      -1912334529
+    ],
+    "order_item": [
+      71,
+      2126666442
+    ],
+    "orders": [
+      42,
+      -178626079
+    ],
+    "product": [
+      11,
+      -1970942499
+    ],
+    "product_spec_price": [
+      4,
+      1787013517
+    ],
+    "recipe": [
+      24,
+      -576808569
+    ],
+    "restock_record": [
+      5,
+      1234268635
+    ],
+    "restock_request": [
+      8,
+      1763195766
+    ],
+    "spec": [
+      4,
+      187890
+    ],
+    "supplier": [
+      0,
+      null
+    ]
+  },
+  "unchanged": true
+}

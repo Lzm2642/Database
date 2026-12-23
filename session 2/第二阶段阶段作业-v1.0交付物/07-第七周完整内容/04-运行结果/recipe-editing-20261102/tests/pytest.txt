@@ -1,0 +1,5 @@
+............................                                             [100%]
+
+- generated xml file: E:\Desktop\数据库\实验\session 2\week7-9\result\transaction\pytest.xml -
+
+28 passed in 62.02s (0:01:02)

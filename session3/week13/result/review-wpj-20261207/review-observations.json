@@ -1,0 +1,148 @@
+{
+  "review_date": "2026-12-07",
+  "reviewer": "Wang Pengjie",
+  "reviewed_commit": "48a576c",
+  "verdict": "runtime_cases_passed; requirements_and_evidence_gaps_remain",
+  "database": "HeyTeaStoreDB_W2Test_10d59a1e1431",
+  "A_spid": 92,
+  "B_spid": 93,
+  "steps": [
+    {
+      "step": "deadlock_1205",
+      "passed": true,
+      "victim": "B",
+      "error_number": 1205,
+      "xact_state": -1,
+      "circular_wait_observed": true,
+      "a_waited_b_sampled": true,
+      "inventory_after_rollback": [
+        [
+          89,
+          4
+        ],
+        [
+          90,
+          9
+        ]
+      ]
+    },
+    {
+      "step": "deadlock_fixed",
+      "passed": true,
+      "errors": [],
+      "b_waited_a_sampled": true,
+      "queued_evidence": true,
+      "inventory_final": [
+        [
+          89,
+          10
+        ],
+        [
+          90,
+          13
+        ]
+      ],
+      "step_seconds": {
+        "b1": 0.018,
+        "a2": 0.006
+      },
+      "note": "本例反向循环消除，普通等待仍然存在"
+    },
+    {
+      "step": "stock_race_business",
+      "passed": true,
+      "completed_orders": 1,
+      "queued_orders": 1,
+      "failed_error": 54004,
+      "core_qty": 3
+    },
+    {
+      "step": "06_test_week13",
+      "exit_code": 0
+    },
+    {
+      "step": "R2_test_week12",
+      "exit_code": 0
+    },
+    {
+      "step": "R3_test_week11",
+      "exit_code": 0
+    },
+    {
+      "step": "R4_test_week10",
+      "exit_code": 0
+    },
+    {
+      "step": "R9_cleanup",
+      "exit_code": 0
+    },
+    {
+      "step": "99_cleanup",
+      "exit_code": 0
+    }
+  ],
+  "skipped": [
+    {
+      "step": "pytest",
+      "reason": "W13_SKIP_PYTEST=1，仅SQL排查，非完整验收"
+    }
+  ],
+  "full_validation_passed": false,
+  "formal_database_check": {
+    "before": null,
+    "after": null,
+    "unchanged": true
+  },
+  "formal_database_exists": false,
+  "fixed_A_distinct_first_write_order": [
+    90,
+    89
+  ],
+  "fixed_A_is_ascending": false,
+  "evidence_field_checks": [
+    {
+      "run": "final",
+      "deadlock_error_numbers": [
+        1205
+      ],
+      "deadlock_A2_contains_stock_race_order": true,
+      "deadlock_B2_contains_54004": true
+    },
+    {
+      "run": "final-rerun",
+      "deadlock_error_numbers": [
+        1205
+      ],
+      "deadlock_A2_contains_stock_race_order": true,
+      "deadlock_B2_contains_54004": true
+    },
+    {
+      "run": "review-wpj-20261207",
+      "deadlock_error_numbers": [
+        1205
+      ],
+      "deadlock_A2_contains_stock_race_order": true,
+      "deadlock_B2_contains_54004": true
+    }
+  ],
+  "historical_pytest_evidence": [
+    {
+      "run": "final",
+      "tests": 361,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "independently_rerun_by_reviewer": false
+    },
+    {
+      "run": "final-rerun",
+      "tests": 361,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "independently_rerun_by_reviewer": false
+    }
+  ],
+  "source_files_changed_by_reviewer": false,
+  "remote_push_performed": false
+}

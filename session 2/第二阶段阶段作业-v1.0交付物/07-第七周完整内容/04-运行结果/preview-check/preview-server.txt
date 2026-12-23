@@ -1,0 +1,66 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5017
+Press CTRL+C to quit
+127.0.0.1 - - [04/Nov/2026 11:12:41] "GET /login HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:12:41] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [04/Nov/2026 11:13:02] "POST /login HTTP/1.1" 302 -
+127.0.0.1 - - [04/Nov/2026 11:13:02] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:13:06] "GET /inventory HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:13:22] "GET /inventory/8 HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:15:02] "POST /inventory/8/batches HTTP/1.1" 303 -
+127.0.0.1 - - [04/Nov/2026 11:15:02] "GET /inventory/8 HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:15:06] "GET /inventory HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:15:15] "GET /inventory/8 HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:15:20] "GET /inventory HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:15:22] "GET /inventory/11 HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:15:30] "POST /logout HTTP/1.1" 302 -
+127.0.0.1 - - [04/Nov/2026 11:15:30] "GET /login HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:15:44] "POST /login HTTP/1.1" 302 -
+127.0.0.1 - - [04/Nov/2026 11:15:44] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:15:47] "GET /my/order HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:16:52] "POST /orders HTTP/1.1" 409 -
+127.0.0.1 - - [04/Nov/2026 11:16:58] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:17:01] "GET /my/order HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:17:04] "POST /logout HTTP/1.1" 302 -
+127.0.0.1 - - [04/Nov/2026 11:17:04] "GET /login HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:11] "GET /login HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:11] "POST /login HTTP/1.1" 302 -
+127.0.0.1 - - [04/Nov/2026 11:21:11] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:11] "GET /products HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:12] "GET /products/1 HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:12] "GET /orders HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:12] "GET /inventory HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:12] "GET /login HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:12] "POST /login HTTP/1.1" 302 -
+127.0.0.1 - - [04/Nov/2026 11:21:12] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:12] "GET /products HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:12] "GET /products/1 HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:13] "GET /orders HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:13] "GET /inventory HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:13] "GET /login HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:13] "POST /login HTTP/1.1" 302 -
+127.0.0.1 - - [04/Nov/2026 11:21:13] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:13] "GET /products HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:13] "GET /products/1 HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:13] "GET /orders HTTP/1.1" 403 -
+127.0.0.1 - - [04/Nov/2026 11:21:14] "GET /inventory HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:14] "GET /login HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:14] "POST /login HTTP/1.1" 302 -
+127.0.0.1 - - [04/Nov/2026 11:21:14] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:14] "GET /products HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:14] "GET /products/1 HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:14] "GET /orders HTTP/1.1" 403 -
+127.0.0.1 - - [04/Nov/2026 11:21:14] "GET /inventory HTTP/1.1" 403 -
+127.0.0.1 - - [04/Nov/2026 11:21:14] "GET /login HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:14] "POST /login HTTP/1.1" 302 -
+127.0.0.1 - - [04/Nov/2026 11:21:14] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:14] "GET /products/new HTTP/1.1" 403 -
+127.0.0.1 - - [04/Nov/2026 11:21:14] "GET /login HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:14] "POST /login HTTP/1.1" 302 -
+127.0.0.1 - - [04/Nov/2026 11:21:15] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:15] "GET /my/order HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:15] "GET /my/orders HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:15] "GET /login HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 11:21:15] "POST /login HTTP/1.1" 200 -

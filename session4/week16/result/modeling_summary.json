@@ -1,0 +1,150 @@
+{
+  "overall": {
+    "rows_train": 680,
+    "rows_test": 150,
+    "products": 10,
+    "train_min": "2026-09-21",
+    "train_max": "2026-11-27",
+    "test_min": "2026-11-28",
+    "test_max": "2026-12-12",
+    "features": [
+      "lag_1",
+      "lag_7",
+      "rolling_mean_7",
+      "day_of_week",
+      "is_weekend",
+      "is_holiday"
+    ],
+    "overall_mae": 2.329696802925413,
+    "overall_rmse": 3.056658797425929,
+    "overall_r2": 0.6457320784310481,
+    "naive_lag1_mae": 3.6466666666666665
+  },
+  "metrics": [
+    {
+      "product_code": "P001",
+      "product_name": "芝芝莓莓",
+      "n_train": 68,
+      "n_test": 15,
+      "mae": 3.182227650968171,
+      "rmse": 3.6614455928686604,
+      "r2": 0.33705684359430754,
+      "mean_actual": 14.333333333333334,
+      "mean_pred": 15.314455946638988,
+      "naive_lag1_mae": 5.6
+    },
+    {
+      "product_code": "P002",
+      "product_name": "多肉葡萄",
+      "n_train": 68,
+      "n_test": 15,
+      "mae": 2.5672874580337486,
+      "rmse": 3.062253244384429,
+      "r2": -0.20291554154342406,
+      "mean_actual": 12.266666666666667,
+      "mean_pred": 12.23640349255132,
+      "naive_lag1_mae": 4.066666666666666
+    },
+    {
+      "product_code": "P003",
+      "product_name": "多肉芒芒甘露",
+      "n_train": 68,
+      "n_test": 15,
+      "mae": 3.2912120536509453,
+      "rmse": 4.0675746020524075,
+      "r2": -0.5231840045965241,
+      "mean_actual": 11.266666666666667,
+      "mean_pred": 7.975454613015722,
+      "naive_lag1_mae": 4.2
+    },
+    {
+      "product_code": "P004",
+      "product_name": "多肉桃桃",
+      "n_train": 68,
+      "n_test": 15,
+      "mae": 2.5175695592818106,
+      "rmse": 3.5150208121245927,
+      "r2": 0.20708541224314536,
+      "mean_actual": 9.866666666666667,
+      "mean_pred": 10.014592636217328,
+      "naive_lag1_mae": 4.466666666666667
+    },
+    {
+      "product_code": "P005",
+      "product_name": "芝芝绿妍",
+      "n_train": 68,
+      "n_test": 15,
+      "mae": 1.6447762408974596,
+      "rmse": 1.987457182159899,
+      "r2": -0.16328123227325553,
+      "mean_actual": 9.933333333333334,
+      "mean_pred": 9.769049297600676,
+      "naive_lag1_mae": 2.466666666666667
+    },
+    {
+      "product_code": "P006",
+      "product_name": "芝芝金凤茶王",
+      "n_train": 68,
+      "n_test": 15,
+      "mae": 1.7490496381472502,
+      "rmse": 2.3186543076464656,
+      "r2": -0.2522106673216251,
+      "mean_actual": 5.2,
+      "mean_pred": 4.767936075484617,
+      "naive_lag1_mae": 2.933333333333333
+    },
+    {
+      "product_code": "P007",
+      "product_name": "芝芝茉香",
+      "n_train": 68,
+      "n_test": 15,
+      "mae": 2.1463252301003584,
+      "rmse": 2.7372872371077057,
+      "r2": -0.11351837460195902,
+      "mean_actual": 3.933333333333333,
+      "mean_pred": 4.429875934903945,
+      "naive_lag1_mae": 3.1333333333333333
+    },
+    {
+      "product_code": "P008",
+      "product_name": "茉莉初雪",
+      "n_train": 68,
+      "n_test": 15,
+      "mae": 1.5230281045567156,
+      "rmse": 1.8163692443399262,
+      "r2": -0.05443093345369143,
+      "mean_actual": 2.7333333333333334,
+      "mean_pred": 2.7485351181752966,
+      "naive_lag1_mae": 2.4
+    },
+    {
+      "product_code": "P009",
+      "product_name": "黑糖波波奶茶",
+      "n_train": 68,
+      "n_test": 15,
+      "mae": 3.486890119425461,
+      "rmse": 4.3753280262809975,
+      "r2": 0.05209365075902439,
+      "mean_actual": 8.933333333333334,
+      "mean_pred": 7.478653365017674,
+      "naive_lag1_mae": 6.0
+    },
+    {
+      "product_code": "P010",
+      "product_name": "三倍厚抹",
+      "n_train": 68,
+      "n_test": 15,
+      "mae": 1.188601974192213,
+      "rmse": 1.576686077359397,
+      "r2": -0.11867254394253313,
+      "mean_actual": 1.6666666666666667,
+      "mean_pred": 1.9162377367172811,
+      "naive_lag1_mae": 1.2
+    }
+  ],
+  "artifacts": {
+    "model_metrics": "model_metrics.md",
+    "prediction_sample": "prediction_sample.csv",
+    "model_coefficients": "model_coefficients.csv"
+  }
+}

@@ -1,0 +1,14 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5017
+Press CTRL+C to quit
+127.0.0.1 - - [30/Oct/2026 00:19:53] "GET /login HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 00:20:06] "POST /login HTTP/1.1" 302 -
+127.0.0.1 - - [30/Oct/2026 00:20:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 00:20:28] "GET /my/order HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 00:21:02] "POST /orders HTTP/1.1" 303 -
+127.0.0.1 - - [30/Oct/2026 00:21:02] "GET /my/order/result/70 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 00:21:34] "GET /my/order HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 00:21:49] "POST /orders HTTP/1.1" 303 -
+127.0.0.1 - - [30/Oct/2026 00:21:49] "GET /my/order/result/71 HTTP/1.1" 200 -

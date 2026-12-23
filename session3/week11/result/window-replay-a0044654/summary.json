@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "application_tests_rerun": false,
+  "database_deleted": true,
+  "database": "HeyTeaStoreDB_W2Test_d58c795b9072",
+  "server": "lpc:.\\SQLEXPRESS",
+  "sql_regression_exit": 0,
+  "baseline_result": "session3\\week12\\result\\window-replay-a0044654",
+  "window_source_sha256": "94d36cb2a743ea1be13f8aa3068459d90df42876e0b561e63bcdae1b8a748241",
+  "context_unchanged": true,
+  "result_rows": [
+    11,
+    20,
+    20
+  ],
+  "repeat_identical": true,
+  "business_tables_unchanged": true,
+  "open_transactions": 0,
+  "master_guard_rejected": true,
+  "guard_error": "('42000', '[42000] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]请连接项目库或其随机实验副本 (52100) (SQLExecDirectW)')"
+}

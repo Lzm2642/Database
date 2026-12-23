@@ -1,0 +1,6 @@
+=== 03 店员 E002（越权商品维护 403） ===
+GET /orders -> 200
+<title>E2002 · 喜茶门店管理系统</title>
+<div class="error-code">E2002</div>
+<h1>没有权限执行该操作</h1>
+<p class="muted">请求标识：0338b9d38649465c9042606ada4544d5</p>

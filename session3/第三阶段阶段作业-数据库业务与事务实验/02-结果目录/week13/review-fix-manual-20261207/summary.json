@@ -1,0 +1,134 @@
+{
+  "database": "HeyTeaStoreDB_W2Test_902bb25f083d",
+  "server": "lpc:.\\SQLEXPRESS",
+  "formal_database_modified": false,
+  "formal_database_exists": false,
+  "steps": [
+    {
+      "step": "00_create",
+      "exit_code": 0
+    },
+    {
+      "step": "01_build",
+      "exit_code": 0
+    },
+    {
+      "step": "01_constraints",
+      "exit_code": 0
+    },
+    {
+      "step": "01_roles",
+      "exit_code": 0
+    },
+    {
+      "step": "01_views",
+      "exit_code": 0
+    },
+    {
+      "step": "01_migrate",
+      "exit_code": 0
+    },
+    {
+      "step": "01_customization_names",
+      "exit_code": 0
+    },
+    {
+      "step": "01_customization_materials",
+      "exit_code": 0
+    },
+    {
+      "step": "01_customization_materials_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "01_crystal_boba",
+      "exit_code": 0
+    },
+    {
+      "step": "01_roles_app",
+      "exit_code": 0
+    },
+    {
+      "step": "01_migration_week10",
+      "exit_code": 0
+    },
+    {
+      "step": "01_function_discount",
+      "exit_code": 0
+    },
+    {
+      "step": "01_procedure_discount",
+      "exit_code": 0
+    },
+    {
+      "step": "01_week11_triggers",
+      "exit_code": 0
+    },
+    {
+      "step": "01_week11_triggers_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "01_migration_week12",
+      "exit_code": 0
+    },
+    {
+      "step": "01_recursive_query",
+      "exit_code": 0
+    },
+    {
+      "step": "01_order_transaction",
+      "exit_code": 0
+    },
+    {
+      "step": "01_order_transaction_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "01_migration_restock",
+      "exit_code": 0
+    },
+    {
+      "step": "01_restock_transaction",
+      "exit_code": 0
+    },
+    {
+      "step": "01_restock_transaction_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "05_reset_baseline",
+      "exit_code": 0
+    },
+    {
+      "step": "05_prepare_deadlock",
+      "exit_code": 0
+    },
+    {
+      "step": "formal_database_unchanged",
+      "passed": true
+    }
+  ],
+  "skipped": [
+    {
+      "step": "experiments",
+      "reason": "W13_PREPARE_ONLY=1，仅初始化手工副本"
+    }
+  ],
+  "database_retained": true,
+  "full_validation_passed": false,
+  "events": [
+    {
+      "step": "baseline reset output",
+      "utc": "2026-12-07T07:16:44.754239+00:00",
+      "data": [
+        "----------- ------------ ----------",
+        "          2         5.00 已通过       ",
+        "          3         6.00 已通过       ",
+        "open_transactions",
+        "-----------------",
+        "                0"
+      ]
+    }
+  ]
+}

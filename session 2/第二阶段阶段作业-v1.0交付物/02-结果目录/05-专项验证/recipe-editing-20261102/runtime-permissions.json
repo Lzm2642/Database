@@ -1,0 +1,14 @@
+{
+  "user_explicitly_approved": true,
+  "granted": "INSERT, UPDATE, DELETE ON dbo.recipe TO role_app",
+  "business_data_unchanged": true,
+  "runtime_permissions": {
+    "execution_user": "app_user",
+    "recipe_insert": 1,
+    "recipe_update": 1,
+    "recipe_delete": 1,
+    "orders_delete": 0,
+    "employee_update": 0,
+    "create_table": 0
+  }
+}

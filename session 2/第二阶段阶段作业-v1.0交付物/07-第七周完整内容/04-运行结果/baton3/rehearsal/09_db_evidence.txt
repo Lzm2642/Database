@@ -1,0 +1,18 @@
+顾客订单 59 的数据库侧证据（彩排库 HeyTeaStoreDB_W2Rehearsal_*，彩排后已删除）
+查询时间：2026-11-01 19:47（与 05_customer_order.txt / 08_log_excerpt.txt 同一次演示链）
+
+dbo.orders：
+order_id  order_no             pickup_no    member_id  amount  status   source
+59        W2128E7716389443E8BD  1B7303E75D  1          32.00   排队中   到店
+
+dbo.order_item：
+order_item_id  order_id  product_id  quantity  unit_price
+77             59        1           1         32.00
+
+dbo.inventory_log（同一事务的 3 条预扣流水，与 P001 配方一致）：
+log_id  material_id  quantity  change_type
+51      1            -5.00     预扣          -- 绿茶茶叶 5 克
+52      7            -30.00    预扣          -- 芝士奶盖粉 30 克
+53      9            -80.00    预扣          -- 莓莓果酱 80 克
+
+（订单头 / 明细 / 流水同事务原子写入；member_id=1 取自会话本人，客户端未提交该值。）

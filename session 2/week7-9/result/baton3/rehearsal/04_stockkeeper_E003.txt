@@ -1,0 +1,3 @@
+=== 04 库管员 E003（越权订单 403） ===
+GET /inventory -> 200
+GET /orders -> 403

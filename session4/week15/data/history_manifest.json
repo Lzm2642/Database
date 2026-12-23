@@ -1,0 +1,55 @@
+{
+  "version": "W15-v1.0",
+  "seed": 2026,
+  "generated_utc": "2026-12-21T13:56:26.649570+00:00",
+  "start": "2026-09-14",
+  "end": "2026-12-12",
+  "daily_orders": {
+    "工作日": 46,
+    "周末": 62,
+    "节假日": 86
+  },
+  "jitter": 6,
+  "cancel_probability": 0.04,
+  "delivery_probability": 0.36,
+  "weights": [
+    18,
+    16,
+    12,
+    13,
+    12,
+    6,
+    5,
+    3,
+    10,
+    2
+  ],
+  "holidays": {
+    "2026-09-25": "中秋节",
+    "2026-10-01": "国庆节",
+    "2026-10-02": "国庆节",
+    "2026-10-03": "国庆节",
+    "2026-10-04": "国庆节",
+    "2026-10-05": "国庆节",
+    "2026-10-06": "国庆节",
+    "2026-10-07": "国庆节"
+  },
+  "files": {
+    "history_product.csv": {
+      "rows": 10,
+      "sha256": "1b3581e9f404c2b04a7c7222fef74fd1832b84f578f8603132f0eb0365087d0e"
+    },
+    "history_orders.csv": {
+      "rows": 4816,
+      "sha256": "4777284d777f96ec095e1bbb56d9e79b70a833842a864f9bf08fdd76e396af36"
+    },
+    "history_order_items.csv": {
+      "rows": 7184,
+      "sha256": "33ffe7edc1d7a966e19fcd84364738ce2ad5280ab095da55562cbc4b78ac4131"
+    },
+    "history_inventory.csv": {
+      "rows": 1980,
+      "sha256": "17f18aa352785bd1bb218d584f6c867f0d13d7b0b58e19b2d3b70683a201d160"
+    }
+  }
+}

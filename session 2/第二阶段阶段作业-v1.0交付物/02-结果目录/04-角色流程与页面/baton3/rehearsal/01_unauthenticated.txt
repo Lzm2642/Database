@@ -1,0 +1,7 @@
+=== 01 未登录访问 ===
+GET /products -> 302 Location: http://127.0.0.1:5018/login?next=/products
+HTTP/1.1 401 UNAUTHORIZED
+Content-Type: application/json
+Vary: Cookie
+
+{"data":null,"error":{"code":"E2001","message":"请先登录"},"ok":false,"request_id":"2bb17643577a4d2d8ea5ae8245389a2b"}

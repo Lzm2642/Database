@@ -1,0 +1,44 @@
+{
+  "old_options": [
+    {
+      "option_id": 12,
+      "spec_id": 4,
+      "option_name": "黑波波",
+      "price_adjust": "3.00"
+    },
+    {
+      "option_id": 13,
+      "spec_id": 4,
+      "option_name": "芋圆波波",
+      "price_adjust": "3.00"
+    }
+  ],
+  "new_options": [
+    {
+      "option_id": 12,
+      "spec_id": 4,
+      "option_name": "黑糖珍珠",
+      "price_adjust": "3.00"
+    },
+    {
+      "option_id": 13,
+      "spec_id": 4,
+      "option_name": "芋圆",
+      "price_adjust": "3.00"
+    }
+  ],
+  "existing_ids_prices_stock_orders_unchanged": true,
+  "rerun_changes_nothing": true,
+  "materials": [
+    {
+      "material_id": 16,
+      "material_code": "M016",
+      "material_name": "黑糖珍珠"
+    },
+    {
+      "material_id": 27,
+      "material_code": "M019",
+      "material_name": "芋圆"
+    }
+  ]
+}

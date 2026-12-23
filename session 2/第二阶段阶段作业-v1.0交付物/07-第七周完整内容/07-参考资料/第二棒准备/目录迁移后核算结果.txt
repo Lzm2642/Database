@@ -1,0 +1,10 @@
+PASS O01_P002_TWO 金额 58.00 耗料与库存预期匹配归档数据
+PASS O01_SHARED_MATERIAL 金额 142.00 耗料与库存预期匹配归档数据
+PASS O01_P008_TWO 金额 36.00 耗料与库存预期匹配归档数据
+PASS O02_BATCH_SPLIT 手算夹具数量与配方一致；夹具未写入数据库
+PASS O03_SHORTAGE 需求大于夹具库存，失败预期不留数据
+PASS X02_LAST_CUP 库存只够一个请求；仅核算预期，没有运行并发
+仅完成离线预期核算；没有执行下单、取消、并发或pytest应用测试。
+
+exit_code=0
+顾客身份与HTTP用例尚未执行。

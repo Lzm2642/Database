@@ -1,0 +1,71 @@
+{
+  "database": "HeyTeaStoreDB_W2Test_d9fec4d3496c",
+  "server": ".\\SQLEXPRESS",
+  "formal_database_modified": false,
+  "steps": [
+    {
+      "step": "00_create",
+      "exit_code": 0
+    },
+    {
+      "step": "01_build",
+      "exit_code": 0
+    },
+    {
+      "step": "02_constraints",
+      "exit_code": 0
+    },
+    {
+      "step": "03_roles",
+      "exit_code": 0
+    },
+    {
+      "step": "04_views",
+      "exit_code": 0
+    },
+    {
+      "step": "05_migrate",
+      "exit_code": 0
+    },
+    {
+      "step": "05_migration_regression",
+      "exit_code": 0
+    },
+    {
+      "step": "05_migration_permissions",
+      "exit_code": 0
+    },
+    {
+      "step": "05_customization_names",
+      "exit_code": 0
+    },
+    {
+      "step": "06_customization_materials",
+      "exit_code": 0
+    },
+    {
+      "step": "07_customization_materials_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "07_crystal_boba",
+      "exit_code": 0
+    },
+    {
+      "step": "08_roles_app",
+      "exit_code": 0
+    },
+    {
+      "step": "pytest",
+      "exit_code": 0
+    },
+    {
+      "step": "99_cleanup",
+      "exit_code": 0
+    },
+    {
+      "step": "formal_database_unchanged",
+      "passed": true
+    }
+  ]
+}

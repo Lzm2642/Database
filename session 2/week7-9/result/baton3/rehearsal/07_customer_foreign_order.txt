@@ -1,0 +1,6 @@
+=== 07 顾客打开他人订单 404 ===
+GET /my/order/result/2 -> 404
+<title>E3001 · 喜茶门店管理系统</title>
+<div class="error-code">E3001</div>
+<h1>订单不存在</h1>
+<p class="muted">请求标识：21d7acc887fa47829fbc9a35634643ee</p>

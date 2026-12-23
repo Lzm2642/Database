@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="9" skipped="0" tests="9" time="2.467" timestamp="2026-10-29T19:59:18.848266+08:00" hostname="PLANET-L108"><testcase classname="tests.test_recheck" name="test_constraint_errors_follow_shared_error_code[2627]" file="tests\test_recheck.py" line="12" time="0.293"><failure message="AssertionError: assert ('E4001', 409) == ('E5002', 409)&#10;  &#10;  At index 0 diff: 'E4001' != 'E5002'&#10;  Use -v to get more diff">native = '2627'
+
+    @pytest.mark.parametrize('native',['2627','2601','547','50001','50003'])
+    def test_constraint_errors_follow_shared_error_code(native):
+        @database_errors
+        def operation():
+            raise pyodbc.IntegrityError('23000',f'[SQL Server]constraint error ({native})')
+        with pytest.raises(OperationError) as error:operation()
+&gt;       assert (error.value.code,error.value.status)==('E5002',409)
+E       AssertionError: assert ('E4001', 409) == ('E5002', 409)
+E         
+E         At index 0 diff: 'E4001' != 'E5002'
+E         Use -v to get more diff
+
+tests\test_recheck.py:19: AssertionError</failure></testcase><testcase classname="tests.test_recheck" name="test_constraint_errors_follow_shared_error_code[2601]" file="tests\test_recheck.py" line="12" time="0.002"><failure message="AssertionError: assert ('E4001', 409) == ('E5002', 409)&#10;  &#10;  At index 0 diff: 'E4001' != 'E5002'&#10;  Use -v to get more diff">native = '2601'
+
+    @pytest.mark.parametrize('native',['2627','2601','547','50001','50003'])
+    def test_constraint_errors_follow_shared_error_code(native):
+        @database_errors
+        def operation():
+            raise pyodbc.IntegrityError('23000',f'[SQL Server]constraint error ({native})')
+        with pytest.raises(OperationError) as error:operation()
+&gt;       assert (error.value.code,error.value.status)==('E5002',409)
+E       AssertionError: assert ('E4001', 409) == ('E5002', 409)
+E         
+E         At index 0 diff: 'E4001' != 'E5002'
+E         Use -v to get more diff
+
+tests\test_recheck.py:19: AssertionError</failure></testcase><testcase classname="tests.test_recheck" name="test_constraint_errors_follow_shared_error_code[547]" file="tests\test_recheck.py" line="12" time="0.002"><failure message="AssertionError: assert ('E4001', 409) == ('E5002', 409)&#10;  &#10;  At index 0 diff: 'E4001' != 'E5002'&#10;  Use -v to get more diff">native = '547'
+
+    @pytest.mark.parametrize('native',['2627','2601','547','50001','50003'])
+    def test_constraint_errors_follow_shared_error_code(native):
+        @database_errors
+        def operation():
+            raise pyodbc.IntegrityError('23000',f'[SQL Server]constraint error ({native})')
+        with pytest.raises(OperationError) as error:operation()
+&gt;       assert (error.value.code,error.value.status)==('E5002',409)
+E       AssertionError: assert ('E4001', 409) == ('E5002', 409)
+E         
+E         At index 0 diff: 'E4001' != 'E5002'
+E         Use -v to get more diff
+
+tests\test_recheck.py:19: AssertionError</failure></testcase><testcase classname="tests.test_recheck" name="test_constraint_errors_follow_shared_error_code[50001]" file="tests\test_recheck.py" line="12" time="0.001"><failure message="AssertionError: assert ('E4001', 409) == ('E5002', 409)&#10;  &#10;  At index 0 diff: 'E4001' != 'E5002'&#10;  Use -v to get more diff">native = '50001'
+
+    @pytest.mark.parametrize('native',['2627','2601','547','50001','50003'])
+    def test_constraint_errors_follow_shared_error_code(native):
+        @database_errors
+        def operation():
+            raise pyodbc.IntegrityError('23000',f'[SQL Server]constraint error ({native})')
+        with pytest.raises(OperationError) as error:operation()
+&gt;       assert (error.value.code,error.value.status)==('E5002',409)
+E       AssertionError: assert ('E4001', 409) == ('E5002', 409)
+E         
+E         At index 0 diff: 'E4001' != 'E5002'
+E         Use -v to get more diff
+
+tests\test_recheck.py:19: AssertionError</failure></testcase><testcase classname="tests.test_recheck" name="test_constraint_errors_follow_shared_error_code[50003]" file="tests\test_recheck.py" line="12" time="0.001"><failure message="AssertionError: assert ('E4001', 409) == ('E5002', 409)&#10;  &#10;  At index 0 diff: 'E4001' != 'E5002'&#10;  Use -v to get more diff">native = '50003'
+
+    @pytest.mark.parametrize('native',['2627','2601','547','50001','50003'])
+    def test_constraint_errors_follow_shared_error_code(native):
+        @database_errors
+        def operation():
+            raise pyodbc.IntegrityError('23000',f'[SQL Server]constraint error ({native})')
+        with pytest.raises(OperationError) as error:operation()
+&gt;       assert (error.value.code,error.value.status)==('E5002',409)
+E       AssertionError: assert ('E4001', 409) == ('E5002', 409)
+E         
+E         At index 0 diff: 'E4001' != 'E5002'
+E         Use -v to get more diff
+
+tests\test_recheck.py:19: AssertionError</failure></testcase><testcase classname="tests.test_recheck" name="test_nonconnection_database_failure_is_not_reported_as_outage" file="tests\test_recheck.py" line="21" time="0.001"><failure message="AssertionError: assert ('E5001', 503) == ('E5003', 500)&#10;  &#10;  At index 0 diff: 'E5001' != 'E5003'&#10;  Use -v to get more diff">def test_nonconnection_database_failure_is_not_reported_as_outage():
+        @database_errors
+        def operation():raise pyodbc.ProgrammingError('42000','[SQL Server]unexpected transaction error (50099)')
+        with pytest.raises(OperationError) as error:operation()
+&gt;       assert (error.value.code,error.value.status)==('E5003',500)
+E       AssertionError: assert ('E5001', 503) == ('E5003', 500)
+E         
+E         At index 0 diff: 'E5001' != 'E5003'
+E         Use -v to get more diff
+
+tests\test_recheck.py:26: AssertionError</failure></testcase><testcase classname="tests.test_recheck" name="test_batch_expiry_is_checked_after_all_inventory_locks" file="tests\test_recheck.py" line="28" time="0.727"><failure message="Failed: DID NOT RAISE &lt;class 'app.services.operation_error.OperationError'&gt;">stock = {'batch_product': 16, 'batches': [{'batch_id': 15, 'batch_no': 'W2-444ca6e7-tea0', 'expire_time': datetime.datetime(20...ime.datetime(2026, 10, 29, 21, 59, 19, 420000), 'in_quantity': Decimal('80.00'), ...}], 'cheese': 23, 'plain': 24, ...}
+actors = {'clerk': User(username='E002', display_name='林店员', role='clerk', role_label='店员', employee_id=2, member_id=None), 'cu...eeper': User(username='E003', display_name='周库管', role='stockkeeper', role_label='库管员', employee_id=3, member_id=None)}
+snapshot = &lt;function snapshot.&lt;locals&gt;.capture at 0x00000244BB48D440&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000244BBAC83E0&gt;
+
+    def test_batch_expiry_is_checked_after_all_inventory_locks(stock,actors,snapshot,monkeypatch):
+        # Simulate waiting for a later material while the first material's batches expire.
+        # Database writes still use real transactions; only the clock/lock-delay signal is controlled.
+        now=db.query_one('SELECT GETDATE() AS now')['now']
+        db.execute('UPDATE dbo.material_batch SET expire_time=? WHERE material_id=?',(now+timedelta(minutes=1),stock['tea']))
+        db.execute('UPDATE dbo.material_batch SET expire_time=? WHERE material_id=?',(now+timedelta(hours=6),stock['cheese']))
+        locked_all=False
+        original=tx.lock_batches
+        def lock_batches(cur,material_id):
+            nonlocal locked_all
+            batches=original(cur,material_id)
+            if material_id==stock['cheese']:locked_all=True
+            return batches
+        monkeypatch.setattr(tx,'lock_batches',lock_batches)
+        monkeypatch.setattr(tx,'now',lambda cur:now+timedelta(minutes=2) if locked_all else now)
+        before=snapshot()
+&gt;       with pytest.raises(OperationError) as error:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'app.services.operation_error.OperationError'&gt;
+
+tests\test_recheck.py:45: Failed</failure></testcase><testcase classname="tests.test_recheck" name="test_temperature_update_requires_explicit_option" file="tests\test_recheck.py" line="50" time="0.395"><failure message="Failed: DID NOT RAISE &lt;class 'app.services.operation_error.OperationError'&gt;">stock = {'batch_product': 18, 'batches': [{'batch_id': 19, 'batch_no': 'W2-1282023e-tea0', 'expire_time': datetime.datetime(20...time.datetime(2026, 10, 29, 21, 59, 20, 60000), 'in_quantity': Decimal('80.00'), ...}], 'cheese': 26, 'plain': 27, ...}
+actors = {'clerk': User(username='E002', display_name='林店员', role='clerk', role_label='店员', employee_id=2, member_id=None), 'cu...eeper': User(username='E003', display_name='周库管', role='stockkeeper', role_label='库管员', employee_id=3, member_id=None)}
+snapshot = &lt;function snapshot.&lt;locals&gt;.capture at 0x00000244BB48DA80&gt;
+
+    def test_temperature_update_requires_explicit_option(stock,actors,snapshot):
+        result=order_service.create_order(actors['clerk'],{'items':[{'product_id':stock['plain_product'],'quantity':1}]})
+        item=db.query_one('SELECT order_item_id FROM dbo.order_item WHERE order_id=?',(result['order_id'],))
+        before=snapshot()
+&gt;       with pytest.raises(OperationError) as error:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'app.services.operation_error.OperationError'&gt;
+
+tests\test_recheck.py:55: Failed</failure></testcase><testcase classname="tests.test_recheck" name="test_duplicate_delivery_number_has_contract_error_and_no_partial_order" file="tests\test_recheck.py" line="60" time="0.844"><failure message="AssertionError: assert 'E4001' == 'E5002'&#10;  &#10;  - E5002&#10;  + E4001">stock = {'batch_product': 20, 'batches': [{'batch_id': 23, 'batch_no': 'W2-b2b864ba-tea0', 'expire_time': datetime.datetime(20...ime.datetime(2026, 10, 29, 21, 59, 20, 477000), 'in_quantity': Decimal('80.00'), ...}], 'cheese': 29, 'plain': 30, ...}
+actors = {'clerk': User(username='E002', display_name='林店员', role='clerk', role_label='店员', employee_id=2, member_id=None), 'cu...eeper': User(username='E003', display_name='周库管', role='stockkeeper', role_label='库管员', employee_id=3, member_id=None)}
+client = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+login = &lt;function login.&lt;locals&gt;._login at 0x00000244BBAF68E0&gt;
+csrf = &lt;function csrf.&lt;locals&gt;.token at 0x00000244BBB00360&gt;
+snapshot = &lt;function snapshot.&lt;locals&gt;.capture at 0x00000244BBB004A0&gt;
+
+    def test_duplicate_delivery_number_has_contract_error_and_no_partial_order(stock,actors,client,login,csrf,snapshot):
+        login('E002');headers=csrf()
+        data={'items':[{'product_id':stock['plain_product'],'quantity':1}],
+              'source':'外卖','platform':'美团','platform_order_no':'W2-AUDIT-DUPLICATE'}
+        assert client.post('/orders',json=data,headers=headers).status_code==201
+        # Refill the consumed plain ingredient so duplicate detection is the only failure.
+        db.execute('UPDATE dbo.inventory SET quantity=5 WHERE material_id=?',(stock['plain'],))
+        before=snapshot()
+        response=client.post('/orders',json=data,headers=headers)
+        assert response.status_code==409
+&gt;       assert response.get_json()['error']['code']=='E5002'
+E       AssertionError: assert 'E4001' == 'E5002'
+E         
+E         - E5002
+E         + E4001
+
+tests\test_recheck.py:71: AssertionError</failure></testcase></testsuite></testsuites>

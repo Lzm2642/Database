@@ -1,0 +1,65 @@
+{
+  "exit_code": 0,
+  "other_tables_unchanged": true,
+  "other_inventory_and_logs_unchanged": true,
+  "materials": [
+    {
+      "material_code": "M019",
+      "material_name": "芋圆波波",
+      "unit": "克",
+      "quantity": "900.00",
+      "safety_stock": "300.00"
+    },
+    {
+      "material_code": "M020",
+      "material_name": "芋头泥",
+      "unit": "克",
+      "quantity": "900.00",
+      "safety_stock": "300.00"
+    },
+    {
+      "material_code": "M021",
+      "material_name": "椰椰雪糕",
+      "unit": "个",
+      "quantity": "30.00",
+      "safety_stock": "10.00"
+    },
+    {
+      "material_code": "M022",
+      "material_name": "桂花冻",
+      "unit": "克",
+      "quantity": "900.00",
+      "safety_stock": "300.00"
+    }
+  ],
+  "teaching_receipts": [
+    {
+      "material_id": 27,
+      "change_type": "入库",
+      "quantity": "900.00",
+      "employee_id": 3,
+      "remark": "DEMO-ADDON-INITIAL-v1：教学样例入库，非真实采购；未提供效期，不建立批次"
+    },
+    {
+      "material_id": 28,
+      "change_type": "入库",
+      "quantity": "900.00",
+      "employee_id": 3,
+      "remark": "DEMO-ADDON-INITIAL-v1：教学样例入库，非真实采购；未提供效期，不建立批次"
+    },
+    {
+      "material_id": 29,
+      "change_type": "入库",
+      "quantity": "30.00",
+      "employee_id": 3,
+      "remark": "DEMO-ADDON-INITIAL-v1：教学样例入库，非真实采购；未提供效期，不建立批次"
+    },
+    {
+      "material_id": 30,
+      "change_type": "入库",
+      "quantity": "900.00",
+      "employee_id": 3,
+      "remark": "DEMO-ADDON-INITIAL-v1：教学样例入库，非真实采购；未提供效期，不建立批次"
+    }
+  ]
+}

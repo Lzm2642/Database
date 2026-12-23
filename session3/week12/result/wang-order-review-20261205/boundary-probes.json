@@ -1,0 +1,83 @@
+[
+  {
+    "case": "missing_recipe",
+    "expected": "拒绝完成",
+    "execution_identity": "dbo",
+    "operator_code": "E002",
+    "error": null,
+    "actual_result": {
+      "order_id": 97,
+      "order_no": "RV25038fb755d4",
+      "status": "已完成",
+      "stock_action": "补扣库存",
+      "log_rows": 0,
+      "prehold_rows": 0
+    },
+    "actual_status": "已完成",
+    "stock_after": [
+      {
+        "material_id": 34,
+        "quantity": "100.00"
+      },
+      {
+        "material_id": 35,
+        "quantity": "100.00"
+      }
+    ],
+    "issue_reproduced": true
+  },
+  {
+    "case": "partial_prehold",
+    "expected": "拒绝完成",
+    "execution_identity": "dbo",
+    "operator_code": "E002",
+    "error": null,
+    "actual_result": {
+      "order_id": 98,
+      "order_no": "RV52392eefacdf",
+      "status": "已完成",
+      "stock_action": "沿用预扣",
+      "log_rows": 0,
+      "prehold_rows": 1
+    },
+    "actual_status": "已完成",
+    "stock_after": [
+      {
+        "material_id": 36,
+        "quantity": "95.00"
+      },
+      {
+        "material_id": 37,
+        "quantity": "100.00"
+      }
+    ],
+    "issue_reproduced": true
+  },
+  {
+    "case": "stockkeeper_completion",
+    "expected": "拒绝完成",
+    "execution_identity": "app_user",
+    "operator_code": "E003",
+    "error": null,
+    "actual_result": {
+      "order_id": 99,
+      "order_no": "RV10541cf53ad1",
+      "status": "已完成",
+      "stock_action": "补扣库存",
+      "log_rows": 2,
+      "prehold_rows": 0
+    },
+    "actual_status": "已完成",
+    "stock_after": [
+      {
+        "material_id": 38,
+        "quantity": "95.00"
+      },
+      {
+        "material_id": 39,
+        "quantity": "97.00"
+      }
+    ],
+    "issue_reproduced": true
+  }
+]

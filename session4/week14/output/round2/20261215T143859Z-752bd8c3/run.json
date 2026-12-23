@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "config": {
+    "endpoint": "http://127.0.0.1:18414/v1/chat/completions",
+    "model": "qwen2.5-3b-instruct-q4_k_m",
+    "temperature": 0,
+    "max_tokens": 1536,
+    "timeout_seconds": 300
+  },
+  "schema_sha256": "e9b7ee75babaf2a7127b67106a0a077ea752125c4f397b360e35f67543e42e9e",
+  "questions_sha256": "1ea0d30a84b161468ae65204e83d1043588e60f370fd63c7fa2483d19268e514",
+  "prompt_sha256": "5ae0900b6de091a524c9366ad1f73a5ec65728ced02c8aa5c44711c1359b6c90",
+  "baseline": "20261215T143507Z-e379e911",
+  "baseline_models": [
+    "qwen2.5-3b-instruct-q4_k_m"
+  ],
+  "run_id": "20261215T143859Z-752bd8c3",
+  "started": "2026-12-15T14:38:59.953746+00:00"
+}

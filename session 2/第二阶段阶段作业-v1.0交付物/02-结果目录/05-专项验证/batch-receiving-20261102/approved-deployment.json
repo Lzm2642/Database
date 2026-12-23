@@ -1,0 +1,13 @@
+{
+  "formal_database_permission_installed": true,
+  "user_approved": true,
+  "granted": "INSERT ON dbo.material_batch TO role_app",
+  "business_data_unchanged": true,
+  "runtime_permissions": {
+    "execution_user": "app_user",
+    "batch_insert": 1,
+    "orders_delete": 0,
+    "employee_update": 0,
+    "create_table": 0
+  }
+}

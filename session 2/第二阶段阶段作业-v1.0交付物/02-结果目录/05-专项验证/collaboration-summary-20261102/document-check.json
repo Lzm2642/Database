@@ -1,0 +1,114 @@
+{
+  "passed": true,
+  "documents": [
+    "组员交接与改动总结.md",
+    "ai_log\\Agent协作使用总结与反思.md"
+  ],
+  "local_links_checked": 25,
+  "screenshots_match_originals": true,
+  "full_suite_evidence": 306,
+  "subsequent_focused_tests": 2,
+  "business_code_sql_database_changed": false,
+  "checks": [
+    {
+      "from": "组员交接与改动总结.md",
+      "target": "ai_log/Agent协作使用总结与反思.md"
+    },
+    {
+      "from": "组员交接与改动总结.md",
+      "target": "交接记录.md"
+    },
+    {
+      "from": "组员交接与改动总结.md",
+      "target": "result/collaboration-summary-20261102/recipe-preview.png"
+    },
+    {
+      "from": "组员交接与改动总结.md",
+      "target": "result/shortage-demo-20261102/adjustment.json"
+    },
+    {
+      "from": "组员交接与改动总结.md",
+      "target": "result/addon-batch-registration-20261102/registration.json"
+    },
+    {
+      "from": "组员交接与改动总结.md",
+      "target": "ai_log/AI使用记录-week7-9.md"
+    },
+    {
+      "from": "组员交接与改动总结.md",
+      "target": "第二棒分工与任务分析对照.md"
+    },
+    {
+      "from": "组员交接与改动总结.md",
+      "target": "最终集成收口记录.md"
+    },
+    {
+      "from": "组员交接与改动总结.md",
+      "target": "result/overall-check-20261102/acceptance.json"
+    },
+    {
+      "from": "组员交接与改动总结.md",
+      "target": "整体检查记录-20261102.md"
+    },
+    {
+      "from": "组员交接与改动总结.md",
+      "target": "result/addon-batch-registration-20261102-tests/pytest.txt"
+    },
+    {
+      "from": "组员交接与改动总结.md",
+      "target": "README.md"
+    },
+    {
+      "from": "组员交接与改动总结.md",
+      "target": "操作手册.md"
+    },
+    {
+      "from": "组员交接与改动总结.md",
+      "target": "新鲜教学批次补货说明.md"
+    },
+    {
+      "from": "组员交接与改动总结.md",
+      "target": "result/collaboration-summary-20261102/order-pagination.png"
+    },
+    {
+      "from": "组员交接与改动总结.md",
+      "target": "ai_log/Agent协作使用总结与反思.md"
+    },
+    {
+      "from": "ai_log\\Agent协作使用总结与反思.md",
+      "target": "AI使用记录-week7-9.md"
+    },
+    {
+      "from": "ai_log\\Agent协作使用总结与反思.md",
+      "target": "../组员交接与改动总结.md"
+    },
+    {
+      "from": "ai_log\\Agent协作使用总结与反思.md",
+      "target": "AI使用记录-week7-9.md"
+    },
+    {
+      "from": "ai_log\\Agent协作使用总结与反思.md",
+      "target": "../交接记录.md"
+    },
+    {
+      "from": "ai_log\\Agent协作使用总结与反思.md",
+      "target": "../最终集成收口记录.md"
+    },
+    {
+      "from": "ai_log\\Agent协作使用总结与反思.md",
+      "target": "../result/overall-check-20261102/acceptance.json"
+    },
+    {
+      "from": "ai_log\\Agent协作使用总结与反思.md",
+      "target": "../result/overall-check-20261102/suite-manifest.json"
+    },
+    {
+      "from": "ai_log\\Agent协作使用总结与反思.md",
+      "target": "../result/addon-batch-registration-20261102-tests/pytest.txt"
+    },
+    {
+      "from": "ai_log\\Agent协作使用总结与反思.md",
+      "target": "../result/addon-batch-registration-20261102/registration.json"
+    }
+  ]
+}

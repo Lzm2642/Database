@@ -1,0 +1,601 @@
+{
+  "database": "HeyTeaStoreDB_W2Test_c17c5ee46cb5",
+  "server": "lpc:.\\SQLEXPRESS",
+  "formal_database_modified": false,
+  "steps": [
+    {
+      "step": "00_create",
+      "exit_code": 0
+    },
+    {
+      "step": "01_build",
+      "exit_code": 0
+    },
+    {
+      "step": "01_constraints",
+      "exit_code": 0
+    },
+    {
+      "step": "01_roles",
+      "exit_code": 0
+    },
+    {
+      "step": "01_views",
+      "exit_code": 0
+    },
+    {
+      "step": "01_migrate",
+      "exit_code": 0
+    },
+    {
+      "step": "01_customization_names",
+      "exit_code": 0
+    },
+    {
+      "step": "01_customization_materials",
+      "exit_code": 0
+    },
+    {
+      "step": "01_customization_materials_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "01_crystal_boba",
+      "exit_code": 0
+    },
+    {
+      "step": "01_roles_app",
+      "exit_code": 0
+    },
+    {
+      "step": "01_migration_week10",
+      "exit_code": 0
+    },
+    {
+      "step": "01_function_discount",
+      "exit_code": 0
+    },
+    {
+      "step": "01_procedure_discount",
+      "exit_code": 0
+    },
+    {
+      "step": "01_week11_triggers",
+      "exit_code": 0
+    },
+    {
+      "step": "01_week11_triggers_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "01_migration_week12",
+      "exit_code": 0
+    },
+    {
+      "step": "01_recursive_query",
+      "exit_code": 0
+    },
+    {
+      "step": "01_order_transaction",
+      "exit_code": 0
+    },
+    {
+      "step": "01_order_transaction_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "01_migration_restock",
+      "exit_code": 0
+    },
+    {
+      "step": "01_restock_transaction",
+      "exit_code": 0
+    },
+    {
+      "step": "01_restock_transaction_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "05_reset_baseline",
+      "exit_code": 0
+    },
+    {
+      "step": "deadlock_1205",
+      "passed": true,
+      "victim": "B",
+      "error_number": 1205,
+      "xact_state": -1,
+      "circular_wait_observed": true,
+      "a_waited_b_sampled": true,
+      "inventory_after_rollback": [
+        [
+          89,
+          4
+        ],
+        [
+          90,
+          9
+        ]
+      ]
+    },
+    {
+      "step": "deadlock_fixed",
+      "passed": true,
+      "errors": [],
+      "b_waited_a_sampled": true,
+      "queued_evidence": true,
+      "inventory_final": [
+        [
+          89,
+          10
+        ],
+        [
+          90,
+          13
+        ]
+      ],
+      "step_seconds": {
+        "b1": 0.015,
+        "a2": 0.003
+      },
+      "note": "本例反向循环消除，普通等待仍然存在"
+    },
+    {
+      "step": "stock_race_business",
+      "passed": true,
+      "completed_orders": 1,
+      "queued_orders": 1,
+      "failed_error": 54004,
+      "core_qty": 3
+    },
+    {
+      "step": "stock_race_recycled",
+      "passed": true,
+      "inventory_restored": [
+        10,
+        8
+      ],
+      "removed_orders": [
+        "W13-BIZ-A",
+        "W13-BIZ-B"
+      ]
+    },
+    {
+      "step": "sessions_restored",
+      "passed": true,
+      "sessions": [
+        {
+          "session_id": 82,
+          "transaction_isolation_level": 2
+        },
+        {
+          "session_id": 83,
+          "transaction_isolation_level": 2
+        }
+      ]
+    },
+    {
+      "step": "06_test_week13",
+      "exit_code": 0
+    },
+    {
+      "step": "R0_create",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_build",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_constraints",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_roles",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_views",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_migrate",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_customization_names",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_customization_materials",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_customization_materials_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_crystal_boba",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_roles_app",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_migration_week10",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_function_discount",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_procedure_discount",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_week11_triggers",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_week11_triggers_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_migration_week12",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_recursive_query",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_order_transaction",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_order_transaction_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_migration_restock",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_restock_transaction",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_restock_transaction_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "R2_test_week12",
+      "exit_code": 0
+    },
+    {
+      "step": "R3_test_week11",
+      "exit_code": 0
+    },
+    {
+      "step": "R4_test_week10",
+      "exit_code": 0
+    },
+    {
+      "step": "R9_cleanup",
+      "exit_code": 0
+    },
+    {
+      "step": "regression_database",
+      "database": "HeyTeaStoreDB_W2Test_093d3a475391",
+      "isolated_from": "HeyTeaStoreDB_W2Test_c17c5ee46cb5",
+      "passed": true
+    },
+    {
+      "step": "P0_create",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_build",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_constraints",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_roles",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_views",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_migrate",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_customization_names",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_customization_materials",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_customization_materials_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_crystal_boba",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_roles_app",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_migration_week10",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_function_discount",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_procedure_discount",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_week11_triggers",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_week11_triggers_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_migration_week12",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_recursive_query",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_order_transaction",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_order_transaction_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_migration_restock",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_restock_transaction",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_restock_transaction_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "P9_cleanup",
+      "exit_code": 0
+    },
+    {
+      "step": "pytest",
+      "exit_code": 0,
+      "database": "HeyTeaStoreDB_W2Test_9c6a3316e8b2"
+    },
+    {
+      "step": "99_cleanup",
+      "exit_code": 0
+    },
+    {
+      "step": "formal_database_unchanged",
+      "passed": true
+    }
+  ],
+  "skipped": [],
+  "database_retained": false,
+  "full_validation_passed": true,
+  "events": [
+    {
+      "step": "baseline reset output",
+      "utc": "2026-12-07T02:46:01.953088+00:00",
+      "data": [
+        "----------- ------------ ----------",
+        "          2         5.00 已通过       ",
+        "          3         6.00 已通过       ",
+        "open_transactions",
+        "-----------------",
+        "                0"
+      ]
+    },
+    {
+      "step": "metadata",
+      "utc": "2026-12-07T02:46:02.017156+00:00",
+      "data": {
+        "db": {
+          "version": "Microsoft SQL Server 2025 (RTM) - 17.0.1000.7 (X64) ",
+          "database_name": "HeyTeaStoreDB_W2Test_c17c5ee46cb5",
+          "rcsi": false
+        },
+        "A_spid": 82,
+        "B_spid": 83,
+        "sessions": [
+          {
+            "session_id": 82,
+            "transaction_isolation_level": 2
+          },
+          {
+            "session_id": 83,
+            "transaction_isolation_level": 2
+          }
+        ]
+      }
+    },
+    {
+      "step": "A waits B (before B2)",
+      "utc": "2026-12-07T02:46:02.037292+00:00",
+      "data": [
+        {
+          "session_id": 82,
+          "blocking_session_id": 83,
+          "wait_type": "LCK_M_X",
+          "wait_time": 0,
+          "wait_resource": "KEY: 7:72057594048806912 (9a8b5dabb681)"
+        }
+      ]
+    },
+    {
+      "step": "deadlock",
+      "utc": "2026-12-07T02:46:04.648661+00:00",
+      "data": {
+        "victim": "B",
+        "errors": [
+          [
+            "B",
+            {
+              "step": "B2 收到错误（可能被当作牺牲品）",
+              "error_number": 1205,
+              "error_message": "事务(进程 ID 83)与另一个进程被死锁在 锁 资源上，并且已被选作死锁牺牲品。请重新运行该事务。",
+              "xact_state": -1,
+              "open_transactions": 1
+            }
+          ]
+        ],
+        "inventory": [
+          [
+            89,
+            4
+          ],
+          [
+            90,
+            9
+          ]
+        ],
+        "expected": [
+          [
+            89,
+            4
+          ],
+          [
+            90,
+            9
+          ]
+        ],
+        "circular_wait_observed": true,
+        "a_waited_b_sampled": true
+      }
+    },
+    {
+      "step": "B waits A on P (fixed)",
+      "utc": "2026-12-07T02:46:04.664347+00:00",
+      "data": [
+        {
+          "session_id": 83,
+          "blocking_session_id": 82,
+          "wait_type": "LCK_M_X",
+          "wait_time": 10,
+          "wait_resource": "KEY: 7:72057594048806912 (7abf7324723d)"
+        }
+      ]
+    },
+    {
+      "step": "fixed durations",
+      "utc": "2026-12-07T02:46:04.670772+00:00",
+      "data": {
+        "b1_seconds": 0.015,
+        "a2_seconds": 0.003,
+        "b_waited_a_sampled": true,
+        "queued_evidence": true
+      }
+    },
+    {
+      "step": "fixed",
+      "utc": "2026-12-07T02:46:04.671009+00:00",
+      "data": {
+        "errors": [],
+        "inventory": [
+          [
+            89,
+            10
+          ],
+          [
+            90,
+            13
+          ]
+        ],
+        "b_waited_a_sampled": true,
+        "queued_evidence": true,
+        "duration": {
+          "b1": 0.015,
+          "a2": 0.003
+        }
+      }
+    },
+    {
+      "step": "stock race prepared",
+      "utc": "2026-12-07T02:46:04.685022+00:00",
+      "data": [
+        {
+          "step": "A0 前置数据",
+          "order_no": "W13-BIZ-A",
+          "pickup_no": "W13A",
+          "status": "排队中",
+          "product_id": 2,
+          "cups": 1,
+          "unit_price": "29.00",
+          "original_amount": "29.00",
+          "amount": "29.00",
+          "core_qty": "8.00"
+        },
+        {
+          "step": "A0 前置数据",
+          "order_no": "W13-BIZ-B",
+          "pickup_no": "W13B",
+          "status": "排队中",
+          "product_id": 2,
+          "cups": 1,
+          "unit_price": "29.00",
+          "original_amount": "29.00",
+          "amount": "29.00",
+          "core_qty": "8.00"
+        }
+      ]
+    },
+    {
+      "step": "stock race",
+      "utc": "2026-12-07T02:46:04.809331+00:00",
+      "data": {
+        "finished": 1,
+        "queued": 1,
+        "errors": [
+          {
+            "step": "B1 失败回滚",
+            "error_number": 54004,
+            "error_message": "原料库存不足，不能完成订单",
+            "xact_state": 0
+          }
+        ],
+        "core_qty": 3
+      }
+    },
+    {
+      "step": "stock race recycled",
+      "utc": "2026-12-07T02:46:04.847004+00:00",
+      "data": {
+        "P": 10,
+        "Q": 8,
+        "biz_orders_removed": 2
+      }
+    }
+  ]
+}

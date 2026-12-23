@@ -1,0 +1,45 @@
+第二棒本机核查摘录
+日期：2026-10-28
+方式：当前Windows身份，sqlcmd -S . -E -C -b -l 5 -t 15 -d HeyTeaStoreDB -W -s '|' -f 65001 -i check_environment.sql
+执行结果：退出码0。本文件为实际输出关键行摘录，不是完整控制台转储。
+
+server_name=PLANET-L108
+database_name=HeyTeaStoreDB
+version=16.0.1000.6
+login_name=PLANET-L108\ASUS
+database_user=dbo
+is_sysadmin=1
+is_db_owner=1
+
+tables_count|pk_count|fk_count|uq_count|ck_count|df_count|views_count|triggers_count
+19|19|28|13|47|24|4|3
+
+trg_inv_batch_consistency|inventory|is_disabled=0
+trg_material_new_inventory|material|is_disabled=0
+trg_restore_requires_hold|inventory_log|is_disabled=0
+
+orders_count|effective_orders|items_count|effective_amount|effective_cups|inventory_rows|batch_rows|log_rows
+42|37|71|2432.00|83|18|12|46
+金额不一致订单：0行
+批次数量不一致：0行
+
+批次效期统计checked_at（数据库服务器时间）=2026-10-28 10:47:52.740
+batch_count=12
+expired_count=9
+material_code|book_quantity|all_batch_quantity|usable_quantity
+M001|4200.00|4200.00|4200.00
+M006|900.00|900.00|600.00
+M007|260.00|260.00|0.00
+M008|12000.00|12000.00|0.00
+M009|4800.00|4800.00|0.00
+M013|1200.00|1200.00|0.00
+M016|3200.00|3200.00|0.00
+
+排队历史订单：order_id=41，pay_time=2026-09-27 13:28:00.000，hold_rows=0
+当前连接对orders/order_item/recipe/inventory/material_batch/inventory_log的SELECT/INSERT/UPDATE/DELETE检查全部为1。
+旧role_clerk对inventory只有SELECT；对orders/order_item有SELECT/INSERT/UPDATE；没有配方读取与库存/批次/流水写入授权。
+
+另一个实例只读检查：PLANET-L108\SQLEXPRESS上没有HeyTeaStoreDB。
+ODBC Driver 17及18均有32位、64位版本。
+默认Python：D:\miniconda3\python.exe，3.10.21；flask/pyodbc/pytest均未安装。
+本次未运行建库、备份还原、授权、夹具准备或业务写入。

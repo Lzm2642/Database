@@ -1,0 +1,8 @@
+=== 08 结构化日志抽样（失败请求） ===
+{"request_id": "233f0c9310d1454287b35d4f78188eb2", "time": "2026-11-01T19:47:09.814", "method": "GET", "path": "/orders", "operation": "order.index", "role": "stockkeeper", "status": 403, "error_code": "E2002", "result": "failed", "duration_ms": 0.9}
+{"request_id": "97a2268ce4b242fdabb0fb7e1b73853b", "time": "2026-11-01T19:47:10.668", "method": "POST", "path": "/orders", "operation": "order.create", "role": "customer", "status": 201, "error_code": null, "result": "ok", "duration_ms": 29.2}
+{"request_id": "ec3babbf03ea4fd792dbd6d6c7cbfe65", "time": "2026-11-01T19:47:11.219", "method": "GET", "path": "/orders", "operation": "order.index", "role": "customer", "status": 403, "error_code": "E2002", "result": "failed", "duration_ms": 0.8}
+{"request_id": "2547be2bdf304a2fa1a8cb311aedbcab", "time": "2026-11-01T19:47:11.302", "method": "POST", "path": "/orders", "operation": "order.create", "role": "customer", "status": 403, "error_code": "E2002", "result": "failed", "duration_ms": 1.1}
+{"request_id": "58e3795bafbf42f6bea19fa3e9d8c7d8", "time": "2026-11-01T19:47:11.613", "method": "GET", "path": "/my/order/result/2", "operation": "customer_order.result", "role": "customer", "status": 404, "error_code": "E3001", "result": "failed", "duration_ms": 2.2}
+{"request_id": "21d7acc887fa47829fbc9a35634643ee", "time": "2026-11-01T19:47:11.684", "method": "GET", "path": "/my/order/result/2", "operation": "customer_order.result", "role": "customer", "status": 404, "error_code": "E3001", "result": "failed", "duration_ms": 1.4}
+共抽样 40 行失败/关键请求日志

@@ -1,0 +1,16 @@
+已增加 category.parent_id
+已增加 FK_category_parent
+已增加 CK_category_parent_not_self
+分类总数|根节点数|子节点数|当前最大父级编号
+----|----|----|--------
+10|5|5|8
+category_id|category_name|parent_id
+-----------|-------------|---------
+1|芝士茶|NULL
+2|水果茶|NULL
+3|纯茶|NULL
+6|芝士奶盖|1
+7|轻乳茶|6
+8|葡萄果茶|2
+9|多肉葡萄系列|8
+10|茉莉纯茶|3

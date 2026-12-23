@@ -1,0 +1,33 @@
+material_id quantity     batch_total                             
+----------- ------------ ----------------------------------------
+          2        10.00                                    10.00
+          3         8.00                                     8.00
+material_id quantity     status    
+----------- ------------ ----------
+          2         5.00 已通过       
+          3         6.00 已通过       
+open_transactions
+-----------------
+                0
+order_no             material_id required_quantity status    
+-------------------- ----------- ----------------- ----------
+W13-BIZ-A                      2             6.000 排队中       
+W13-BIZ-B                      2             6.000 排队中       
+W13-WAIT                       2             2.000 排队中       
+order_id    order_no             status stock_action         log_rows    prehold_rows
+----------- -------------------- ------ -------------------- ----------- ------------
+         68 W13-BIZ-A            已完成    补扣库存                           1            0
+result            failed_error remaining_quantity
+----------------- ------------ ------------------
+顺序回归通过；双会话证据另见验证器        54004                  4
+material_id quantity     batch_total                             
+----------- ------------ ----------------------------------------
+          2        10.00                                    10.00
+          3         8.00                                     8.00
+material_id quantity     status    
+----------- ------------ ----------
+          2         5.00 已通过       
+          3         6.00 已通过       
+open_transactions
+-----------------
+                0

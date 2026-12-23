@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>01_数据集总览_900行</title><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #eef1f5; font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif;
+       color: #1b2430; -webkit-font-smoothing: antialiased; }
+.page { padding: 22px 26px 26px; width: 1280px; }
+.banner { background: #0f2a43; color: #e8f1fa; border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; }
+.banner .t1 { font-size: 19px; font-weight: 700; letter-spacing: .2px; }
+.banner .t2 { margin-top: 6px; font-size: 13px; color: #a9c4dc; line-height: 1.55; }
+.banner code { font-family: Consolas, "Cascadia Mono", monospace; color: #ffe9a8; }
+.kpis { display: flex; gap: 12px; margin-bottom: 16px; }
+.kpi { flex: 1; background: #fff; border: 1px solid #d3dbe4; border-radius: 10px; padding: 12px 14px; }
+.kpi .n { font-size: 24px; font-weight: 800; color: #0f2a43; font-family: Consolas, "Cascadia Mono", monospace; }
+.kpi .l { font-size: 12px; color: #5b6b7c; margin-top: 3px; }
+.kpi.ok .n { color: #146c33; }
+.pane { background: #fff; border: 1px solid #d3dbe4; border-radius: 10px; margin-bottom: 16px; overflow: hidden;
+        box-shadow: 0 1px 2px rgba(15,42,67,.06); }
+.pane .head { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px;
+              background: #f4f7fa; border-bottom: 1px solid #dde5ed; }
+.pane .head .who { font-size: 14px; font-weight: 700; color: #16324a; }
+.pane .head .db { font-size: 12px; color: #5b6b7c; font-family: Consolas, "Cascadia Mono", monospace; }
+table { border-collapse: collapse; margin: 12px 16px 16px; font-size: 12.5px; }
+th { background: #edf3f9; color: #16324a; text-align: left; padding: 6px 10px; border: 1px solid #c9d6e3; white-space: nowrap; }
+td { padding: 5px 10px; border: 1px solid #d7e0e9; font-family: Consolas, "Cascadia Mono", monospace; white-space: nowrap; }
+td.txt { font-family: "Microsoft YaHei UI", "Microsoft YaHei", sans-serif; white-space: normal; }
+tr:nth-child(even) td { background: #fafcfe; }
+.pass { color: #146c33; font-weight: 700; }
+.fail { color: #a01b1b; font-weight: 700; }
+.split { display: flex; margin: 14px 16px 6px; border-radius: 8px; overflow: hidden; border: 1px solid #c9d6e3; }
+.seg { padding: 14px 16px; color: #fff; }
+.seg .a { font-size: 15px; font-weight: 800; }
+.seg .b { font-size: 12px; margin-top: 4px; opacity: .95; font-family: Consolas, monospace; }
+.train { background: #2c6e49; width: 83.3%; }
+.test { background: #9c4a1a; width: 16.7%; }
+.meta { margin: 8px 16px 14px; font-size: 12px; color: #5b6b7c; line-height: 1.6; }
+.foot { margin-top: 4px; font-size: 12px; color: #5b6b7c; line-height: 1.6; }
+.note { margin: 10px 16px 14px; padding: 9px 12px; border-radius: 6px; background: #fff7e6; border: 1px solid #f0d9a8;
+        color: #7a5300; font-size: 12.5px; line-height: 1.6; }
+</style></head><body><div class="page"><div class="banner"><div class="t1">第 15 周 · 销量数据集构造 · 特征数据集总览</div><div class="t2">数据库：<code>HeyTeaStoreDB_W15Test_a46886afc4df</code>（一次性测试库，执行后已删除）　|　实例：<code>lpc:.\SQLEXPRESS</code>　|　SQL Server 17.0.1000.7　|　输入模式：<code>upstream</code>　|　特征 SQL：<code>sql/feature_dataset.sql</code>　|　生成时间(UTC)：<code>2026-12-22T09:43:50Z</code></div></div><div class="kpis"><div class="kpi"><div class="n">900</div><div class="l">总行数（10 商品 × 90 天）</div></div><div class="kpi"><div class="n">90</div><div class="l">连续自然日 2026-09-14 ~ 2026-12-12</div></div><div class="kpi"><div class="n">10</div><div class="l">在售商品 P001—P010</div></div><div class="kpi"><div class="n">30</div><div class="l">零销量行（补 0 保留）</div></div><div class="kpi ok"><div class="n">0</div><div class="l">(sale_date, product_id) 重复</div></div></div><div class="pane"><div class="head"><span class="who">data/feature_dataset.csv 节选（前 8 行 + 1 行零销量 + 1 行节假日）</span><span class="db">共 12 列，按 sale_date, product_id 排序</span></div><table><thead><tr><th>sale_date</th><th>product_code</th><th>product_name</th><th>price</th><th>sales_qty</th><th>order_count</th><th>sales_amount</th><th>is_weekend</th><th>is_holiday</th><th>holiday_name</th></tr></thead><tbody><tr><td>2026-09-14</td><td class="txt">P001</td><td>芝芝莓莓</td><td>32.00</td><td>14</td><td>14</td><td>448.00</td><td>0</td><td>0</td><td></td></tr><tr><td>2026-09-14</td><td class="txt">P002</td><td>多肉葡萄</td><td>29.00</td><td>11</td><td>11</td><td>319.00</td><td>0</td><td>0</td><td></td></tr><tr><td>2026-09-14</td><td class="txt">P003</td><td>多肉芒芒甘露</td><td>32.00</td><td>5</td><td>5</td><td>160.00</td><td>0</td><td>0</td><td></td></tr><tr><td>2026-09-14</td><td class="txt">P004</td><td>多肉桃桃</td><td>28.00</td><td>11</td><td>11</td><td>308.00</td><td>0</td><td>0</td><td></td></tr><tr><td>2026-09-14</td><td class="txt">P005</td><td>芝芝绿妍</td><td>25.00</td><td>7</td><td>7</td><td>175.00</td><td>0</td><td>0</td><td></td></tr><tr><td>2026-09-14</td><td class="txt">P006</td><td>芝芝金凤茶王</td><td>27.00</td><td>6</td><td>6</td><td>162.00</td><td>0</td><td>0</td><td></td></tr><tr><td>2026-09-14</td><td class="txt">P007</td><td>芝芝茉香</td><td>25.00</td><td>4</td><td>4</td><td>100.00</td><td>0</td><td>0</td><td></td></tr><tr><td>2026-09-14</td><td class="txt">P008</td><td>茉莉初雪</td><td>18.00</td><td>1</td><td>1</td><td>18.00</td><td>0</td><td>0</td><td></td></tr><tr><td>2026-09-14</td><td class="txt">P010</td><td>三倍厚抹</td><td>28.00</td><td>0</td><td>0</td><td>0.00</td><td>0</td><td>0</td><td></td></tr><tr><td>2026-09-25</td><td class="txt">P001</td><td>芝芝莓莓</td><td>32.00</td><td>21</td><td>19</td><td>672.00</td><td>0</td><td>1</td><td>中秋节</td></tr></tbody></table></div><div class="note">本次输入模式为 upstream：历史数据来自 data/history_*.csv，特征 SQL 来自 sql/feature_dataset.sql。</div><div class="foot">说明：一商品一天一行；无销售日补 0；销量只统计「已完成」订单；截图由 tools/make_screenshots.py 依据 build-evidence.json / quality-checks.json / feature_dataset.csv 生成。</div></div></body></html>

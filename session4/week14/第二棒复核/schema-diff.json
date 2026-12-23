@@ -1,0 +1,177 @@
+{
+  "database": "HeyTeaStoreDB_W2Test_8d691429ea13",
+  "types_in_order": [
+    "schema_context",
+    "W2Test"
+  ],
+  "differences": {
+    "category.category_name": [
+      "nvarchar(60)",
+      "nvarchar(30)"
+    ],
+    "product.product_name": [
+      "nvarchar(100)",
+      "nvarchar(50)"
+    ],
+    "product.status": [
+      "nvarchar(20)",
+      "nvarchar(10)"
+    ],
+    "product.description": [
+      "nvarchar(400)",
+      "nvarchar(200)"
+    ],
+    "spec.spec_name": [
+      "nvarchar(40)",
+      "nvarchar(20)"
+    ],
+    "option.option_name": [
+      "nvarchar(40)",
+      "nvarchar(20)"
+    ],
+    "material.material_name": [
+      "nvarchar(100)",
+      "nvarchar(50)"
+    ],
+    "material.unit": [
+      "nvarchar(20)",
+      "nvarchar(10)"
+    ],
+    "inventory.storage_location": [
+      "nvarchar(60)",
+      "nvarchar(30)"
+    ],
+    "material_batch.status": [
+      "nvarchar(20)",
+      "nvarchar(10)"
+    ],
+    "supplier.supplier_name": [
+      "nvarchar(200)",
+      "nvarchar(100)"
+    ],
+    "supplier.contact_person": [
+      "nvarchar(120)",
+      "nvarchar(60)"
+    ],
+    "supplier.address": [
+      "nvarchar(400)",
+      "nvarchar(200)"
+    ],
+    "member.member_name": [
+      "nvarchar(60)",
+      "nvarchar(30)"
+    ],
+    "employee.employee_name": [
+      "nvarchar(60)",
+      "nvarchar(30)"
+    ],
+    "employee.role": [
+      "nvarchar(20)",
+      "nvarchar(10)"
+    ],
+    "employee.account_status": [
+      "nvarchar(20)",
+      "nvarchar(10)"
+    ],
+    "orders.source": [
+      "nvarchar(20)",
+      "nvarchar(10)"
+    ],
+    "orders.platform": [
+      "nvarchar(20)",
+      "nvarchar(10)"
+    ],
+    "orders.delivery_status": [
+      "nvarchar(20)",
+      "nvarchar(10)"
+    ],
+    "orders.payment_method": [
+      "nvarchar(20)",
+      "nvarchar(10)"
+    ],
+    "orders.status": [
+      "nvarchar(20)",
+      "nvarchar(10)"
+    ],
+    "orders.cancel_reason": [
+      "nvarchar(100)",
+      "nvarchar(50)"
+    ],
+    "orders.remark": [
+      "nvarchar(200)",
+      "nvarchar(100)"
+    ],
+    "orders.discount_rate": [
+      "decimal(5,4)",
+      "decimal(4,2)"
+    ],
+    "order_item.customization": [
+      "nvarchar(200)",
+      "nvarchar(100)"
+    ],
+    "restock_request.status": [
+      "nvarchar(20)",
+      "nvarchar(10)"
+    ],
+    "inventory_log.change_type": [
+      "nvarchar(20)",
+      "nvarchar(10)"
+    ],
+    "inventory_log.remark": [
+      "nvarchar(200)",
+      "nvarchar(100)"
+    ],
+    "inventory_audit.change_type": [
+      "nvarchar(40)",
+      "nvarchar(20)"
+    ],
+    "inventory_audit.source": [
+      "nvarchar(100)",
+      "nvarchar(50)"
+    ],
+    "loss_record.loss_type": [
+      "nvarchar(20)",
+      "nvarchar(10)"
+    ],
+    "loss_record.reason": [
+      "nvarchar(200)",
+      "nvarchar(100)"
+    ]
+  },
+  "additional_test_fields": [
+    "restock_record.batch_id",
+    "restock_request.received_time"
+  ],
+  "foreign_keys": [
+    "category.parent_id -> category.category_id",
+    "inventory.material_id -> material.material_id",
+    "inventory_log.batch_id -> material_batch.batch_id",
+    "inventory_log.employee_id -> employee.employee_id",
+    "inventory_log.material_id -> inventory.material_id",
+    "inventory_log.order_id -> orders.order_id",
+    "loss_record.approver_id -> employee.employee_id",
+    "loss_record.batch_id -> material_batch.batch_id",
+    "loss_record.handler_id -> employee.employee_id",
+    "loss_record.material_id -> material.material_id",
+    "material_batch.material_id -> material.material_id",
+    "material_supplier.material_id -> material.material_id",
+    "material_supplier.supplier_id -> supplier.supplier_id",
+    "option.spec_id -> spec.spec_id",
+    "order_item.order_id -> orders.order_id",
+    "order_item.product_id -> product.product_id",
+    "orders.member_id -> member.member_id",
+    "product.category_id -> category.category_id",
+    "product_spec_price.option_id -> option.option_id",
+    "product_spec_price.product_id -> product.product_id",
+    "recipe.material_id -> material.material_id",
+    "recipe.product_id -> product.product_id",
+    "restock_record.batch_id -> material_batch.batch_id",
+    "restock_record.material_id -> material.material_id",
+    "restock_record.operator_id -> employee.employee_id",
+    "restock_record.request_id -> restock_request.request_id",
+    "restock_record.supplier_id -> supplier.supplier_id",
+    "restock_request.applicant_id -> employee.employee_id",
+    "restock_request.material_id -> material.material_id",
+    "restock_request.reviewer_id -> employee.employee_id"
+  ]
+}

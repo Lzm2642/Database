@@ -1,0 +1,423 @@
+........................................................................ [ 19%]
+........................................................................ [ 39%]
+........................................................................ [ 59%]
+........................................................................ [ 79%]
+........................................................................ [ 99%]
+.                                                                        [100%]
+- generated xml file: E:\Desktop\数据库\实验\session3\week13\result\review-fix-full-20261207\pytest.xml -
+361 passed in 328.33s (0:05:28)
+
+{
+  "run": "review-fix-full-20261207",
+  "steps": [
+    {
+      "step": "00_create",
+      "exit_code": 0
+    },
+    {
+      "step": "01_build",
+      "exit_code": 0
+    },
+    {
+      "step": "01_constraints",
+      "exit_code": 0
+    },
+    {
+      "step": "01_roles",
+      "exit_code": 0
+    },
+    {
+      "step": "01_views",
+      "exit_code": 0
+    },
+    {
+      "step": "01_migrate",
+      "exit_code": 0
+    },
+    {
+      "step": "01_customization_names",
+      "exit_code": 0
+    },
+    {
+      "step": "01_customization_materials",
+      "exit_code": 0
+    },
+    {
+      "step": "01_customization_materials_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "01_crystal_boba",
+      "exit_code": 0
+    },
+    {
+      "step": "01_roles_app",
+      "exit_code": 0
+    },
+    {
+      "step": "01_migration_week10",
+      "exit_code": 0
+    },
+    {
+      "step": "01_function_discount",
+      "exit_code": 0
+    },
+    {
+      "step": "01_procedure_discount",
+      "exit_code": 0
+    },
+    {
+      "step": "01_week11_triggers",
+      "exit_code": 0
+    },
+    {
+      "step": "01_week11_triggers_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "01_migration_week12",
+      "exit_code": 0
+    },
+    {
+      "step": "01_recursive_query",
+      "exit_code": 0
+    },
+    {
+      "step": "01_order_transaction",
+      "exit_code": 0
+    },
+    {
+      "step": "01_order_transaction_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "01_migration_restock",
+      "exit_code": 0
+    },
+    {
+      "step": "01_restock_transaction",
+      "exit_code": 0
+    },
+    {
+      "step": "01_restock_transaction_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "05_reset_baseline",
+      "exit_code": 0
+    },
+    {
+      "step": "deadlock_1205",
+      "passed": true,
+      "victim": "B",
+      "error_number": 1205,
+      "xact_state": -1,
+      "inventory_after_rollback": [
+        [
+          89,
+          4
+        ],
+        [
+          90,
+          9
+        ]
+      ]
+    },
+    {
+      "step": "deadlock_fixed",
+      "passed": true,
+      "lock_order": [
+        89,
+        90
+      ],
+      "queued_evidence": true,
+      "inventory_final": [
+        [
+          89,
+          5
+        ],
+        [
+          90,
+          14
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "step": "lock_wait_business_commit",
+      "passed": true,
+      "quantity": 13
+    },
+    {
+      "step": "lock_wait_business_rollback",
+      "passed": true,
+      "quantity": 15
+    },
+    {
+      "step": "stock_race_business",
+      "passed": true,
+      "initial_quantity": 10,
+      "per_order_quantity": 6,
+      "completed_orders": 1,
+      "queued_orders": 1,
+      "failed_error": 54004,
+      "core_qty": 4
+    },
+    {
+      "step": "stock_race_recycled",
+      "passed": true,
+      "inventory_restored": [
+        10,
+        8
+      ]
+    },
+    {
+      "step": "sessions_restored",
+      "passed": true,
+      "sessions": [
+        {
+          "session_id": 74,
+          "transaction_isolation_level": 2
+        },
+        {
+          "session_id": 75,
+          "transaction_isolation_level": 2
+        }
+      ]
+    },
+    {
+      "step": "06_test_week13",
+      "exit_code": 0
+    },
+    {
+      "step": "R0_create",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_build",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_constraints",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_roles",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_views",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_migrate",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_customization_names",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_customization_materials",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_customization_materials_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_crystal_boba",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_roles_app",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_migration_week10",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_function_discount",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_procedure_discount",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_week11_triggers",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_week11_triggers_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_migration_week12",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_recursive_query",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_order_transaction",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_order_transaction_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_migration_restock",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_restock_transaction",
+      "exit_code": 0
+    },
+    {
+      "step": "R1_restock_transaction_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "R2_test_week12",
+      "exit_code": 0
+    },
+    {
+      "step": "R3_test_week11",
+      "exit_code": 0
+    },
+    {
+      "step": "R4_test_week10",
+      "exit_code": 0
+    },
+    {
+      "step": "R9_cleanup",
+      "exit_code": 0
+    },
+    {
+      "step": "regression_database",
+      "database": "HeyTeaStoreDB_W2Test_d94426ae139f",
+      "isolated_from": "HeyTeaStoreDB_W2Test_397c4ba9a4b8",
+      "passed": true
+    },
+    {
+      "step": "isolation_all_five",
+      "passed": true,
+      "source": "session3\\week13\\result\\isolation\\run-18c0b8d7\\summary.json",
+      "database_deleted": true
+    },
+    {
+      "step": "P0_create",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_build",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_constraints",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_roles",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_views",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_migrate",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_customization_names",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_customization_materials",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_customization_materials_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_crystal_boba",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_roles_app",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_migration_week10",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_function_discount",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_procedure_discount",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_week11_triggers",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_week11_triggers_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_migration_week12",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_recursive_query",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_order_transaction",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_order_transaction_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_migration_restock",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_restock_transaction",
+      "exit_code": 0
+    },
+    {
+      "step": "P1_restock_transaction_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "P9_cleanup",
+      "exit_code": 0
+    },
+    {
+      "step": "pytest",
+      "exit_code": 0,
+      "database": "HeyTeaStoreDB_W2Test_e16c7cfa08d7"
+    },
+    {
+      "step": "99_cleanup",
+      "exit_code": 0
+    },
+    {
+      "step": "formal_database_unchanged",
+      "passed": true
+    }
+  ],
+  "skipped": []
+}

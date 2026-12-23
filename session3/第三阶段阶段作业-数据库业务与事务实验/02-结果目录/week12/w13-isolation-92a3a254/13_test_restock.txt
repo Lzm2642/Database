@@ -1,0 +1,22 @@
+stage normal_request failure_request initial_quantity
+----- -------------- --------------- ----------------
+初始数据              11              12              .00
+request_id  material_id batch_id    record_id   quantity     already_received
+----------- ----------- ----------- ----------- ------------ ----------------
+         11          26          17           6        12.50                0
+stage  error_number
+------ ------------
+重复入库拒绝        54006
+t               before_rows          after_rows           before_hash after_hash 
+--------------- -------------------- -------------------- ----------- -----------
+inventory                         23                   23  1618713896  1618713896
+inventory_audit                    2                    2 -1877719439 -1877719439
+inventory_log                     47                   47   744853331   744853331
+material                          23                   23  2118088690  2118088690
+material_batch                    13                   13 -1204535696 -1204535696
+restock_record                     6                    6 -1961513709 -1961513709
+restock_request                   10                   10  1894317221  1894317221
+stage                error_number open_transactions
+-------------------- ------------ -----------------
+库存/流水/补货记录写入后注错，七表恢复        54007                 0
+补货事务SQL专项通过：正常提交、重复拒绝、中途回滚、审计联动、上下文恢复

@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "tests": 306,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "complete_suite_partitioned": true,
+  "runs": [
+    {
+      "label": "overall-check-20261102-a",
+      "tests": 153,
+      "passed": true,
+      "formal_database_unchanged": true,
+      "test_database_removed": true
+    },
+    {
+      "label": "overall-check-20261102-b",
+      "tests": 153,
+      "passed": true,
+      "formal_database_unchanged": true,
+      "test_database_removed": true
+    }
+  ]
+}

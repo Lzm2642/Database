@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}{{ item.material_name }}库存 · 喜茶门店管理系统{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{{ item.material_name }}</h1><p><strong>当前可用库存：{{ item.available_quantity }} {{ item.unit }}</strong> · {{ item.stock_status }}</p><p class="muted">{{ item.material_code }} · 库存预警线 {{ item.safety_stock }} · 补货缺口 {{ item.gap }} · {{ item.storage_location or '未指定库位' }}</p></div><a class="btn ghost" href="{{ url_for('inventory.index') }}">返回库存</a></div>
+{% if current_user.role in ('stockkeeper','manager') %}
+<section class="card"><h2>新批次入库</h2>
+{% if not can_receive %}<p class="muted">新批次入库暂未启用，管理员启用后即可操作。</p>{% endif %}
+<form method="post" action="{{ url_for('inventory.receive',material_id=item.material_id) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="field"><label>批次号<input name="batch_no" maxlength="30" pattern="[A-Za-z0-9][A-Za-z0-9._-]{0,29}" required placeholder="例如 B20261102-01"></label></div>
+<div class="field"><label>入库数量（{{ item.unit }}）<input type="number" name="quantity" min="0.01" max="99999999.99" step="0.01" required></label></div>
+<div class="field"><label>保质截止时间<input type="datetime-local" name="expire_time" required></label></div>
+<p class="muted">入库时间自动记录为当前时间；按包装或入库凭据填写截止时间。新批次按未开封在库登记，旧批次不变；相同批次重复提交不会重复加库存。</p>
+{% if not batches and item.quantity > 0 %}<p class="muted">现有库存尚未分批，须先完成原有库存分批建账，再登记新批次。</p>{% endif %}
+<button class="btn" type="submit" {% if not can_receive or (not batches and item.quantity > 0) %}disabled{% endif %}>确认入库</button>
+</form></section>
+<form class="card" method="post" action="{{ url_for('inventory.adjust',material_id=item.material_id) }}" style="margin-top:20px"><h2>盘点调整</h2>
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% if batches %}<div class="field"><label>批次<select name="batch_id" required>{% for b in batches %}<option value="{{ b.batch_id }}">{{ b.batch_no }} · {{ b.status }}</option>{% endfor %}</select></label></div>{% endif %}
+<div class="field"><label>调整量（盘盈为正、盘亏为负）<input type="number" name="delta" step="0.01" required></label></div>
+<div class="field"><label>原因<input name="reason" maxlength="100" required></label></div>
+<button class="btn" type="submit">确认调整</button></form>
+{% endif %}
+
+<section class="card" style="margin-top:20px"><h2>账面与批次记录</h2>
+<p class="muted">账面库存：{{ item.quantity }} {{ item.unit }}。{% if item.stock_status == '待核对' %}账面与批次总数不一致，核对前不计为可用。{% endif %}</p>
+<h3>批次</h3><p class="muted">可用量不包含过期、未入库、已用完或已报损批次；盘点调整不延长效期。</p>
+<div class="table-wrap"><table><thead><tr><th>批次号</th><th>入库量</th><th>剩余量</th><th>当前可用量</th><th>入库时间</th><th>截止时间</th><th>状态</th></tr></thead><tbody>
+{% for b in batches %}<tr><td>{{ b.batch_no }}</td><td>{{ b.in_quantity }}</td><td>{{ b.remaining_quantity }}</td><td>{{ b.available_quantity }}</td><td>{{ b.in_time }}</td><td>{{ b.expire_time }}</td><td>{{ b.status }}</td></tr>{% else %}<tr><td colspan="7">该原料未启用批次</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="card" id="inventory-logs" style="margin-top:20px"><h2>库存流水</h2>
+<p class="muted">共 {{ pagination.total }} 条，每页 {{ pagination.page_size }} 条，第 {{ pagination.page }} / {{ pagination.pages }} 页</p>
+<div class="table-wrap"><table><thead><tr><th>时间</th><th>类型</th><th>变动量</th><th>批次ID</th><th>订单ID</th><th>经办人</th><th>说明</th></tr></thead><tbody>
+{% for l in logs %}<tr><td>{{ l.change_time }}</td><td>{{ l.change_type }}</td><td>{{ l.quantity }}</td><td>{{ l.batch_id or '—' }}</td><td>{{ l.order_id or '—' }}</td><td>{{ l.employee_name or '系统' }}</td><td>{{ '应用下单预扣' if l.remark and l.remark.startswith('W2:') else '新批次入库' if l.remark and l.remark.startswith('WEB-RECEIPT:') else l.remark or '—' }}</td></tr>{% else %}<tr><td colspan="7">暂无库存流水</td></tr>{% endfor %}
+</tbody></table></div>
+<nav aria-label="库存流水分页" style="margin-top:16px">
+{% if pagination.page > 1 %}<a class="btn ghost" href="{{ url_for('inventory.detail',material_id=item.material_id,page=1,_anchor='inventory-logs') }}">首页</a> <a class="btn ghost" href="{{ url_for('inventory.detail',material_id=item.material_id,page=pagination.page-1,_anchor='inventory-logs') }}">上一页</a>{% endif %}
+{% if pagination.page < pagination.pages %}<a class="btn ghost" href="{{ url_for('inventory.detail',material_id=item.material_id,page=pagination.page+1,_anchor='inventory-logs') }}">下一页</a> <a class="btn ghost" href="{{ url_for('inventory.detail',material_id=item.material_id,page=pagination.pages,_anchor='inventory-logs') }}">末页</a>{% endif %}
+</nav></section>
+{% endblock %}

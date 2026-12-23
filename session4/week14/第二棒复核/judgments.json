@@ -1,0 +1,62 @@
+{
+  "Q01": {
+    "round1": true,
+    "round2": true
+  },
+  "Q02": {
+    "round1": true,
+    "round2": true
+  },
+  "Q03": {
+    "round1": true,
+    "round2": false
+  },
+  "Q04": {
+    "round1": true,
+    "round2": false
+  },
+  "Q05": {
+    "round1": false,
+    "round2": false
+  },
+  "Q06": {
+    "round1": true,
+    "round2": false
+  },
+  "Q07": {
+    "round1": true,
+    "round2": false
+  },
+  "Q08": {
+    "round1": false,
+    "round2": true
+  },
+  "Q09": {
+    "round1": false,
+    "round2": false
+  },
+  "Q10": {
+    "round1": true,
+    "round2": false
+  },
+  "Q11": {
+    "round1": true,
+    "round2": true
+  },
+  "Q12": {
+    "round1": false,
+    "round2": false
+  },
+  "Q13": {
+    "round1": false,
+    "round2": true
+  },
+  "Q14": {
+    "round1": true,
+    "round2": true
+  },
+  "Q15": {
+    "round1": false,
+    "round2": false
+  }
+}

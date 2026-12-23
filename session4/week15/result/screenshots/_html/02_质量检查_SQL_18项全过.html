@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>02_质量检查_SQL_18项全过</title><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #eef1f5; font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif;
+       color: #1b2430; -webkit-font-smoothing: antialiased; }
+.page { padding: 22px 26px 26px; width: 1280px; }
+.banner { background: #0f2a43; color: #e8f1fa; border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; }
+.banner .t1 { font-size: 19px; font-weight: 700; letter-spacing: .2px; }
+.banner .t2 { margin-top: 6px; font-size: 13px; color: #a9c4dc; line-height: 1.55; }
+.banner code { font-family: Consolas, "Cascadia Mono", monospace; color: #ffe9a8; }
+.kpis { display: flex; gap: 12px; margin-bottom: 16px; }
+.kpi { flex: 1; background: #fff; border: 1px solid #d3dbe4; border-radius: 10px; padding: 12px 14px; }
+.kpi .n { font-size: 24px; font-weight: 800; color: #0f2a43; font-family: Consolas, "Cascadia Mono", monospace; }
+.kpi .l { font-size: 12px; color: #5b6b7c; margin-top: 3px; }
+.kpi.ok .n { color: #146c33; }
+.pane { background: #fff; border: 1px solid #d3dbe4; border-radius: 10px; margin-bottom: 16px; overflow: hidden;
+        box-shadow: 0 1px 2px rgba(15,42,67,.06); }
+.pane .head { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px;
+              background: #f4f7fa; border-bottom: 1px solid #dde5ed; }
+.pane .head .who { font-size: 14px; font-weight: 700; color: #16324a; }
+.pane .head .db { font-size: 12px; color: #5b6b7c; font-family: Consolas, "Cascadia Mono", monospace; }
+table { border-collapse: collapse; margin: 12px 16px 16px; font-size: 12.5px; }
+th { background: #edf3f9; color: #16324a; text-align: left; padding: 6px 10px; border: 1px solid #c9d6e3; white-space: nowrap; }
+td { padding: 5px 10px; border: 1px solid #d7e0e9; font-family: Consolas, "Cascadia Mono", monospace; white-space: nowrap; }
+td.txt { font-family: "Microsoft YaHei UI", "Microsoft YaHei", sans-serif; white-space: normal; }
+tr:nth-child(even) td { background: #fafcfe; }
+.pass { color: #146c33; font-weight: 700; }
+.fail { color: #a01b1b; font-weight: 700; }
+.split { display: flex; margin: 14px 16px 6px; border-radius: 8px; overflow: hidden; border: 1px solid #c9d6e3; }
+.seg { padding: 14px 16px; color: #fff; }
+.seg .a { font-size: 15px; font-weight: 800; }
+.seg .b { font-size: 12px; margin-top: 4px; opacity: .95; font-family: Consolas, monospace; }
+.train { background: #2c6e49; width: 83.3%; }
+.test { background: #9c4a1a; width: 16.7%; }
+.meta { margin: 8px 16px 14px; font-size: 12px; color: #5b6b7c; line-height: 1.6; }
+.foot { margin-top: 4px; font-size: 12px; color: #5b6b7c; line-height: 1.6; }
+.note { margin: 10px 16px 14px; padding: 9px 12px; border-radius: 6px; background: #fff7e6; border: 1px solid #f0d9a8;
+        color: #7a5300; font-size: 12.5px; line-height: 1.6; }
+</style></head><body><div class="page"><div class="banner"><div class="t1">第 15 周 · 销量数据集构造 · SQL 质量检查（sql/quality_checks.sql）</div><div class="t2">数据库：<code>HeyTeaStoreDB_W15Test_a46886afc4df</code>（一次性测试库，执行后已删除）　|　实例：<code>lpc:.\SQLEXPRESS</code>　|　SQL Server 17.0.1000.7　|　输入模式：<code>upstream</code>　|　特征 SQL：<code>sql/feature_dataset.sql</code>　|　生成时间(UTC)：<code>2026-12-22T09:43:50Z</code></div></div><div class="kpis"><div class="kpi ok"><div class="n">18/18</div><div class="l">SQL 质量检查通过</div></div><div class="kpi ok"><div class="n">10/10</div><div class="l">CSV 审计通过</div></div><div class="kpi ok"><div class="n">5/5</div><div class="l">泄漏负例测试通过</div></div><div class="kpi ok"><div class="n">TRUE</div><div class="l">all_passed</div></div></div><div class="pane"><div class="head"><span class="who">检查项 C01—C18：行数 / 唯一性 / 日期 / 零销量 / 口径 / 标记 / 划分</span><span class="db">数据来源：result/quality-checks.json</span></div><table><thead><tr><th>编号</th><th>检查项</th><th>实际</th><th>结果</th></tr></thead><tbody><tr><td>C01</td><td class="txt">行数 = 10 个商品 × 90 天 = 900</td><td>900</td><td class="txt pass">通过</td></tr><tr><td>C02</td><td class="txt">(sale_date, product_id) 唯一，无重复</td><td>重复组=0</td><td class="txt pass">通过</td></tr><tr><td>C03</td><td class="txt">日期跨度 90 天：2026-09-14 ~ 2026-12-12</td><td>90 天：2026-09-14 ~ 2026-12-12</td><td class="txt pass">通过</td></tr><tr><td>C04</td><td class="txt">日期连续，90 天无缺口</td><td>缺口=0</td><td class="txt pass">通过</td></tr><tr><td>C05</td><td class="txt">每天都有 10 个商品（10 行 / 10 个不同 product_id）</td><td>行数 min=10, max=10；商品 min=10, max=10</td><td class="txt pass">通过</td></tr><tr><td>C06</td><td class="txt">商品范围恰为在售 10 个：P001—P010</td><td>编码数=10，product_id 数=10，越界行=0</td><td class="txt pass">通过</td></tr><tr><td>C07</td><td class="txt">无销售日期保留并补 0（零销量行存在且三指标全 0）</td><td>零销量行=30，其中非 0=0</td><td class="txt pass">通过</td></tr><tr><td>C08</td><td class="txt">销量/订单数/金额与已完成订单明细重算一致</td><td>差异行=0</td><td class="txt pass">通过</td></tr><tr><td>C09</td><td class="txt">已取消订单存在且未计入销量</td><td>已取消订单=209，已取消明细行=299，取消数量=322，受影响网格行=241</td><td class="txt pass">通过</td></tr><tr><td>C10</td><td class="txt">零销量与正销量的内部关系自洽</td><td>零销量但订单数非0=0，正销量但无订单=0，正销量但金额&lt;=0=0</td><td class="txt pass">通过</td></tr><tr><td>C11</td><td class="txt">无负数指标</td><td>负数行=0</td><td class="txt pass">通过</td></tr><tr><td>C12</td><td class="txt">必填列无 NULL；holiday_name 仅在节假日非空</td><td>必填 NULL=0，holiday_name 不符=0</td><td class="txt pass">通过</td></tr><tr><td>C13</td><td class="txt">is_weekend 与真实周末一致</td><td>不符行=0</td><td class="txt pass">通过</td></tr><tr><td>C14</td><td class="txt">is_holiday / holiday_name 与固定节假日映射一致，且至少含 2 个节日</td><td>不符行=0，节假日网格行=80，节日名称数=2</td><td class="txt pass">通过</td></tr><tr><td>C15</td><td class="txt">同一商品各行的编码/名称/分类/价格一致</td><td>属性冲突商品=0</td><td class="txt pass">通过</td></tr><tr><td>C16</td><td class="txt">按日期先后划分：train 75 天 / test 15 天，MAX(train) &lt; MIN(test)</td><td>train=75 天（2026-09-14 ~ 2026-11-27）；test=15 天（2026-11-28 ~ 2026-12-12）</td><td class="txt pass">通过</td></tr><tr><td>C17</td><td class="txt">划分后行数：train 750 / test 150</td><td>train=750，test=150</td><td class="txt pass">通过</td></tr><tr><td>C18</td><td class="txt">训练集与测试集日期不交叉、无重叠</td><td>交叉日期=0</td><td class="txt pass">通过</td></tr></tbody></table></div><div class="foot">前置：tools/run_quality_checks.py 在同一会话按 data/feature_dataset.csv 建临时表 #w15_feature，再执行 sql/quality_checks.sql；后台用 orders / order_item 独立重算比对，不改业务表。</div></div></body></html>

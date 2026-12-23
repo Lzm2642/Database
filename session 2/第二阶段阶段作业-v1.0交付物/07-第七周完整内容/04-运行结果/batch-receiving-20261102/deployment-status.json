@@ -1,0 +1,12 @@
+{
+  "formal_database_permission_installed": true,
+  "business_data_modified": false,
+  "targeted_tests": "58 passed in 106.91s",
+  "focused_ui_recheck": "2 passed in 7.90s",
+  "historical_rejection": "Automatic approval review rejected persistent formal database permission change pending explicit user approval",
+  "approved_permission": "GRANT INSERT ON dbo.material_batch TO role_app",
+  "user_explicitly_approved": true,
+  "deployment_evidence": "approved-deployment.json",
+  "manager_permissions_enabled": true,
+  "manager_regression": "122 passed in 204.35s"
+}

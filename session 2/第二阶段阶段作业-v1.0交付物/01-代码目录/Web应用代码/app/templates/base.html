@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}喜茶门店管理系统{% endblock %}</title>
+  <style>
+    :root {
+      --green: #0f7b5f;
+      --green-dark: #0a5c47;
+      --ink: #1f2933;
+      --muted: #6b7785;
+      --line: #e3e8ee;
+      --bg: #f5f7f6;
+      --card: #ffffff;
+      --danger: #b42318;
+      --danger-bg: #fef3f2;
+      --ok-bg: #ecfdf3;
+      --ok: #067647;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: var(--green); }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 24px;
+      background: var(--green);
+      color: #fff;
+    }
+    .brand {
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+      text-decoration: none;
+      letter-spacing: .5px;
+      white-space: nowrap;
+    }
+    .nav {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      font-size: 14px;
+    }
+    .nav a {
+      color: rgba(255,255,255,.86);
+      text-decoration: none;
+      padding: 4px 2px;
+      border-bottom: 2px solid transparent;
+    }
+    .nav a:hover {
+      color: #fff;
+      border-bottom-color: rgba(255,255,255,.8);
+    }
+    .userbox {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .role {
+      padding: 2px 10px;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    .userbox form { margin: 0; }
+    .userbox button {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,.7);
+      color: #fff;
+      border-radius: 8px;
+      padding: 5px 12px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .userbox button:hover { background: rgba(255,255,255,.14); }
+    main {
+      width: min(960px, calc(100% - 32px));
+      margin: 32px auto 64px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(15, 48, 38, .05);
+    }
+    h1 { margin: 0 0 8px; font-size: 26px; }
+    h2 { margin: 0 0 8px; font-size: 17px; }
+    .muted { color: var(--muted); }
+    .login-wrap {
+      min-height: calc(100vh - 180px);
+      display: grid;
+      place-items: center;
+    }
+    .login-card { width: min(440px, 100%); }
+    label {
+      display: block;
+      margin: 16px 0 6px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+    }
+    input:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(15, 123, 95, .12);
+    }
+    button.primary {
+      width: 100%;
+      margin-top: 20px;
+      padding: 11px 16px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--green);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary:hover { background: var(--green-dark); }
+    .alert {
+      margin: 14px 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecdca;
+      font-size: 14px;
+    }
+    .alert.success {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border-color: #abefc6;
+    }
+    .flash { margin-bottom: 16px; }
+    .page-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .page-head h1 { margin: 0; font-size: 24px; }
+    .btn {
+      display: inline-block;
+      border: 1px solid var(--green);
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 9px;
+      padding: 7px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn:hover { background: var(--green-dark); }
+    .btn.ghost {
+      background: #fff;
+      color: var(--green);
+    }
+    .btn.ghost:hover { background: #eef7f3; }
+    .btn.danger {
+      background: #fff;
+      color: var(--danger);
+      border-color: #fecdca;
+    }
+    .btn.small { padding: 4px 10px; font-size: 13px; }
+    .filters {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      padding: 16px;
+      margin-bottom: 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .filters label {
+      margin: 0 0 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .filters .field { display: flex; flex-direction: column; }
+    .filters input, .filters select {
+      width: auto;
+      min-width: 150px;
+      padding: 8px 10px;
+      font-size: 14px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 720px;
+    }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    th {
+      background: #f0f4f2;
+      color: #344054;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #fafcfb; }
+    .pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #eef2f0;
+      color: #475467;
+    }
+    .pill.on { background: var(--ok-bg); color: var(--ok); }
+    .pill.off { background: #f2f4f7; color: #667085; }
+    .pill.warn { background: var(--danger-bg); color: var(--danger); }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px 24px;
+      margin: 18px 0 24px;
+    }
+    .detail-grid dt {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .detail-grid dd {
+      margin: 2px 0 0;
+      font-size: 15px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0 18px;
+    }
+    .form-grid label { display: block; }
+    .form-grid .full { grid-column: 1 / -1; }
+    textarea {
+      width: 100%;
+      min-height: 88px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font: inherit;
+      resize: vertical;
+    }
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 15px;
+      background: #fff;
+    }
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .readonly {
+      background: #f2f4f7;
+      color: #667085;
+    }
+    @media (max-width: 720px) {
+      .nav { display: none; }
+      .topbar { padding: 12px 16px; }
+      main { margin-top: 20px; }
+      .card { padding: 20px; }
+    }
+    .demo {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .demo ul { margin: 8px 0 0; padding-left: 20px; }
+    .hero { margin-bottom: 22px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .badge.ok { color: var(--ok); background: var(--ok-bg); }
+    .badge.bad { color: var(--danger); background: var(--danger-bg); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .grid .card { padding: 20px; }
+    .tag {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #eef2f0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .error-card { max-width: 560px; margin: 40px auto; text-align: center; }
+    .error-code {
+      font-size: 56px;
+      font-weight: 800;
+      color: var(--green);
+      line-height: 1.1;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('page.index') if current_user else url_for('auth.login') }}">喜茶门店管理系统</a>
+    {% if current_user %}
+      <nav class="nav">
+        <a href="{{ url_for('product.index') }}">商品</a>
+        {% if current_user.role == 'customer' %}<a href="{{ url_for('customer_order.customer_new') }}">自助点单</a>{% endif %}
+        {% if current_user.role == 'customer' %}<a href="{{ url_for('page.my_orders') }}">我的订单</a>{% endif %}
+        {% if current_user.role in ('clerk','manager') %}<a href="{{ url_for('order.new') }}">下单</a>{% endif %}
+        {% if current_user.role in ('clerk', 'manager') %}
+          <a href="{{ url_for('order.index') }}">订单</a>
+        {% endif %}
+        {% if current_user.role in ('clerk', 'manager', 'stockkeeper') %}
+          <a href="{{ url_for('inventory.index') }}">库存</a>
+        {% endif %}
+      </nav>
+      <div class="userbox">
+        <span>{{ current_user.display_name }}</span>
+        <span class="role">{{ current_user.role_label }}</span>
+        <form method="post" action="{{ url_for('auth.logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit">退出</button>
+        </form>
+      </div>
+    {% endif %}
+  </header>
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash">
+          {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

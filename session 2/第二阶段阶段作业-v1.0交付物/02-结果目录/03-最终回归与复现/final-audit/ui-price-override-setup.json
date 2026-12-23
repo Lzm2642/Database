@@ -1,0 +1,7 @@
+{
+  "database": "HeyTeaStoreDB_W2Test_4a31cd266b9d",
+  "product": "P008",
+  "addon": "芝士奶盖",
+  "product_specific_adjust": "2.00",
+  "purpose": "Synthetic UI contract test in disposable database only"
+}

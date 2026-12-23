@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}首页 · 喜茶门店管理系统{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>欢迎，{{ user.display_name }}</h1>
+  <p class="muted">
+    当前角色：{{ user.role_label }}
+    {% if user.employee_id %} · 员工编号 #{{ user.employee_id }}{% endif %}
+    {% if user.member_id %} · 会员编号 #{{ user.member_id }}{% endif %}
+  </p>
+  <p>
+    <span class="badge {{ 'ok' if db_ok else 'bad' }}">
+      数据库连接：{{ '正常' if db_ok else '异常' }}
+    </span>
+  </p>
+</section>
+
+<section class="grid">
+  {% if user.role in ('customer','clerk','manager') %}
+  <article class="card"><h2>{{ '自助点单' if user.role == 'customer' else '下单' }}</h2>
+    <p class="muted">选择饮品与数量，确认金额后提交。</p>
+    <a class="btn ghost small" href="{{ url_for('customer_order.customer_new') if user.role == 'customer' else url_for('order.new') }}">开始点单</a>
+  </article>
+  {% endif %}
+  <article class="card">
+    <h2>商品</h2>
+    <p class="muted">查询商品、查看规格与配方{% if user.role == 'manager' %}，并可新增、编辑、上下架{% endif %}。</p>
+    <a class="btn ghost small" href="{{ url_for('product.index') }}">进入商品</a>
+  </article>
+  {% if user.role in ('clerk', 'manager') %}
+    <article class="card">
+      <h2>订单</h2>
+      <p class="muted">查询订单列表与明细，核对金额与定制信息。</p>
+      <a class="btn ghost small" href="{{ url_for('order.index') }}">进入订单</a>
+    </article>
+  {% endif %}
+  {% if user.role in ('clerk', 'manager', 'stockkeeper') %}
+    <article class="card">
+      <h2>库存</h2>
+      <p class="muted">查看可用库存、库存预警线与补货缺口{% if user.role in ('manager','stockkeeper') %}，登记入库及盘点调整{% endif %}。</p>
+      <a class="btn ghost small" href="{{ url_for('inventory.index') }}">进入库存</a>
+    </article>
+  {% endif %}
+</section>
+
+<p class="muted" style="margin-top: 22px;">
+  {{ '如需更换已提交订单的商品或数量，请联系店员。' if user.role == 'customer' else '订单和库存的操作权限按当前账号身份开放。' }}
+</p>
+{% endblock %}

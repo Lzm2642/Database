@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}登录 · 喜茶门店管理系统{% endblock %}
+{% block content %}
+<div class="login-wrap">
+  <section class="card login-card">
+    <h1>登录</h1>
+    <p class="muted">使用员工编号或会员手机号登录</p>
+
+    {% if error %}
+      <div class="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('auth.login') }}">
+      <input type="hidden" name="next" value="{{ next_url }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="username">账号</label>
+      <input id="username" name="username" value="{{ username }}" autocomplete="username" autofocus required>
+
+      <label for="password">密码</label>
+      <input id="password" type="password" name="password" autocomplete="current-password" required>
+
+      <button class="primary" type="submit">登录</button>
+    </form>
+
+    <div class="demo">
+      <p>演示账号（密码均为 Demo@123）</p>
+      <ul>
+        <li>E001 陈店长 · 店长</li>
+        <li>E002 林店员 · 店员</li>
+        <li>E003 周库管 · 库管员</li>
+        <li>E005 郑库管 · 已停用（登录失败反例）</li>
+        <li>13800000001 张三 · 顾客</li>
+      </ul>
+    </div>
+  </section>
+</div>
+{% endblock %}

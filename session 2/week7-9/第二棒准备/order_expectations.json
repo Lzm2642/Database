@@ -1,0 +1,321 @@
+{
+  "scope": "离线测试预期；不是应用测试通过记录；所有金额与用量用十进制字符串",
+  "baseline_cases": [
+    {
+      "id": "O01_P002_TWO",
+      "items": [
+        {
+          "product_code": "P002",
+          "quantity": 2
+        }
+      ],
+      "amount": "58.00",
+      "consumption": {
+        "M003": "10.00",
+        "M010": "200.00",
+        "M017": "60.00"
+      },
+      "inventory_after": {
+        "M003": "5090.00",
+        "M010": "5000.00",
+        "M017": "1840.00"
+      },
+      "new_orders": 1,
+      "new_items": 1,
+      "new_hold_logs": 3
+    },
+    {
+      "id": "O01_SHARED_MATERIAL",
+      "items": [
+        {
+          "product_code": "P002",
+          "quantity": 2
+        },
+        {
+          "product_code": "P004",
+          "quantity": 3
+        }
+      ],
+      "amount": "142.00",
+      "consumption": {
+        "M003": "25.00",
+        "M010": "200.00",
+        "M012": "300.00",
+        "M017": "60.00"
+      },
+      "inventory_after": {
+        "M003": "5075.00",
+        "M010": "5000.00",
+        "M012": "3800.00",
+        "M017": "1840.00"
+      },
+      "new_orders": 1,
+      "new_items": 2,
+      "new_hold_logs": 4
+    },
+    {
+      "id": "O01_P008_TWO",
+      "items": [
+        {
+          "product_code": "P008",
+          "quantity": 2
+        }
+      ],
+      "amount": "36.00",
+      "consumption": {
+        "M002": "10.00"
+      },
+      "inventory_after": {
+        "M002": "3590.00"
+      },
+      "new_orders": 1,
+      "new_items": 1,
+      "new_hold_logs": 1
+    }
+  ],
+  "isolated_fixture_cases": [
+    {
+      "id": "O02_BATCH_SPLIT",
+      "items": [
+        {
+          "product_code": "P005",
+          "quantity": 3
+        }
+      ],
+      "amount": "75.00",
+      "setup": {
+        "M001": {
+          "inventory": "20.00",
+          "batches": [
+            {
+              "alias": "TEA_A",
+              "in_quantity": "4.00",
+              "remaining": "4.00",
+              "expires_after_minutes": 60
+            },
+            {
+              "alias": "TEA_B",
+              "in_quantity": "16.00",
+              "remaining": "16.00",
+              "expires_after_minutes": 120
+            }
+          ]
+        },
+        "M007": {
+          "inventory": "100.00",
+          "batches": [
+            {
+              "alias": "CHEESE_A",
+              "in_quantity": "20.00",
+              "remaining": "20.00",
+              "expires_after_minutes": 60
+            },
+            {
+              "alias": "CHEESE_B",
+              "in_quantity": "80.00",
+              "remaining": "80.00",
+              "expires_after_minutes": 120
+            }
+          ]
+        }
+      },
+      "consumption": {
+        "M001": "18.00",
+        "M007": "90.00"
+      },
+      "batch_consumption": {
+        "TEA_A": "4.00",
+        "TEA_B": "14.00",
+        "CHEESE_A": "20.00",
+        "CHEESE_B": "70.00"
+      },
+      "batch_remaining": {
+        "TEA_A": "0.00",
+        "TEA_B": "2.00",
+        "CHEESE_A": "0.00",
+        "CHEESE_B": "10.00"
+      },
+      "inventory_after": {
+        "M001": "2.00",
+        "M007": "10.00"
+      },
+      "new_hold_logs": 4,
+      "cancel_restores": {
+        "TEA_A": "4.00",
+        "TEA_B": "14.00",
+        "CHEESE_A": "20.00",
+        "CHEESE_B": "70.00"
+      },
+      "cancel_new_restore_logs": 4,
+      "repeat_cancel_new_restore_logs": 0
+    },
+    {
+      "id": "O03_SHORTAGE",
+      "items": [
+        {
+          "product_code": "P008",
+          "quantity": 2
+        }
+      ],
+      "setup": {
+        "M002": {
+          "inventory": "5.00",
+          "batches": []
+        }
+      },
+      "required": {
+        "M002": "10.00"
+      },
+      "expected_error": "E4001",
+      "orders_delta": 0,
+      "items_delta": 0,
+      "logs_delta": 0,
+      "inventory_delta": "0.00"
+    },
+    {
+      "id": "X02_LAST_CUP",
+      "items_per_request": [
+        {
+          "product_code": "P008",
+          "quantity": 1
+        }
+      ],
+      "setup": {
+        "M002": {
+          "inventory": "5.00",
+          "batches": []
+        }
+      },
+      "concurrent_requests": 2,
+      "expected_success_count": 1,
+      "expected_business_failure_count": 1,
+      "expected_final_inventory": {
+        "M002": "0.00"
+      },
+      "expected_new_orders": 1,
+      "expected_new_items": 1,
+      "expected_new_hold_logs": 1
+    }
+  ],
+  "customer_cases_note": "顾客请求向量待接应用后执行；verify_expectations.py仅核算baseline_cases及isolated_fixture_cases，不验证本组登录/HTTP行为。",
+  "customer_cases": [
+    {
+      "id": "C01_CUSTOMER_SUBMIT",
+      "session": {
+        "app_role": "customer",
+        "member_id": 1
+      },
+      "payload": {
+        "items": [
+          {
+            "product_code": "P002",
+            "quantity": 2
+          }
+        ],
+        "payment_method": "微信"
+      },
+      "expected": {
+        "member_id": 1,
+        "source": "到店",
+        "platform": null,
+        "platform_order_no": null,
+        "delivery_status": null,
+        "pickup_no": "服务端生成的非空唯一值",
+        "status": "排队中",
+        "amount": "58.00"
+      }
+    },
+    {
+      "id": "C02_FORGED_CUSTOMER_FIELDS",
+      "session": {
+        "app_role": "customer",
+        "member_id": 1
+      },
+      "payload": {
+        "items": [
+          {
+            "product_code": "P002",
+            "quantity": 2
+          }
+        ],
+        "member_id": 2,
+        "amount": "0.00",
+        "source": "外卖",
+        "platform": "美团",
+        "pickup_no": "FORGED",
+        "payment_method": "支付宝"
+      },
+      "expected": {
+        "member_id": 1,
+        "source": "到店",
+        "platform": null,
+        "amount": "58.00",
+        "pickup_no_not_equal": "FORGED"
+      }
+    },
+    {
+      "id": "C03_EXPIRED_MEMBER_SESSION",
+      "session": {
+        "app_role": "customer",
+        "member_id": null
+      },
+      "expected_error": "E2001",
+      "expected_http": 401,
+      "business_data_changes": 0
+    },
+    {
+      "id": "C04_OTHER_MEMBER_RESULT",
+      "session": {
+        "app_role": "customer",
+        "member_id": 1
+      },
+      "target_order_member_id": 2,
+      "expected_http": 404,
+      "business_data_changes": 0
+    },
+    {
+      "id": "C05_CUSTOMER_CANNOT_CANCEL",
+      "session": {
+        "app_role": "customer",
+        "member_id": 1
+      },
+      "method": "POST",
+      "route": "/orders/<id>/cancel",
+      "expected_error": "E2002",
+      "expected_http": 403,
+      "business_data_changes": 0
+    },
+    {
+      "id": "C06_SHARED_ORDER_SERVICE",
+      "actors": [
+        {
+          "app_role": "clerk",
+          "employee_id": 2
+        },
+        {
+          "app_role": "customer",
+          "member_id": 1
+        }
+      ],
+      "payload": {
+        "items": [
+          {
+            "product_code": "P002",
+            "quantity": 2
+          }
+        ],
+        "payment_method": "微信"
+      },
+      "setup_note": "每个身份在独立初始库存快照执行，复用同一create_order服务",
+      "expected": {
+        "amount": "58.00",
+        "consumption": {
+          "M003": "10.00",
+          "M010": "200.00",
+          "M017": "60.00"
+        },
+        "transaction_rollback_on_failure": true
+      }
+    }
+  ]
+}

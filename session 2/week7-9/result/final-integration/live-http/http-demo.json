@@ -1,0 +1,91 @@
+{
+  "execution": "Agent-executed real HTTP demonstration; not a human signature",
+  "database": "HeyTeaStoreDB_W2Test_708d84b21dc3",
+  "server": ".",
+  "url": "http://127.0.0.1:5017/orders",
+  "product": "P008",
+  "initial_stock": "5.00",
+  "required_per_cup": "5.00",
+  "before": {
+    "orders": 42,
+    "order_item": 71,
+    "inventory_log": 46,
+    "stock": "5.00"
+  },
+  "requests": [
+    {
+      "client": 1,
+      "started_utc": "2026-11-01T14:28:34.957697+00:00",
+      "finished_utc": "2026-11-01T14:28:35.033824+00:00",
+      "http_status": 201,
+      "response": {
+        "data": {
+          "amount": "18.00",
+          "order_id": 61,
+          "order_no": "W2DE45E1CC3D3649AFA5",
+          "pickup_no": "7BC1306C42",
+          "status": "排队中"
+        },
+        "error": null,
+        "ok": true,
+        "redirect": "/orders/61",
+        "request_id": "8ef6399e8c2748f1ab8e9b4e06a3c50f"
+      }
+    },
+    {
+      "client": 2,
+      "started_utc": "2026-11-01T14:28:34.957509+00:00",
+      "finished_utc": "2026-11-01T14:28:35.035592+00:00",
+      "http_status": 409,
+      "response": {
+        "data": null,
+        "error": {
+          "code": "E4001",
+          "message": "原料库存不足"
+        },
+        "ok": false,
+        "request_id": "74fdb5f3ff3d49119cf7041f01c5978a"
+      }
+    }
+  ],
+  "after": {
+    "orders": 43,
+    "order_item": 72,
+    "inventory_log": 47,
+    "stock": "0.00"
+  },
+  "production_requests": [
+    {
+      "action": "start",
+      "http_status": 200,
+      "response": {
+        "data": {
+          "already_applied": false,
+          "order_id": 61,
+          "status": "制作中"
+        },
+        "error": null,
+        "ok": true,
+        "redirect": "/orders/61",
+        "request_id": "17805db2386d4eee9890904643d53ecf"
+      }
+    },
+    {
+      "action": "complete",
+      "http_status": 200,
+      "response": {
+        "data": {
+          "already_applied": false,
+          "order_id": 61,
+          "status": "已完成"
+        },
+        "error": null,
+        "ok": true,
+        "redirect": "/orders/61",
+        "request_id": "61352ae5cbbd411bbe7b7cf607a6035f"
+      }
+    }
+  ],
+  "production_changes_no_stock_or_counts": true,
+  "passed": true
+}

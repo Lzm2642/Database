@@ -1,0 +1,54 @@
+{
+  "execution": "Agent-executed real HTTP demonstration; not a human signature",
+  "database": "HeyTeaStoreDB_W2Test_a7653eb1a52a",
+  "server": ".",
+  "url": "http://127.0.0.1:5017/orders",
+  "product": "P008",
+  "initial_stock": "5.00",
+  "required_per_cup": "5.00",
+  "before": {
+    "orders": 42,
+    "order_item": 71,
+    "inventory_log": 46,
+    "stock": "5.00"
+  },
+  "requests": [
+    {
+      "client": 1,
+      "started_utc": "2026-10-29T17:07:15.979148+00:00",
+      "finished_utc": "2026-10-29T17:07:15.991173+00:00",
+      "http_status": 201,
+      "response": {
+        "data": {
+          "amount": "18.00",
+          "order_id": 59,
+          "order_no": "W23E058BC521C0497FA5",
+          "pickup_no": "CB641F5BBA",
+          "status": "排队中"
+        },
+        "ok": true,
+        "redirect": "/orders/59"
+      }
+    },
+    {
+      "client": 2,
+      "started_utc": "2026-10-29T17:07:15.978841+00:00",
+      "finished_utc": "2026-10-29T17:07:16.000272+00:00",
+      "http_status": 409,
+      "response": {
+        "error": {
+          "code": "E4001",
+          "message": "原料库存不足"
+        },
+        "ok": false
+      }
+    }
+  ],
+  "after": {
+    "orders": 43,
+    "order_item": 72,
+    "inventory_log": 47,
+    "stock": "0.00"
+  },
+  "passed": true
+}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}点单结果 · 喜茶门店管理系统{% endblock %}
+{% block content %}
+<section class="card"><h1>点单成功</h1><p>取餐号：<strong>{{ order.pickup_no }}</strong> · {{ order.status }}</p>
+<p>订单号：{{ order.order_no }} · 金额 ¥{{ order.amount }}</p>
+<table><thead><tr><th>商品</th><th>数量</th><th>单价快照</th><th>小计</th><th>偏好</th></tr></thead>
+<tbody>{% for i in items %}<tr><td>{{ i.product_name }}</td><td>{{ i.quantity }}</td><td>{{ i.unit_price }}</td><td>{{ i.line_amount }}</td><td>{{ i.customization_label }}</td></tr>{% endfor %}</tbody></table>
+<p>备注：{{ order.remark or '无' }}</p><a class="btn" href="{{ url_for('customer_order.customer_new') }}">继续点单</a>
+</section>
+{% endblock %}

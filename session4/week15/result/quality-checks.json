@@ -1,0 +1,293 @@
+{
+  "generated_at_utc": "2026-12-23T02:49:39Z",
+  "database": "HeyTeaStoreDB_W15Test_45a90aaee098",
+  "server_version": "Microsoft SQL Server 2022 (RTM) - 16.0.1000.6 (X64) Oct 8 2022 05:58:25 Copyright (C) 2022 Microsoft Corporation Express Edition (64-bit) on Windows 10 Home China 10.0 <X64> (Build 26300: ) (Hypervisor)",
+  "collation": "Chinese_PRC_CI_AS",
+  "csv_dir": "data",
+  "quality_sql": {
+    "path": "quality_checks.sql",
+    "sha256": "ba46ebf8ea10d1605341341e744e051598235d2b97cf16c80916f8b4086cec00"
+  },
+  "feature_csv": {
+    "path": "feature_dataset.csv",
+    "rows_loaded_into_temp": 900,
+    "sha256": "71166bc16c1e388f4b40c6208d96064a92e46d7c73925930cb8145217d9fd8c2"
+  },
+  "checks": [
+    {
+      "check_id": "C01",
+      "check_name": "行数 = 10 个商品 × 90 天 = 900",
+      "expected": "900",
+      "actual": "900",
+      "pass": true,
+      "detail": "COUNT(*) FROM feature_dataset"
+    },
+    {
+      "check_id": "C02",
+      "check_name": "(sale_date, product_id) 唯一，无重复",
+      "expected": "重复组=0",
+      "actual": "重复组=0",
+      "pass": true,
+      "detail": "GROUP BY sale_date, product_id HAVING COUNT(*)>1"
+    },
+    {
+      "check_id": "C03",
+      "check_name": "日期跨度 90 天：2026-09-14 ~ 2026-12-12",
+      "expected": "90 天：2026-09-14 ~ 2026-12-12",
+      "actual": "90 天：2026-09-14 ~ 2026-12-12",
+      "pass": true,
+      "detail": "COUNT(DISTINCT sale_date)、MIN/MAX(sale_date)"
+    },
+    {
+      "check_id": "C04",
+      "check_name": "日期连续，90 天无缺口",
+      "expected": "相邻日期差均为 1 天，缺口=0",
+      "actual": "缺口=0",
+      "pass": true,
+      "detail": "ROW_NUMBER() 相邻日期 DATEDIFF=1"
+    },
+    {
+      "check_id": "C05",
+      "check_name": "每天都有 10 个商品（10 行 / 10 个不同 product_id）",
+      "expected": "每天 10 行、10 个商品，异常天=0",
+      "actual": "行数 min=10, max=10；商品 min=10, max=10",
+      "pass": true,
+      "detail": "按 sale_date 分组检查行数与 DISTINCT product_id"
+    },
+    {
+      "check_id": "C06",
+      "check_name": "商品范围恰为在售 10 个：P001—P010",
+      "expected": "10 个编码，越界行=0",
+      "actual": "编码数=10，product_id 数=10，越界行=0",
+      "pass": true,
+      "detail": "product_code NOT IN (P001..P010) 计 0；P011 不应出现"
+    },
+    {
+      "check_id": "C07",
+      "check_name": "无销售日期保留并补 0（零销量行存在且三指标全 0）",
+      "expected": "零销量行>0 且其中非 0 行=0",
+      "actual": "零销量行=30，其中非 0=0",
+      "pass": true,
+      "detail": "sales_qty=0 的行数（不能缺行）；同时要求 order_count=0、sales_amount=0"
+    },
+    {
+      "check_id": "C08",
+      "check_name": "销量/订单数/金额与已完成订单明细重算一致",
+      "expected": "差异行=0",
+      "actual": "差异行=0",
+      "pass": true,
+      "detail": "对 orders(status=已完成) JOIN order_item 按日/商品重算 qty、COUNT(DISTINCT order_id)、SUM(qty*unit_price)"
+    },
+    {
+      "check_id": "C09",
+      "check_name": "已取消订单存在且未计入销量",
+      "expected": "已取消明细>0 且受影响网格行>0",
+      "actual": "已取消订单=209，已取消明细行=299，取消数量=322，受影响网格行=241",
+      "pass": true,
+      "detail": "全状态口径 SUM(qty) > feature.sales_qty 的行数；若为 0 则无法证明过滤生效"
+    },
+    {
+      "check_id": "C10",
+      "check_name": "零销量与正销量的内部关系自洽",
+      "expected": "零销量: order_count=0、sales_amount=0；正销量: order_count>=1、sales_amount>0",
+      "actual": "零销量但订单数非0=0，正销量但无订单=0，正销量但金额<=0=0",
+      "pass": true,
+      "detail": "逐行 CASE 统计不满足行数"
+    },
+    {
+      "check_id": "C11",
+      "check_name": "无负数指标",
+      "expected": "负数行=0",
+      "actual": "负数行=0",
+      "pass": true,
+      "detail": "sales_qty/order_count/sales_amount/price < 0 的行数"
+    },
+    {
+      "check_id": "C12",
+      "check_name": "必填列无 NULL；holiday_name 仅在节假日非空",
+      "expected": "必填 NULL=0，holiday_name 规则不符=0",
+      "actual": "必填 NULL=0，holiday_name 不符=0",
+      "pass": true,
+      "detail": "11 个必填列 IS NULL 计数；is_holiday=1 时 holiday_name 非空，=0 时为空（NULL 或空串）"
+    },
+    {
+      "check_id": "C13",
+      "check_name": "is_weekend 与真实周末一致",
+      "expected": "不符行=0",
+      "actual": "不符行=0",
+      "pass": true,
+      "detail": "1900-01-01（周一）起 DATEDIFF % 7 IN (5,6) 判定周六/周日，不依赖 DATEFIRST"
+    },
+    {
+      "check_id": "C14",
+      "check_name": "is_holiday / holiday_name 与固定节假日映射一致，且至少含 2 个节日",
+      "expected": "不符行=0，节日行>0，节日名称>=2",
+      "actual": "不符行=0，节假日网格行=80，节日名称数=2",
+      "pass": true,
+      "detail": "手工映射：2026-09-25 中秋节；2026-10-01 ~ 10-07 国庆节"
+    },
+    {
+      "check_id": "C15",
+      "check_name": "同一商品各行的编码/名称/分类/价格一致",
+      "expected": "属性冲突商品=0",
+      "actual": "属性冲突商品=0",
+      "pass": true,
+      "detail": "按 product_id 分组检查 COUNT(DISTINCT product_code/name/category_id/price) 均 <=1"
+    },
+    {
+      "check_id": "C16",
+      "check_name": "按日期先后划分：train 75 天 / test 15 天，MAX(train) < MIN(test)",
+      "expected": "75 天 / 15 天，且 MAX(train) < MIN(test)",
+      "actual": "train=75 天（2026-09-14 ~ 2026-11-27）；test=15 天（2026-11-28 ~ 2026-12-12）",
+      "pass": true,
+      "detail": "按 sale_date 升序 ROW_NUMBER()，前 total-15 天为 train，其余为 test（无随机）"
+    },
+    {
+      "check_id": "C17",
+      "check_name": "划分后行数：train 750 / test 150",
+      "expected": "train=750，test=150",
+      "actual": "train=750，test=150",
+      "pass": true,
+      "detail": "train 行数 = 75×10，test 行数 = 15×10"
+    },
+    {
+      "check_id": "C18",
+      "check_name": "训练集与测试集日期不交叉、无重叠",
+      "expected": "交叉日期=0",
+      "actual": "交叉日期=0",
+      "pass": true,
+      "detail": "train 日期集合与 test 日期集合交集"
+    }
+  ],
+  "csv_audit": [
+    {
+      "check_id": "P01",
+      "check_name": "三个 CSV 表头均为 12 列且顺序一致",
+      "expected": "特征：12 列",
+      "actual": "feature=12 列，train=12 列，test=12 列",
+      "pass": true
+    },
+    {
+      "check_id": "P02",
+      "check_name": "行数：feature=900，train=750，test=150",
+      "expected": "900 / 750 / 150",
+      "actual": "900 / 750 / 150",
+      "pass": true
+    },
+    {
+      "check_id": "P03",
+      "check_name": "训练集 75 个日期、测试集 15 个日期",
+      "expected": "75 / 15",
+      "actual": "75 / 15",
+      "pass": true
+    },
+    {
+      "check_id": "P04",
+      "check_name": "MAX(train.sale_date) < MIN(test.sale_date)",
+      "expected": "严格小于",
+      "actual": "2026-11-27 < 2026-11-28",
+      "pass": true
+    },
+    {
+      "check_id": "P05",
+      "check_name": "train 与 test 日期无交集、无交叉",
+      "expected": "交集=0",
+      "actual": "交集=0",
+      "pass": true
+    },
+    {
+      "check_id": "P06",
+      "check_name": "train 与 test 并集等于全部 90 个日期且无遗漏",
+      "expected": "90 个日期",
+      "actual": "并集=90",
+      "pass": true
+    },
+    {
+      "check_id": "P07",
+      "check_name": "train ∪ test 逐行等于 feature_dataset（不重不漏）",
+      "expected": "等于",
+      "actual": "行数 750+150=900，feature=900",
+      "pass": true
+    },
+    {
+      "check_id": "P08",
+      "check_name": "test 为日期最晚的 15 天连续区间",
+      "expected": "2026-11-28 ~ 2026-12-12",
+      "actual": "2026-11-28 ~ 2026-12-12",
+      "pass": true
+    },
+    {
+      "check_id": "P09",
+      "check_name": "train 为日期最早的 75 天连续区间",
+      "expected": "2026-09-14 ~ 2026-11-27",
+      "actual": "2026-09-14 ~ 2026-11-27",
+      "pass": true
+    },
+    {
+      "check_id": "P10",
+      "check_name": "三个 CSV 的 sha256 与 export-manifest.json 一致",
+      "expected": "全部一致",
+      "actual": "feature_dataset.csv=一致；train.csv=一致；test.csv=一致",
+      "pass": true
+    }
+  ],
+  "csv_info": {
+    "train_dates": 75,
+    "test_dates": 15,
+    "train_min": "2026-09-14",
+    "train_max": "2026-11-27",
+    "test_min": "2026-11-28",
+    "test_max": "2026-12-12",
+    "manifest_input_mode": "upstream",
+    "feature_sql": {
+      "path": "sql/feature_dataset.sql",
+      "sha256": "d041ed431c6cca93e1cb1e278eef0f9b9f8896321420605e52d571502e4116e0"
+    }
+  },
+  "leakage_tests": [
+    {
+      "case": "正常按日期切分（前 75 天 / 后 15 天）",
+      "expect": "通过",
+      "actual": "通过",
+      "message": "未报错",
+      "pass": true
+    },
+    {
+      "case": "随机拆分（shuffle 后前 75 天作 train）",
+      "expect": "报错",
+      "actual": "报错",
+      "message": "时间顺序错误：MAX(train)=2026-12-12 不小于 MIN(test)=2026-09-27",
+      "pass": true
+    },
+    {
+      "case": "测试集最晚一天混入训练集（未来日期泄漏）",
+      "expect": "报错",
+      "actual": "报错",
+      "message": "时间顺序错误：MAX(train)=2026-12-12 不小于 MIN(test)=2026-11-28",
+      "pass": true
+    },
+    {
+      "case": "train 与 test 顺序颠倒",
+      "expect": "报错",
+      "actual": "报错",
+      "message": "时间顺序错误：MAX(train)=2026-12-12 不小于 MIN(test)=2026-09-14",
+      "pass": true
+    },
+    {
+      "case": "train 与 test 存在日期重叠",
+      "expect": "报错",
+      "actual": "报错",
+      "message": "训练集与测试集日期重叠：['2026-11-28']",
+      "pass": true
+    }
+  ],
+  "summary": {
+    "sql_checks_total": 18,
+    "sql_checks_passed": 18,
+    "csv_checks_total": 10,
+    "csv_checks_passed": 10,
+    "leakage_tests_total": 5,
+    "leakage_tests_passed": 5,
+    "all_passed": true
+  }
+}

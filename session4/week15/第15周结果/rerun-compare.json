@@ -1,0 +1,39 @@
+{
+  "description": "同一份 upstream 输入连续两次运行 tools/verify_week15.py 的一致性对比；两次使用不同的随机一次性库，结束后均删除。",
+  "input_mode": "upstream",
+  "run_final": {
+    "label": "final",
+    "database": "HeyTeaStoreDB_W15Test_121e5138629c",
+    "generated_at_utc": "2026-12-23T02:49:12Z"
+  },
+  "run_rerun": {
+    "label": "final-rerun",
+    "database": "HeyTeaStoreDB_W15Test_45a90aaee098",
+    "generated_at_utc": "2026-12-23T02:49:38Z"
+  },
+  "export_files_identical": true,
+  "rows_and_split_identical": true,
+  "history_inputs_identical": true,
+  "history_load_identical": true,
+  "feature_sql_identical": true,
+  "quality_results_identical": true,
+  "quality_passed": true,
+  "formal_db_unchanged": true,
+  "files_sha256": {
+    "feature_dataset.csv": {
+      "rows": 900,
+      "bytes": 52428,
+      "sha256": "71166bc16c1e388f4b40c6208d96064a92e46d7c73925930cb8145217d9fd8c2"
+    },
+    "train.csv": {
+      "rows": 750,
+      "bytes": 43833,
+      "sha256": "8ab3ef467f698f433c4c62bec26d9dc9d0448940f687c6844399ea83b26c8627"
+    },
+    "test.csv": {
+      "rows": 150,
+      "bytes": 8733,
+      "sha256": "3451d2ae7d950469cb10c97700c708eae8cf7c4c275f664f7bcc6d8bc085395b"
+    }
+  }
+}

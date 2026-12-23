@@ -1,0 +1,24 @@
+{
+  "database": "HeyTeaStoreDB_W2Test_902bb25f083d",
+  "builder_exit": 0,
+  "passed": true,
+  "database_deleted": true,
+  "inventory": [
+    [
+      2,
+      "10.00"
+    ],
+    [
+      3,
+      "8.00"
+    ],
+    [
+      89,
+      "8.00"
+    ],
+    [
+      90,
+      "10.00"
+    ]
+  ]
+}

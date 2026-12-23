@@ -1,0 +1,24 @@
+{
+  "time_utc": "2026-12-16T06:39:33.238472+00:00",
+  "database": "HeyTeaStoreDB_W2Test_41b915a8880a",
+  "Q10": {
+    "expected_count": 1,
+    "actual_rows": [],
+    "actual_count": 0,
+    "pass": false
+  },
+  "Q12": {
+    "expected_count": 0,
+    "actual_rows": [
+      [
+        "TEST",
+        "测试原料",
+        "TEST",
+        1,
+        "2026-09-22 00:00:00"
+      ]
+    ],
+    "actual_count": 1,
+    "pass": false
+  }
+}

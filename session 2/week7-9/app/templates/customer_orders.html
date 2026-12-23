@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}我的订单 · 喜茶门店管理系统{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>我的订单</h1>
+    <p class="muted">仅显示本人名下订单（共 {{ orders|length }} 条）</p>
+  </div>
+  <a class="btn" href="{{ url_for('customer_order.customer_new') }}">去点单</a>
+</div>
+
+<section class="card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>订单号</th><th>下单时间</th><th>金额</th><th>交易状态</th><th>制作进度</th><th>取餐号</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for o in orders %}
+          <tr>
+            <td>{{ o.order_no }}</td>
+            <td>{{ o.order_time }}</td>
+            <td>¥{{ o.amount }}</td>
+            <td>{{ o.transaction_status }}</td>
+            <td><span class="pill {{ 'on' if o.status == '已完成' else ('warn' if o.status == '已取消' else '') }}">{{ o.status }}</span></td>
+            <td>{{ o.pickup_no or '—' }}</td>
+            <td><a class="btn small ghost" href="{{ url_for('customer_order.result', order_id=o.order_id) }}">详情</a></td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7" class="muted">还没有订单，去下一杯吧。</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

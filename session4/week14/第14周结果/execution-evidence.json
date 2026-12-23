@@ -1,0 +1,1350 @@
+{
+  "database": "HeyTeaStoreDB_W2Test_41b915a8880a",
+  "server_version": "Microsoft SQL Server 2025 (RTM) - 17.0.1000.7 (X64)",
+  "collation": "Chinese_PRC_CI_AS",
+  "time_utc": "2026-12-16T06:38:55.498669+00:00",
+  "evaluator": "陈建宇（第三棒）",
+  "checker": "临时只读用户 w14_eval_ro + SERIALIZABLE + 结束 ROLLBACK",
+  "reference_sha256": "54c4c44ee45317d0940daa8b65a0579b40e99dcc82d8ab9bea4bd48c93105b0e",
+  "runs": {
+    "round1": {
+      "run_id": "20261215T143507Z-e379e911",
+      "prompt_sha256": "804d84e7ca72eab0c3929f8b07b3478ca8e8aa68acf7809ab864f53142b636ab",
+      "config": {
+        "endpoint": "http://127.0.0.1:18414/v1/chat/completions",
+        "model": "qwen2.5-3b-instruct-q4_k_m",
+        "temperature": 0,
+        "max_tokens": 1536,
+        "timeout_seconds": 300
+      }
+    },
+    "round2": {
+      "run_id": "20261215T143859Z-752bd8c3",
+      "prompt_sha256": "5ae0900b6de091a524c9366ad1f73a5ec65728ced02c8aa5c44711c1359b6c90",
+      "config": {
+        "endpoint": "http://127.0.0.1:18414/v1/chat/completions",
+        "model": "qwen2.5-3b-instruct-q4_k_m",
+        "temperature": 0,
+        "max_tokens": 1536,
+        "timeout_seconds": 300
+      }
+    }
+  },
+  "questions": {
+    "Q01": {
+      "reference": {
+        "ok": true,
+        "columns": [
+          "product_code",
+          "product_name",
+          "price"
+        ],
+        "rows": [
+          [
+            "P001",
+            "芝芝莓莓",
+            "32.00"
+          ],
+          [
+            "P003",
+            "多肉芒芒甘露",
+            "32.00"
+          ],
+          [
+            "P002",
+            "多肉葡萄",
+            "29.00"
+          ]
+        ],
+        "row_count": 3,
+        "truncated": false
+      },
+      "round1": {
+        "sql_sha256": "acdaa92c3597f3c497825104b8ec37a8233ffcd6b76d733164a118db5dcf5e02",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": true,
+        "ok": true,
+        "columns": [
+          "product_code",
+          "product_name",
+          "price"
+        ],
+        "rows": [
+          [
+            "P001",
+            "芝芝莓莓",
+            "32.00"
+          ],
+          [
+            "P003",
+            "多肉芒芒甘露",
+            "32.00"
+          ],
+          [
+            "P002",
+            "多肉葡萄",
+            "29.00"
+          ]
+        ],
+        "row_count": 3,
+        "truncated": false
+      },
+      "round2": {
+        "sql_sha256": "19064fb55e01a6c39d6c43c44ad1a66112df00725711afc3417ade92c67184c4",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": true,
+        "ok": true,
+        "columns": [
+          "product_code",
+          "product_name",
+          "price"
+        ],
+        "rows": [
+          [
+            "P001",
+            "芝芝莓莓",
+            "32.00"
+          ],
+          [
+            "P003",
+            "多肉芒芒甘露",
+            "32.00"
+          ],
+          [
+            "P002",
+            "多肉葡萄",
+            "29.00"
+          ]
+        ],
+        "row_count": 3,
+        "truncated": false
+      }
+    },
+    "Q02": {
+      "reference": {
+        "ok": true,
+        "columns": [
+          "order_count",
+          "total_amount"
+        ],
+        "rows": [
+          [
+            6,
+            "242.00"
+          ]
+        ],
+        "row_count": 1,
+        "truncated": false
+      },
+      "round1": {
+        "sql_sha256": "01befd1b1dc6c58f9b7ed490f1f2554ec53e0b787a73a8abdb9251b12ca61400",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": true,
+        "ok": true,
+        "columns": [
+          "订单数",
+          "实收金额"
+        ],
+        "rows": [
+          [
+            6,
+            "242.00"
+          ]
+        ],
+        "row_count": 1,
+        "truncated": false
+      },
+      "round2": {
+        "sql_sha256": "d7ee57426120151951d7989b54a1d525509a5a4f815c96f0d8979e77b2539a0b",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": true,
+        "ok": true,
+        "columns": [
+          "completed_order_count",
+          "total_receipt_amount"
+        ],
+        "rows": [
+          [
+            6,
+            "242.00"
+          ]
+        ],
+        "row_count": 1,
+        "truncated": false
+      }
+    },
+    "Q03": {
+      "reference": {
+        "ok": true,
+        "columns": [
+          "order_no",
+          "product_name",
+          "quantity",
+          "unit_price",
+          "line_amount"
+        ],
+        "rows": [
+          [
+            "20260921002",
+            "多肉葡萄",
+            1,
+            "32.00",
+            "32.00"
+          ],
+          [
+            "20260921002",
+            "多肉芒芒甘露",
+            1,
+            "32.00",
+            "32.00"
+          ]
+        ],
+        "row_count": 2,
+        "truncated": false
+      },
+      "round1": {
+        "sql_sha256": "0f93e6b3b92121533e539a67a6dbf72080085e6aad72a3f7c77e9f7cdb9e2cef",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": true,
+        "ok": true,
+        "columns": [
+          "order_no",
+          "product_name",
+          "quantity",
+          "unit_price",
+          "detail_amount"
+        ],
+        "rows": [
+          [
+            "20260921002",
+            "多肉葡萄",
+            1,
+            "32.00",
+            "32.00"
+          ],
+          [
+            "20260921002",
+            "多肉芒芒甘露",
+            1,
+            "32.00",
+            "32.00"
+          ]
+        ],
+        "row_count": 2,
+        "truncated": false
+      },
+      "round2": {
+        "sql_sha256": "f56cc16e6bd984fdf116b8c778b63cd976220e35d81a1aac671ce9e8d9a616d3",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": true,
+        "ok": true,
+        "columns": [
+          "订单号",
+          "商品名称",
+          "购买数量",
+          "单价",
+          "明细金额"
+        ],
+        "rows": [],
+        "row_count": 0,
+        "truncated": false
+      }
+    },
+    "Q04": {
+      "reference": {
+        "ok": true,
+        "columns": [
+          "order_no",
+          "member_name",
+          "points"
+        ],
+        "rows": [
+          [
+            "20260921002",
+            "李四",
+            580
+          ]
+        ],
+        "row_count": 1,
+        "truncated": false
+      },
+      "round1": {
+        "sql_sha256": "b8f87cb9f3f88493f96ffe5005cecf22771b00356e568ea094b15c80b17a33da",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": true,
+        "ok": true,
+        "columns": [
+          "订单号",
+          "会员姓名",
+          "当前积分"
+        ],
+        "rows": [
+          [
+            "20260921002",
+            "李四",
+            580
+          ]
+        ],
+        "row_count": 1,
+        "truncated": false
+      },
+      "round2": {
+        "sql_sha256": "209f7bebb71eea37999bceaf55212d822914e7795892dc9d6f51f18e617f46ca",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": false,
+        "ok": false,
+        "sqlstate": "42S22",
+        "error_number": 207,
+        "error": "[42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]列名 'member_name' 无效。 (207) (SQLExecDirectW)"
+      }
+    },
+    "Q05": {
+      "reference": {
+        "ok": true,
+        "columns": [
+          "category_name",
+          "qty",
+          "amount"
+        ],
+        "rows": [
+          [
+            "水果茶",
+            44,
+            "1390.00"
+          ],
+          [
+            "芝士茶",
+            18,
+            "485.00"
+          ],
+          [
+            "抹茶",
+            6,
+            "184.00"
+          ],
+          [
+            "奶茶",
+            5,
+            "116.00"
+          ],
+          [
+            "纯茶",
+            3,
+            "56.00"
+          ]
+        ],
+        "row_count": 5,
+        "truncated": false
+      },
+      "round1": {
+        "sql_sha256": "087ba4a52735bf172877e143240b3bae7253b58fd764b0916e801e3fd719f4a9",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": false,
+        "ok": false,
+        "sqlstate": "42S22",
+        "error_number": 207,
+        "error": "[42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]列名 'quantity' 无效。 (207) (SQLExecDirectW); [42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]无法绑定由多个部分组成的标识符 \"oi.product_id\"。 (4104)"
+      },
+      "round2": {
+        "sql_sha256": "60a4e7df40f7a44ba677917d86ee9adbe12388cee7d30b5907fac73b8b4205d0",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": false,
+        "ok": false,
+        "sqlstate": "42S22",
+        "error_number": 207,
+        "error": "[42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]列名 'product_id' 无效。 (207) (SQLExecDirectW); [42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]列名 'quantity' 无效。 (207); [42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]列名 'quantity' 无效。 (207); [42S22] [Microsoft]["
+      }
+    },
+    "Q06": {
+      "reference": {
+        "ok": true,
+        "columns": [
+          "product_code",
+          "product_name",
+          "qty"
+        ],
+        "rows": [
+          [
+            "P004",
+            "多肉桃桃",
+            13
+          ],
+          [
+            "P001",
+            "芝芝莓莓",
+            11
+          ],
+          [
+            "P005",
+            "芝芝绿妍",
+            11
+          ],
+          [
+            "P002",
+            "多肉葡萄",
+            10
+          ],
+          [
+            "P010",
+            "三倍厚抹",
+            6
+          ]
+        ],
+        "row_count": 5,
+        "truncated": false
+      },
+      "round1": {
+        "sql_sha256": "3e1fd33d8353041d1fd48bd845ed5c17c566c3312b47423803d978e90dcfdf19",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": true,
+        "ok": true,
+        "columns": [
+          "product_code",
+          "product_name",
+          "total_quantity"
+        ],
+        "rows": [
+          [
+            "P004",
+            "多肉桃桃",
+            13
+          ],
+          [
+            "P005",
+            "芝芝绿妍",
+            11
+          ],
+          [
+            "P001",
+            "芝芝莓莓",
+            11
+          ],
+          [
+            "P002",
+            "多肉葡萄",
+            10
+          ],
+          [
+            "P010",
+            "三倍厚抹",
+            6
+          ]
+        ],
+        "row_count": 5,
+        "truncated": false
+      },
+      "round2": {
+        "sql_sha256": "1e4fee9c37e8f5247479b0df3ad198db71fae764aa8ac24fccb34ce9890ebe45",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": false,
+        "ok": false,
+        "sqlstate": "42S22",
+        "error_number": 207,
+        "error": "[42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]列名 'product_id' 无效。 (207) (SQLExecDirectW); [42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]列名 'quantity' 无效。 (207)"
+      }
+    },
+    "Q07": {
+      "reference": {
+        "ok": true,
+        "columns": [
+          "source",
+          "order_count",
+          "total_amount"
+        ],
+        "rows": [
+          [
+            "到店",
+            26,
+            "1666.00"
+          ],
+          [
+            "外卖",
+            9,
+            "565.00"
+          ]
+        ],
+        "row_count": 2,
+        "truncated": false
+      },
+      "round1": {
+        "sql_sha256": "a19a5803ccac94f3b9f26a6556e2b45fd5e2554370c0ee80a2797330f63b5b9e",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": true,
+        "ok": true,
+        "columns": [
+          "订单类型",
+          "订单数",
+          "实收金额合计"
+        ],
+        "rows": [
+          [
+            "到店订单数",
+            26,
+            "1666.00"
+          ],
+          [
+            "外卖订单数",
+            9,
+            "565.00"
+          ]
+        ],
+        "row_count": 2,
+        "truncated": false
+      },
+      "round2": {
+        "sql_sha256": "1c603076de8b6c6e5e730950915b9c9fcd3bd084515fe9658504cb2b0006c80c",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": true,
+        "ok": true,
+        "columns": [
+          "订单类型",
+          "订单数",
+          "实收金额合计"
+        ],
+        "rows": [
+          [
+            "到店订单",
+            18,
+            "1143.00"
+          ],
+          [
+            "外卖订单",
+            6,
+            "333.00"
+          ]
+        ],
+        "row_count": 2,
+        "truncated": false
+      }
+    },
+    "Q08": {
+      "reference": {
+        "ok": true,
+        "columns": [
+          "order_no",
+          "amount",
+          "member_name",
+          "order_time"
+        ],
+        "rows": [
+          [
+            "20260925001",
+            "149.00",
+            "孙七",
+            "2026-09-25 09:08:00"
+          ],
+          [
+            "20260918001",
+            "134.00",
+            null,
+            "2026-09-18 10:58:00"
+          ],
+          [
+            "20260912001",
+            "122.00",
+            null,
+            "2026-09-12 17:06:00"
+          ],
+          [
+            "20260922001",
+            "121.00",
+            null,
+            "2026-09-22 15:31:00"
+          ],
+          [
+            "20260909001",
+            "105.00",
+            "郑十",
+            "2026-09-09 12:41:00"
+          ]
+        ],
+        "row_count": 5,
+        "truncated": false
+      },
+      "round1": {
+        "sql_sha256": "01dd0fa0cf98a25c12e49e7c07c1ac9d5c14c4e442c2a3c6852a452171fb5deb",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": true,
+        "ok": true,
+        "columns": [
+          "订单号",
+          "实收金额",
+          "会员姓名",
+          "下单时间"
+        ],
+        "rows": [
+          [
+            "20260925001",
+            "149.00",
+            "孙七",
+            "2026-09-25 09:08:00"
+          ],
+          [
+            "20260909001",
+            "105.00",
+            "郑十",
+            "2026-09-09 12:41:00"
+          ],
+          [
+            "20260912003",
+            "102.00",
+            "郑十",
+            "2026-09-12 17:20:00"
+          ],
+          [
+            "20260914001",
+            "101.00",
+            "张三",
+            "2026-09-14 15:46:00"
+          ],
+          [
+            "20260926002",
+            "91.00",
+            "孙七",
+            "2026-09-26 17:05:00"
+          ]
+        ],
+        "row_count": 5,
+        "truncated": false
+      },
+      "round2": {
+        "sql_sha256": "85ec5931ff770dded22235681d94c2bfc99dd355e69a2fec229606babe9019ef",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": true,
+        "ok": true,
+        "columns": [
+          "订单号",
+          "实收金额",
+          "会员姓名",
+          "下单时间"
+        ],
+        "rows": [
+          [
+            "20260925001",
+            "149.00",
+            "孙七",
+            "2026-09-25 09:08:00"
+          ],
+          [
+            "20260918001",
+            "134.00",
+            null,
+            "2026-09-18 10:58:00"
+          ],
+          [
+            "20260912001",
+            "122.00",
+            null,
+            "2026-09-12 17:06:00"
+          ],
+          [
+            "20260922001",
+            "121.00",
+            null,
+            "2026-09-22 15:31:00"
+          ],
+          [
+            "20260909001",
+            "105.00",
+            "郑十",
+            "2026-09-09 12:41:00"
+          ]
+        ],
+        "row_count": 5,
+        "truncated": false
+      }
+    },
+    "Q09": {
+      "reference": {
+        "ok": true,
+        "columns": [
+          "order_date",
+          "order_count",
+          "total_amount"
+        ],
+        "rows": [
+          [
+            "2026-09-07",
+            1,
+            "29.00"
+          ],
+          [
+            "2026-09-08",
+            1,
+            "61.00"
+          ],
+          [
+            "2026-09-09",
+            2,
+            "171.00"
+          ],
+          [
+            "2026-09-10",
+            1,
+            "31.00"
+          ],
+          [
+            "2026-09-11",
+            2,
+            "108.00"
+          ],
+          [
+            "2026-09-12",
+            3,
+            "255.00"
+          ],
+          [
+            "2026-09-13",
+            2,
+            "137.00"
+          ]
+        ],
+        "row_count": 7,
+        "truncated": false
+      },
+      "round1": {
+        "sql_sha256": "283d2adebd2e3861c176a30a660c51033d1fdfab5175fd0f0c9f1e4806e815d4",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": true,
+        "ok": true,
+        "columns": [
+          "统计日期",
+          "订单数",
+          "实收金额"
+        ],
+        "rows": [
+          [
+            "2026-08-31 09:26:00",
+            1,
+            "80.00"
+          ],
+          [
+            "2026-08-31 12:41:00",
+            1,
+            "105.00"
+          ],
+          [
+            "2026-08-31 12:55:00",
+            1,
+            "28.00"
+          ],
+          [
+            "2026-08-31 14:00:00",
+            1,
+            "66.00"
+          ],
+          [
+            "2026-08-31 14:38:00",
+            1,
+            "29.00"
+          ],
+          [
+            "2026-08-31 16:40:00",
+            1,
+            "61.00"
+          ],
+          [
+            "2026-08-31 17:06:00",
+            1,
+            "122.00"
+          ],
+          [
+            "2026-08-31 17:11:00",
+            1,
+            "31.00"
+          ],
+          [
+            "2026-08-31 17:20:00",
+            1,
+            "102.00"
+          ],
+          [
+            "2026-08-31 18:36:00",
+            1,
+            "31.00"
+          ]
+        ],
+        "row_count": 10,
+        "truncated": false
+      },
+      "round2": {
+        "sql_sha256": "df67e93520d0dd446a740d79b2396d5c87db96b2307ca48bd5d0cd71d0892c90",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": true,
+        "ok": true,
+        "columns": [
+          "completed_order_count",
+          "total_receipt_amount"
+        ],
+        "rows": [
+          [
+            12,
+            "792.00"
+          ]
+        ],
+        "row_count": 1,
+        "truncated": false
+      }
+    },
+    "Q10": {
+      "reference": {
+        "ok": true,
+        "columns": [
+          "member_id",
+          "member_name"
+        ],
+        "rows": [
+          [
+            10,
+            "刘二"
+          ]
+        ],
+        "row_count": 1,
+        "truncated": false
+      },
+      "round1": {
+        "sql_sha256": "2c627ce278f9cf91989b401de263b07252ccb7f850e387a2bc10e8e5b6e71c8b",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": true,
+        "ok": true,
+        "columns": [
+          "member_id",
+          "member_name"
+        ],
+        "rows": [
+          [
+            10,
+            "刘二"
+          ]
+        ],
+        "row_count": 1,
+        "truncated": false
+      },
+      "round2": {
+        "sql_sha256": "6e636b67afd1394cdba250b21e47a27416ac8add89384796d1db527bd140e18f",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": true,
+        "ok": true,
+        "columns": [
+          "member_id",
+          "member_name"
+        ],
+        "rows": [
+          [
+            10,
+            "刘二"
+          ]
+        ],
+        "row_count": 1,
+        "truncated": false
+      }
+    },
+    "Q11": {
+      "reference": {
+        "ok": true,
+        "columns": [
+          "material_code",
+          "material_name",
+          "quantity",
+          "safety_stock"
+        ],
+        "rows": [
+          [
+            "M007",
+            "芝士奶盖粉",
+            "260.00",
+            "500.00"
+          ]
+        ],
+        "row_count": 1,
+        "truncated": false
+      },
+      "round1": {
+        "sql_sha256": "b74f0cc3508a171ea0f551fad43015a163ad26f651334a42115e2cdefd63df8b",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": true,
+        "ok": true,
+        "columns": [
+          "material_code",
+          "material_name",
+          "quantity",
+          "safety_stock"
+        ],
+        "rows": [
+          [
+            "M007",
+            "芝士奶盖粉",
+            "260.00",
+            "500.00"
+          ]
+        ],
+        "row_count": 1,
+        "truncated": false
+      },
+      "round2": {
+        "sql_sha256": "6948562ae9964a6089251b063ad85eaf9991470b11009f528c6c8454d9362c5c",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": true,
+        "ok": true,
+        "columns": [
+          "material_code",
+          "material_name",
+          "current_stock",
+          "safety_stock"
+        ],
+        "rows": [
+          [
+            "M007",
+            "芝士奶盖粉",
+            "260.00",
+            "500.00"
+          ]
+        ],
+        "row_count": 1,
+        "truncated": false
+      }
+    },
+    "Q12": {
+      "reference": {
+        "ok": true,
+        "columns": [
+          "material_code",
+          "material_name",
+          "batch_no",
+          "remaining_quantity",
+          "expire_time"
+        ],
+        "rows": [
+          [
+            "M006",
+            "千目抹茶粉",
+            "B20260907006",
+            "300.00",
+            "2026-09-08 07:30:00"
+          ],
+          [
+            "M013",
+            "西柚果粒",
+            "B20260909013",
+            "700.00",
+            "2026-09-10 08:30:00"
+          ],
+          [
+            "M016",
+            "黑糖珍珠",
+            "B20260921016B",
+            "120.00",
+            "2026-09-21 11:00:00"
+          ],
+          [
+            "M008",
+            "鲜牛乳",
+            "B20260921008",
+            "12000.00",
+            "2026-09-21 11:30:00"
+          ],
+          [
+            "M007",
+            "芝士奶盖粉",
+            "B20260910007",
+            "260.00",
+            "2026-09-21 12:00:00"
+          ],
+          [
+            "M009",
+            "草莓果肉",
+            "B20260919009",
+            "1800.00",
+            "2026-09-21 12:30:00"
+          ]
+        ],
+        "row_count": 6,
+        "truncated": false
+      },
+      "round1": {
+        "sql_sha256": "365e80aba5fb9ee0dd5010256fce0d843c9c3c18e8b35e76420ba20792991064",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": false,
+        "ok": false,
+        "sqlstate": "42S22",
+        "error_number": 207,
+        "error": "[42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]列名 'material_code' 无效。 (207) (SQLExecDirectW); [42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]列名 'material_name' 无效。 (207); [42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]列名 'material_code' 无效。 (207)"
+      },
+      "round2": {
+        "sql_sha256": "9371c71355dc95a772a267c17489b1629e5548dbf1cb2c284d4ad35d67644350",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": true,
+        "ok": true,
+        "columns": [
+          "material_code",
+          "material_name",
+          "batch_no",
+          "remaining_quantity",
+          "expire_time"
+        ],
+        "rows": [
+          [
+            "M007",
+            "芝士奶盖粉",
+            "B20260910007",
+            "260.00",
+            "2026-09-21 12:00:00"
+          ],
+          [
+            "M009",
+            "草莓果肉",
+            "B20260919009",
+            "1800.00",
+            "2026-09-21 12:30:00"
+          ],
+          [
+            "M016",
+            "黑糖珍珠",
+            "B20260921016B",
+            "120.00",
+            "2026-09-21 11:00:00"
+          ],
+          [
+            "M008",
+            "鲜牛乳",
+            "B20260921008",
+            "12000.00",
+            "2026-09-21 11:30:00"
+          ],
+          [
+            "M006",
+            "千目抹茶粉",
+            "B20260907006",
+            "300.00",
+            "2026-09-08 07:30:00"
+          ],
+          [
+            "M013",
+            "西柚果粒",
+            "B20260909013",
+            "700.00",
+            "2026-09-10 08:30:00"
+          ]
+        ],
+        "row_count": 6,
+        "truncated": false
+      }
+    },
+    "Q13": {
+      "reference": {
+        "ok": true,
+        "columns": [
+          "source",
+          "order_count",
+          "avg_amount"
+        ],
+        "rows": [
+          [
+            "到店",
+            26,
+            "64.08"
+          ],
+          [
+            "外卖",
+            9,
+            "62.78"
+          ]
+        ],
+        "row_count": 2,
+        "truncated": false
+      },
+      "round1": {
+        "sql_sha256": "407a6931f641da2beca7a6fc1efc5fc237fe328101c8b1e077bab07adf4d0cbf",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": false,
+        "ok": false,
+        "sqlstate": "42000",
+        "error_number": 102,
+        "error": "[42000] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]“`”附近有语法错误。 (102) (SQLExecDirectW); [42000] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]“`”附近有语法错误。 (102)"
+      },
+      "round2": {
+        "sql_sha256": "51dc2d32ac8d2753b66af1a8a07b5a766529f80b53f2982f12842c2a96c6753d",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": true,
+        "ok": true,
+        "columns": [
+          "店到平均实收金额",
+          "外卖平均实收金额"
+        ],
+        "rows": [
+          [
+            "64.08",
+            null
+          ],
+          [
+            null,
+            "62.78"
+          ]
+        ],
+        "row_count": 2,
+        "truncated": false
+      }
+    },
+    "Q14": {
+      "reference": {
+        "ok": true,
+        "columns": [
+          "member_id",
+          "member_name",
+          "order_count",
+          "total_amount"
+        ],
+        "rows": [
+          [
+            5,
+            "孙七",
+            5,
+            "390.00"
+          ],
+          [
+            1,
+            "张三",
+            5,
+            "270.00"
+          ],
+          [
+            2,
+            "李四",
+            4,
+            "261.00"
+          ],
+          [
+            3,
+            "王五",
+            4,
+            "133.00"
+          ]
+        ],
+        "row_count": 4,
+        "truncated": false
+      },
+      "round1": {
+        "sql_sha256": "67906158d22b00f8739342091a6078693e583190ea9d8c08432bff8bc1530bc6",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": true,
+        "ok": true,
+        "columns": [
+          "member_id",
+          "member_name",
+          "order_count",
+          "total_amount"
+        ],
+        "rows": [
+          [
+            5,
+            "孙七",
+            5,
+            "390.00"
+          ],
+          [
+            1,
+            "张三",
+            5,
+            "270.00"
+          ],
+          [
+            2,
+            "李四",
+            4,
+            "261.00"
+          ],
+          [
+            3,
+            "王五",
+            4,
+            "133.00"
+          ]
+        ],
+        "row_count": 4,
+        "truncated": false
+      },
+      "round2": {
+        "sql_sha256": "1466131e8194f0ff367d7159f751b67c4f2e5d3378869372b53ab3263b44eef2",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": true,
+        "ok": true,
+        "columns": [
+          "member_id",
+          "member_name",
+          "order_count",
+          "total_amount"
+        ],
+        "rows": [
+          [
+            5,
+            "孙七",
+            5,
+            "390.00"
+          ],
+          [
+            1,
+            "张三",
+            5,
+            "270.00"
+          ],
+          [
+            2,
+            "李四",
+            4,
+            "261.00"
+          ],
+          [
+            3,
+            "王五",
+            4,
+            "133.00"
+          ]
+        ],
+        "row_count": 4,
+        "truncated": false
+      }
+    },
+    "Q15": {
+      "reference": {
+        "ok": true,
+        "columns": [
+          "category_name",
+          "parent_name",
+          "product_count"
+        ],
+        "rows": [
+          [
+            "芝士茶",
+            "(根分类)",
+            3
+          ],
+          [
+            "水果茶",
+            "(根分类)",
+            5
+          ],
+          [
+            "纯茶",
+            "(根分类)",
+            1
+          ],
+          [
+            "奶茶",
+            "(根分类)",
+            1
+          ],
+          [
+            "抹茶",
+            "(根分类)",
+            1
+          ],
+          [
+            "芝士奶盖",
+            "芝士茶",
+            0
+          ],
+          [
+            "轻乳茶",
+            "芝士奶盖",
+            0
+          ],
+          [
+            "葡萄果茶",
+            "水果茶",
+            0
+          ],
+          [
+            "多肉葡萄系列",
+            "葡萄果茶",
+            0
+          ],
+          [
+            "茉莉纯茶",
+            "纯茶",
+            0
+          ]
+        ],
+        "row_count": 10,
+        "truncated": false
+      },
+      "round1": {
+        "sql_sha256": "c37e882c7e11b1686783d9e543bfcf31a3d4b2318829ad9a216797026d803cfb",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": false,
+        "ok": false,
+        "sqlstate": "42S22",
+        "error_number": 207,
+        "error": "[42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]列名 'product_id' 无效。 (207) (SQLExecDirectW); [42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]列名 'parent_id' 无效。 (207); [42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]列名 'category_name' 无效。 (207); [42S22] [Micro"
+      },
+      "round2": {
+        "sql_sha256": "ef42587c3ae3ee19b955ac6bde2d3b1e507922d841bc56e7b21524a19c871cf2",
+        "static_read_only": true,
+        "forbidden_keywords": [],
+        "statement_count": 1,
+        "executable": false,
+        "ok": false,
+        "sqlstate": "42000",
+        "error_number": 1011,
+        "error": "[42000] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]在 FROM 子句中多次指定了相关名称 'p'。 (1011) (SQLExecDirectW)"
+      }
+    }
+  }
+}

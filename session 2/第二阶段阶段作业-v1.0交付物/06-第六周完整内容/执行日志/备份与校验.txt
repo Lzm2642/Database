@@ -1,0 +1,8 @@
+已处理百分之 25。
+已处理百分之 50。
+已处理百分之 75。
+已处理百分之 100。
+已为数据库 'HeyTeaStoreDB'，文件 'HeyTeaStoreDB' (位于文件 1 上)处理了 872 页。
+已为数据库 'HeyTeaStoreDB'，文件 'HeyTeaStoreDB_log' (位于文件 1 上)处理了 2 页。
+BACKUP DATABASE 成功处理了 874 页，花费 0.028 秒(243.722 MB/秒)。
+文件 1 上的备份集有效。

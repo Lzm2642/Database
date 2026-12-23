@@ -1,0 +1,28 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5017
+Press CTRL+C to quit
+127.0.0.1 - - [29/Oct/2026 19:38:30] "GET /login HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 19:38:30] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [29/Oct/2026 19:38:51] "POST /login HTTP/1.1" 302 -
+127.0.0.1 - - [29/Oct/2026 19:38:51] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 19:39:04] "GET /my/order HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 19:39:53] "POST /orders HTTP/1.1" 303 -
+127.0.0.1 - - [29/Oct/2026 19:39:53] "GET /my/order/result/84 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 19:40:17] "GET /my/order HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 19:40:38] "POST /orders HTTP/1.1" 409 -
+127.0.0.1 - - [29/Oct/2026 19:40:50] "POST /logout HTTP/1.1" 302 -
+127.0.0.1 - - [29/Oct/2026 19:40:50] "GET /login HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 19:40:52] "POST /login HTTP/1.1" 302 -
+127.0.0.1 - - [29/Oct/2026 19:40:52] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 19:41:02] "GET /inventory HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 19:41:11] "GET /inventory/7 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 19:41:21] "POST /inventory/7/adjust HTTP/1.1" 409 -
+127.0.0.1 - - [29/Oct/2026 19:41:43] "POST /logout HTTP/1.1" 302 -
+127.0.0.1 - - [29/Oct/2026 19:41:43] "GET /login HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 19:41:44] "POST /login HTTP/1.1" 302 -
+127.0.0.1 - - [29/Oct/2026 19:41:44] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 19:42:00] "GET /orders/84 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Oct/2026 19:42:09] "POST /orders/84/cancel HTTP/1.1" 303 -
+127.0.0.1 - - [29/Oct/2026 19:42:09] "GET /orders/84 HTTP/1.1" 200 -

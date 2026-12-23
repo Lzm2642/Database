@@ -1,0 +1,138 @@
+{
+  "database": "HeyTeaStoreDB_Audit_50e60309b1ae",
+  "server": ".",
+  "formal_database_modified": false,
+  "steps": [
+    {
+      "step": "00_create",
+      "passed": true,
+      "exit_code": 0,
+      "expected_error": null
+    },
+    {
+      "step": "01_build",
+      "passed": true,
+      "exit_code": 0,
+      "expected_error": null
+    },
+    {
+      "step": "02_constraints",
+      "passed": true,
+      "exit_code": 0,
+      "expected_error": null
+    },
+    {
+      "step": "03_roles_v01",
+      "passed": true,
+      "exit_code": 0,
+      "expected_error": null
+    },
+    {
+      "step": "04_views",
+      "passed": true,
+      "exit_code": 0,
+      "expected_error": null
+    },
+    {
+      "step": "05_v01_snapshot_before",
+      "passed": true,
+      "exit_code": 0,
+      "expected_error": null
+    },
+    {
+      "step": "06_demo_positive",
+      "passed": true,
+      "exit_code": 0,
+      "expected_error": null
+    },
+    {
+      "step": "07_demo_negative",
+      "passed": true,
+      "exit_code": 1,
+      "expected_error": 50041
+    },
+    {
+      "step": "08_v01_snapshot_after",
+      "passed": true,
+      "exit_code": 0,
+      "expected_error": null
+    },
+    {
+      "step": "09_migration",
+      "passed": true,
+      "exit_code": 0,
+      "expected_error": null
+    },
+    {
+      "step": "10_v10_snapshot_before",
+      "passed": true,
+      "exit_code": 0,
+      "expected_error": null
+    },
+    {
+      "step": "11_regression_positive",
+      "passed": true,
+      "exit_code": 0,
+      "expected_error": null
+    },
+    {
+      "step": "12_regression_wrong_error",
+      "passed": true,
+      "exit_code": 1,
+      "expected_error": 50021
+    },
+    {
+      "step": "13_regression_wrong_metric",
+      "passed": true,
+      "exit_code": 1,
+      "expected_error": 50022
+    },
+    {
+      "step": "14_demo_rejects_v10",
+      "passed": true,
+      "exit_code": 1,
+      "expected_error": 50040
+    },
+    {
+      "step": "15_disable_trigger",
+      "passed": true,
+      "exit_code": 0,
+      "expected_error": null
+    },
+    {
+      "step": "16_regression_rejects_disabled",
+      "passed": true,
+      "exit_code": 1,
+      "expected_error": 50020
+    },
+    {
+      "step": "17_enable_trigger",
+      "passed": true,
+      "exit_code": 0,
+      "expected_error": null
+    },
+    {
+      "step": "18_roles_v10",
+      "passed": true,
+      "exit_code": 0,
+      "expected_error": null
+    },
+    {
+      "step": "19_v10_snapshot_after",
+      "passed": true,
+      "exit_code": 0,
+      "expected_error": null
+    },
+    {
+      "step": "snapshot_comparison",
+      "passed": true,
+      "note": "v0.1的17表、v1.0的19表，测试前后行数及BINARY_CHECKSUM聚合一致；不要求IDENTITY无间隙"
+    },
+    {
+      "step": "20_cleanup",
+      "passed": true,
+      "exit_code": 0,
+      "expected_error": null
+    }
+  ]
+}

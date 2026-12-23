@@ -1,0 +1,147 @@
+{
+  "database": "HeyTeaStoreDB_W2Test_ad2f0052e624",
+  "server": ".\\SQLEXPRESS",
+  "formal_database_modified": false,
+  "steps": [
+    {
+      "step": "00_create",
+      "exit_code": 0
+    },
+    {
+      "step": "01_build",
+      "exit_code": 0
+    },
+    {
+      "step": "02_constraints",
+      "exit_code": 0
+    },
+    {
+      "step": "03_roles",
+      "exit_code": 0
+    },
+    {
+      "step": "04_views",
+      "exit_code": 0
+    },
+    {
+      "step": "05_migrate",
+      "exit_code": 0
+    },
+    {
+      "step": "05_customization_names",
+      "exit_code": 0
+    },
+    {
+      "step": "06_customization_materials",
+      "exit_code": 0
+    },
+    {
+      "step": "07_customization_materials_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "07_crystal_boba",
+      "exit_code": 0
+    },
+    {
+      "step": "08_roles_app",
+      "exit_code": 0
+    },
+    {
+      "step": "09_migration_week10",
+      "exit_code": 0
+    },
+    {
+      "step": "10_function_discount",
+      "exit_code": 0
+    },
+    {
+      "step": "11_procedure_discount",
+      "exit_code": 0
+    },
+    {
+      "step": "11_week11_triggers",
+      "exit_code": 0
+    },
+    {
+      "step": "11_week11_triggers_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "12_migration_week12",
+      "exit_code": 0
+    },
+    {
+      "step": "12_migration_week12_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "12_recursive_query",
+      "exit_code": 0
+    },
+    {
+      "step": "12_order_transaction",
+      "exit_code": 0
+    },
+    {
+      "step": "12_order_transaction_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "12_migration_restock",
+      "exit_code": 0
+    },
+    {
+      "step": "12_restock_transaction",
+      "exit_code": 0
+    },
+    {
+      "step": "12_restock_transaction_idempotent",
+      "exit_code": 0
+    },
+    {
+      "step": "13_test_recursive",
+      "exit_code": 0
+    },
+    {
+      "step": "13_test_order_transaction",
+      "exit_code": 0
+    },
+    {
+      "step": "13_test_restock",
+      "exit_code": 0
+    },
+    {
+      "step": "14_test_transactions",
+      "exit_code": 0
+    },
+    {
+      "step": "15_test_week12",
+      "exit_code": 0
+    },
+    {
+      "step": "16_test_week11",
+      "exit_code": 0
+    },
+    {
+      "step": "17_test_week10",
+      "exit_code": 0
+    },
+    {
+      "step": "99_cleanup",
+      "exit_code": 0
+    },
+    {
+      "step": "formal_database_unchanged",
+      "passed": true
+    }
+  ],
+  "skipped": [
+    {
+      "step": "pytest",
+      "reason": "W12_SKIP_PYTEST=1，仅SQL排查，非完整验收"
+    }
+  ],
+  "database_retained": false,
+  "full_validation_passed": false
+}

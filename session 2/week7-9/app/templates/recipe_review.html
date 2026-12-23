@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}核对配方修改 · 喜茶门店管理系统{% endblock %}
+{% block content %}
+<div class="page-head"><h1>核对配方修改 · {{ product.product_name }}</h1><a class="btn ghost" href="{{ url_for('product.edit',product_id=product.product_id) }}">返回编辑</a></div>
+<section class="card"><p>以下是每杯中杯配方的变更，确认后仅对之后的新订单生效。</p>
+<div class="table-wrap"><table style="min-width:0;width:100%"><thead><tr><th>原料</th><th>原用量</th><th>新用量</th><th>单位</th></tr></thead><tbody>
+{% for row in changes %}<tr><td>{{ row.material_code }} · {{ row.material_name }}</td><td>{{ row.before if row.before is not none else '新增原料' }}</td><td>{{ row.after if row.after is not none else '移除原料' }}</td><td>{{ row.unit }}</td></tr>{% else %}<tr><td colspan="4">配方没有变化</td></tr>{% endfor %}
+</tbody></table></div>
+<form method="post" action="{{ url_for('product.recipe_save',product_id=product.product_id) }}" style="margin-top:20px">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="version" value="{{ version }}">
+{% for row in items %}<input type="hidden" name="material_id" value="{{ row.material_id }}"><input type="hidden" name="quantity" value="{{ row.quantity }}">{% endfor %}
+<button class="btn" type="submit">确认保存配方</button></form></section>
+{% endblock %}

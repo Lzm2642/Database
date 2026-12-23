@@ -1,0 +1,4 @@
+# Preserve original model responses byte for byte, including trailing spaces.
+output/** -text -whitespace
+# CSV embeds exact SQL responses, including spaces and line endings.
+results.csv -text -whitespace

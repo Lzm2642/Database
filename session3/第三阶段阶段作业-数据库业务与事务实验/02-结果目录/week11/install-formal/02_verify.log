@@ -1,0 +1,24 @@
+﻿已将数据库上下文更改为 "HeyTeaStoreDB"。
+user_table_count
+----------------
+20
+name|is_disabled|is_instead_of_trigger
+----|-----------|---------------------
+trg_inv_batch_consistency|0|0
+trg_inventory_audit|0|0
+trg_material_new_inventory|0|0
+trg_orders_complete_guard|0|0
+trg_restore_requires_hold|0|0
+name|type_desc
+----|---------
+inventory_audit|USER_TABLE
+trg_inventory_audit|SQL_TRIGGER
+trg_orders_complete_guard|SQL_TRIGGER
+parent_table|trigger_name
+------------|------------
+inventory|trg_inv_batch_consistency
+inventory|trg_inventory_audit
+orders|trg_orders_complete_guard
+audit_select_perm|audit_insert_perm|audit_update_perm|audit_delete_perm
+-----------------|-----------------|-----------------|-----------------
+1|1|1|1

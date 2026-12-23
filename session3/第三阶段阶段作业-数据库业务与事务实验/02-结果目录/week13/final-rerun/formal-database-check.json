@@ -1,0 +1,159 @@
+{
+  "before": {
+    "category": [
+      5,
+      15305558
+    ],
+    "employee": [
+      5,
+      400158905
+    ],
+    "inventory": [
+      22,
+      -649629847
+    ],
+    "inventory_log": [
+      51,
+      29540647
+    ],
+    "loss_record": [
+      8,
+      1349204868
+    ],
+    "material": [
+      22,
+      286247881
+    ],
+    "material_batch": [
+      12,
+      1203571802
+    ],
+    "material_supplier": [
+      0,
+      null
+    ],
+    "member": [
+      10,
+      210008187
+    ],
+    "option": [
+      16,
+      1130576775
+    ],
+    "order_item": [
+      73,
+      231838315
+    ],
+    "orders": [
+      44,
+      418659885
+    ],
+    "product": [
+      11,
+      -1969240227
+    ],
+    "product_spec_price": [
+      4,
+      1787013517
+    ],
+    "recipe": [
+      24,
+      -576808569
+    ],
+    "restock_record": [
+      5,
+      1130817762
+    ],
+    "restock_request": [
+      8,
+      1720812471
+    ],
+    "spec": [
+      4,
+      187890
+    ],
+    "supplier": [
+      0,
+      null
+    ]
+  },
+  "after": {
+    "category": [
+      5,
+      15305558
+    ],
+    "employee": [
+      5,
+      400158905
+    ],
+    "inventory": [
+      22,
+      -649629847
+    ],
+    "inventory_log": [
+      51,
+      29540647
+    ],
+    "loss_record": [
+      8,
+      1349204868
+    ],
+    "material": [
+      22,
+      286247881
+    ],
+    "material_batch": [
+      12,
+      1203571802
+    ],
+    "material_supplier": [
+      0,
+      null
+    ],
+    "member": [
+      10,
+      210008187
+    ],
+    "option": [
+      16,
+      1130576775
+    ],
+    "order_item": [
+      73,
+      231838315
+    ],
+    "orders": [
+      44,
+      418659885
+    ],
+    "product": [
+      11,
+      -1969240227
+    ],
+    "product_spec_price": [
+      4,
+      1787013517
+    ],
+    "recipe": [
+      24,
+      -576808569
+    ],
+    "restock_record": [
+      5,
+      1130817762
+    ],
+    "restock_request": [
+      8,
+      1720812471
+    ],
+    "spec": [
+      4,
+      187890
+    ],
+    "supplier": [
+      0,
+      null
+    ]
+  },
+  "unchanged": true
+}

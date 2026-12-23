@@ -1,0 +1,154 @@
+{
+  "changes": [
+    {
+      "material_code": "M020",
+      "material_name": "芋头泥",
+      "material_id": 28,
+      "before": "900.00",
+      "after": "0.00",
+      "delta": "-900.00"
+    },
+    {
+      "material_code": "M021",
+      "material_name": "椰椰雪糕",
+      "material_id": 29,
+      "before": "30.00",
+      "after": "0.00",
+      "delta": "-30.00"
+    }
+  ],
+  "current": [
+    {
+      "material_code": "M020",
+      "material_name": "芋头泥",
+      "quantity": "0.00",
+      "available_quantity": "0.00",
+      "stock_status": "缺货"
+    },
+    {
+      "material_code": "M021",
+      "material_name": "椰椰雪糕",
+      "quantity": "0.00",
+      "available_quantity": "0.00",
+      "stock_status": "缺货"
+    }
+  ],
+  "before": {
+    "inventory": {
+      "n": 22,
+      "hash": -263844259
+    },
+    "material_batch": {
+      "n": 17,
+      "hash": -2074744048
+    },
+    "inventory_log": {
+      "n": 55,
+      "hash": 1966692624
+    },
+    "category": {
+      "n": 5,
+      "hash": 15305558
+    },
+    "spec": {
+      "n": 4,
+      "hash": 187890
+    },
+    "material": {
+      "n": 22,
+      "hash": 1115407288
+    },
+    "product": {
+      "n": 11,
+      "hash": -1970942499
+    },
+    "option": {
+      "n": 17,
+      "hash": -1912334529
+    },
+    "product_spec_price": {
+      "n": 4,
+      "hash": 1787013517
+    },
+    "recipe": {
+      "n": 24,
+      "hash": -576808569
+    },
+    "member": {
+      "n": 10,
+      "hash": 210008187
+    },
+    "employee": {
+      "n": 5,
+      "hash": 400158905
+    },
+    "orders": {
+      "n": 42,
+      "hash": 1475759822
+    },
+    "order_item": {
+      "n": 71,
+      "hash": 2126666442
+    }
+  },
+  "after": {
+    "inventory": {
+      "n": 22,
+      "hash": -1241513709
+    },
+    "material_batch": {
+      "n": 17,
+      "hash": -2074744048
+    },
+    "inventory_log": {
+      "n": 57,
+      "hash": 590002007
+    },
+    "category": {
+      "n": 5,
+      "hash": 15305558
+    },
+    "spec": {
+      "n": 4,
+      "hash": 187890
+    },
+    "material": {
+      "n": 22,
+      "hash": 1115407288
+    },
+    "product": {
+      "n": 11,
+      "hash": -1970942499
+    },
+    "option": {
+      "n": 17,
+      "hash": -1912334529
+    },
+    "product_spec_price": {
+      "n": 4,
+      "hash": 1787013517
+    },
+    "recipe": {
+      "n": 24,
+      "hash": -576808569
+    },
+    "member": {
+      "n": 10,
+      "hash": 210008187
+    },
+    "employee": {
+      "n": 5,
+      "hash": 400158905
+    },
+    "orders": {
+      "n": 42,
+      "hash": 1475759822
+    },
+    "order_item": {
+      "n": 71,
+      "hash": 2126666442
+    }
+  },
+  "only_inventory_and_log_changed": true,
+  "restoration": "通过盘点调整增加原来的数量：M020芋头泥900克、M021椰椰雪糕30个。仅在没有后续库存变动时可按该原量恢复。"
+}

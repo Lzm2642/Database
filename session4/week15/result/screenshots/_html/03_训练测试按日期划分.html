@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>03_训练测试按日期划分</title><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #eef1f5; font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif;
+       color: #1b2430; -webkit-font-smoothing: antialiased; }
+.page { padding: 22px 26px 26px; width: 1280px; }
+.banner { background: #0f2a43; color: #e8f1fa; border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; }
+.banner .t1 { font-size: 19px; font-weight: 700; letter-spacing: .2px; }
+.banner .t2 { margin-top: 6px; font-size: 13px; color: #a9c4dc; line-height: 1.55; }
+.banner code { font-family: Consolas, "Cascadia Mono", monospace; color: #ffe9a8; }
+.kpis { display: flex; gap: 12px; margin-bottom: 16px; }
+.kpi { flex: 1; background: #fff; border: 1px solid #d3dbe4; border-radius: 10px; padding: 12px 14px; }
+.kpi .n { font-size: 24px; font-weight: 800; color: #0f2a43; font-family: Consolas, "Cascadia Mono", monospace; }
+.kpi .l { font-size: 12px; color: #5b6b7c; margin-top: 3px; }
+.kpi.ok .n { color: #146c33; }
+.pane { background: #fff; border: 1px solid #d3dbe4; border-radius: 10px; margin-bottom: 16px; overflow: hidden;
+        box-shadow: 0 1px 2px rgba(15,42,67,.06); }
+.pane .head { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px;
+              background: #f4f7fa; border-bottom: 1px solid #dde5ed; }
+.pane .head .who { font-size: 14px; font-weight: 700; color: #16324a; }
+.pane .head .db { font-size: 12px; color: #5b6b7c; font-family: Consolas, "Cascadia Mono", monospace; }
+table { border-collapse: collapse; margin: 12px 16px 16px; font-size: 12.5px; }
+th { background: #edf3f9; color: #16324a; text-align: left; padding: 6px 10px; border: 1px solid #c9d6e3; white-space: nowrap; }
+td { padding: 5px 10px; border: 1px solid #d7e0e9; font-family: Consolas, "Cascadia Mono", monospace; white-space: nowrap; }
+td.txt { font-family: "Microsoft YaHei UI", "Microsoft YaHei", sans-serif; white-space: normal; }
+tr:nth-child(even) td { background: #fafcfe; }
+.pass { color: #146c33; font-weight: 700; }
+.fail { color: #a01b1b; font-weight: 700; }
+.split { display: flex; margin: 14px 16px 6px; border-radius: 8px; overflow: hidden; border: 1px solid #c9d6e3; }
+.seg { padding: 14px 16px; color: #fff; }
+.seg .a { font-size: 15px; font-weight: 800; }
+.seg .b { font-size: 12px; margin-top: 4px; opacity: .95; font-family: Consolas, monospace; }
+.train { background: #2c6e49; width: 83.3%; }
+.test { background: #9c4a1a; width: 16.7%; }
+.meta { margin: 8px 16px 14px; font-size: 12px; color: #5b6b7c; line-height: 1.6; }
+.foot { margin-top: 4px; font-size: 12px; color: #5b6b7c; line-height: 1.6; }
+.note { margin: 10px 16px 14px; padding: 9px 12px; border-radius: 6px; background: #fff7e6; border: 1px solid #f0d9a8;
+        color: #7a5300; font-size: 12.5px; line-height: 1.6; }
+</style></head><body><div class="page"><div class="banner"><div class="t1">第 15 周 · 销量数据集构造 · 训练集 / 测试集按日期划分</div><div class="t2">数据库：<code>HeyTeaStoreDB_W15Test_a46886afc4df</code>（一次性测试库，执行后已删除）　|　实例：<code>lpc:.\SQLEXPRESS</code>　|　SQL Server 17.0.1000.7　|　输入模式：<code>upstream</code>　|　特征 SQL：<code>sql/feature_dataset.sql</code>　|　生成时间(UTC)：<code>2026-12-22T09:43:50Z</code></div></div><div class="split"><div class="seg train"><div class="a">训练集 train.csv · 75 天 · 750 行</div><div class="b">2026-09-14 ~ 2026-11-27</div></div><div class="seg test"><div class="a">测试集 · 15 天 · 150 行</div><div class="b">2026-11-28 ~ 2026-12-12</div></div></div><div class="meta">划分规则：按 sale_date 升序，前 75 天训练、最后 15 天测试（无随机）　|　MAX(train.sale_date) = 2026-11-27 &lt; MIN(test.sale_date) = 2026-11-28　|　max_train_lt_min_test = true</div><div class="pane"><div class="head"><span class="who">泄漏负例测试：随机拆分 / 未来日期进入训练集 / 顺序颠倒 / 日期重叠都必须报错</span><span class="db">结果 5/5</span></div><table><thead><tr><th>用例</th><th>期望</th><th>实际</th><th>结果</th></tr></thead><tbody><tr><td>正常按日期切分（前 75 天 / 后 15 天）</td><td class="txt">通过</td><td>通过</td><td class="txt pass">通过</td></tr><tr><td>随机拆分（shuffle 后前 75 天作 train）</td><td class="txt">报错</td><td>报错</td><td class="txt pass">通过</td></tr><tr><td>测试集最晚一天混入训练集（未来日期泄漏）</td><td class="txt">报错</td><td>报错</td><td class="txt pass">通过</td></tr><tr><td>train 与 test 顺序颠倒</td><td class="txt">报错</td><td>报错</td><td class="txt pass">通过</td></tr><tr><td>train 与 test 存在日期重叠</td><td class="txt">报错</td><td>报错</td><td class="txt pass">通过</td></tr></tbody></table></div><div class="foot">调用 build_dataset.assert_no_leakage：先检查日期重叠，再检查 MAX(train) &lt; MIN(test)；正常按日期切分必须通过，其余负例必须抛 ValueError。</div></div></body></html>

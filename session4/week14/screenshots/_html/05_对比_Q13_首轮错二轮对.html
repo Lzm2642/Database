@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>05_对比_Q13_首轮错二轮对</title><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #eef1f5; font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif;
+       color: #1b2430; -webkit-font-smoothing: antialiased; }
+.page { padding: 22px 26px 26px; width: 1280px; }
+.banner { background: #0f2a43; color: #e8f1fa; border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; }
+.banner .t1 { font-size: 19px; font-weight: 700; letter-spacing: .2px; }
+.banner .t2 { margin-top: 6px; font-size: 13px; color: #a9c4dc; }
+.banner code { font-family: Consolas, "Cascadia Mono", monospace; color: #ffe9a8; }
+.pane { background: #ffffff; border: 1px solid #d3dbe4; border-radius: 10px; margin-bottom: 16px; overflow: hidden;
+        box-shadow: 0 1px 2px rgba(15,42,67,.06); }
+.pane .head { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px;
+              background: #f4f7fa; border-bottom: 1px solid #dde5ed; }
+.pane .head .who { font-size: 14px; font-weight: 700; color: #16324a; }
+.pane .head .db { font-size: 12px; color: #5b6b7c; font-family: Consolas, "Cascadia Mono", monospace; }
+.sql { margin: 0; padding: 12px 16px; background: #fbfcfe; font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+       font-size: 13.5px; line-height: 1.5; color: #10263a; white-space: pre-wrap; word-break: break-word;
+       border-bottom: 1px solid #e3e9ef; }
+.status { padding: 8px 14px; font-size: 13px; font-weight: 700; }
+.ok { background: #e8f6ec; color: #146c33; border-bottom: 1px solid #cfe9d6; }
+.bad { background: #fdecec; color: #a01b1b; border-bottom: 1px solid #f3c9c9; }
+.err { margin: 12px 16px 14px; padding: 10px 12px; border-radius: 6px; background: #fff3f3; border: 1px solid #efc4c4;
+       color: #8f1717; font-family: Consolas, "Cascadia Mono", monospace; font-size: 13px; white-space: pre-wrap; }
+table { border-collapse: collapse; margin: 12px 16px 16px; font-size: 13px; }
+th { background: #edf3f9; color: #16324a; text-align: left; padding: 6px 12px; border: 1px solid #c9d6e3; white-space: nowrap; }
+td { padding: 5px 12px; border: 1px solid #d7e0e9; font-family: Consolas, "Cascadia Mono", monospace; white-space: nowrap; }
+tr:nth-child(even) td { background: #fafcfe; }
+td.null { color: #8a97a6; font-style: italic; }
+.meta { margin: 10px 16px 14px; font-size: 12px; color: #5b6b7c; }
+.foot { margin-top: 4px; font-size: 12px; color: #5b6b7c; line-height: 1.6; }
+.judge { display: inline-block; margin: 10px 16px 0; padding: 4px 10px; border-radius: 12px; font-size: 12.5px; font-weight: 700; }
+.judge.ok { background: #e2f4e8; color: #146c33; border: 1px solid #bfe3ca; }
+.judge.bad { background: #fdecec; color: #a01b1b; border: 1px solid #f0c4c4; }
+</style></head><body><div class="page"><div class="banner"><div class="t1">第 14 周 · 自然语言转 SQL · 测试库实际执行记录</div><div class="t2">数据库：<code>HeyTeaStoreDB_W2Test_41b915a8880a</code>（一次性测试库，执行后已删除）　|　实例：<code>lpc:.\SQLEXPRESS</code>　|　Microsoft SQL Server 2025 (RTM) - 17.0.1000.7 (X64)　|　排序规则 Chinese_PRC_CI_AS　|　执行时间(UTC) 2026-12-16T06:38:55Z　|　只读用户 + 结束回滚</div></div><div class="pane"><div class="head"><span class="who">首轮 · 模型原文 · Q13</span><span class="db">数据库 HeyTeaStoreDB_W2Test_41b915a8880a @ Microsoft SQL Server 2025</span></div><pre class="sql">```sql
+SELECT
+    CASE
+        WHEN orders.source = '到店' THEN FORMAT(SUM(orders.amount) / COUNT(DISTINCT orders.order_id), '0.00')
+        ELSE FORMAT(SUM(orders.amount) / COUNT(DISTINCT orders.order_id), '0.00')
+    END AS AverageAmount
+FROM
+    orders
+WHERE
+    orders.status = '已完成'
+GROUP BY
+    CASE
+        WHEN orders.source = '到店' THEN '到店'
+        ELSE '外卖'
+    END
+```</pre><div class="status bad">✗ 执行失败 · 错误号 102 · SQLSTATE 42000</div><div class="err">[42000] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]“`”附近有语法错误。 (102) (SQLExecDirectW); [42000] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]“`”附近有语法错误。 (102)</div><div class="judge bad">✗ 首轮 Q13：未通过 · SQL Server 语法错误（102）</div><div class="meta">题目：分别计算已完成订单中到店和外卖的平均实收金额，并保留两位小数。</div></div><div class="pane"><div class="head"><span class="who">第二轮 · 模型原文 · Q13</span><span class="db">数据库 HeyTeaStoreDB_W2Test_41b915a8880a @ Microsoft SQL Server 2025</span></div><pre class="sql">-- 计算已完成订单中到店和外卖的平均实收金额
+SELECT
+    CASE
+        WHEN orders.source = '到店' THEN CAST(AVG(orders.amount) AS decimal(18,2))
+        ELSE NULL
+    END AS 店到平均实收金额,
+    CASE
+        WHEN orders.source = '外卖' THEN CAST(AVG(orders.amount) AS decimal(18,2))
+        ELSE NULL
+    END AS 外卖平均实收金额
+FROM
+    orders
+LEFT JOIN
+    member ON orders.member_id = member.member_id
+WHERE
+    orders.status = '已完成'
+GROUP BY
+    orders.source</pre><div class="status ok">✓ 执行成功 · 返回 2 行</div><table><thead><tr><th>店到平均实收金额</th><th>外卖平均实收金额</th></tr></thead><tbody><tr><td>64.08</td><td class="null">NULL</td></tr><tr><td class="null">NULL</td><td>62.78</td></tr></tbody></table><div class="judge bad">✗ 第二轮 Q13：通过（列名“店到”为笔误）</div><div class="meta">题目：分别计算已完成订单中到店和外卖的平均实收金额，并保留两位小数。</div></div><div class="pane"><div class="head"><span class="who">参考 SQL（expected_checks.sql） · Q13</span><span class="db">数据库 HeyTeaStoreDB_W2Test_41b915a8880a @ Microsoft SQL Server 2025</span></div><pre class="sql">SELECT o.source,COUNT(*) AS order_count,CAST(AVG(o.amount) AS DECIMAL(10,2)) AS avg_amount FROM dbo.orders o WHERE o.status=N'已完成' GROUP BY o.source ORDER BY o.source;</pre><div class="status ok">✓ 执行成功 · 返回 2 行</div><table><thead><tr><th>source</th><th>order_count</th><th>avg_amount</th></tr></thead><tbody><tr><td>到店</td><td>26</td><td>64.08</td></tr><tr><td>外卖</td><td>9</td><td>62.78</td></tr></tbody></table><div class="judge ok">✓ 正确结果：到店 64.08、外卖 62.78</div><div class="meta">题目：分别计算已完成订单中到店和外卖的平均实收金额，并保留两位小数。</div></div><div class="foot">说明：“首轮错、二轮对”对比：二轮去掉围栏、按 source 分组求均值。以上 SQL 均为模型原文（未改写），在测试库以只读用户实际执行；参考 SQL 来自 expected_checks.sql。截图由 tools/make_screenshots.py 依据 execution-evidence.json 生成。</div></div></body></html>

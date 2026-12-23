@@ -1,0 +1,8 @@
+{
+  "required_materials": 20,
+  "missing": [],
+  "broken_active_links": [],
+  "sql_text_in_services_or_routes": [],
+  "stage3_object_dependencies": [],
+  "passed": true
+}

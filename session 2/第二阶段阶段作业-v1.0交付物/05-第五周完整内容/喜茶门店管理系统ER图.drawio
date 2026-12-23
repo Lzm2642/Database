@@ -1,0 +1,201 @@
+<mxfile host="app.diagrams.net" agent="opencode">
+  <diagram id="heytstore-er" name="喜茶门店管理系统 ER 图">
+    <mxGraphModel dx="3527" dy="15488" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontStyle=1;" value="模拟喜茶门店经营管理系统 ER 图（v0.1 反推 · 第五周）" vertex="1">
+          <mxGeometry height="40" width="700" x="520" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="text;html=1;strokeColor=#666666;fillColor=#FFF7E6;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;" value="图例：  蓝=强实体   红=弱实体   橘=关联实体(M:N)   绿=1:1 附属实体&#xa;实线=总参与   虚线=可空外码(可选参与)   1:N(≥1)=业务规则(DB 未强制)&#xa;PK=主标识； 业务标识=候选/复合候选； 关联实体=中间表落地" vertex="1">
+          <mxGeometry height="90" width="860" x="60" y="1500" as="geometry" />
+        </mxCell>
+        <mxCell id="vcat" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="商品分类&#xa;(category)&#xa;PK: category_id&#xa;category_name" vertex="1">
+          <mxGeometry height="70" width="180" x="80" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="vspec" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="规格维度&#xa;(spec)&#xa;PK: spec_id&#xa;spec_name" vertex="1">
+          <mxGeometry height="70" width="180" x="360" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="vmat" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="原材料&#xa;(material)&#xa;PK: material_id&#xa;material_code&#xa;material_name/unit/cost" vertex="1">
+          <mxGeometry height="100" width="180" x="920" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="vprod" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="商品&#xa;(product)&#xa;PK: product_id&#xa;product_code&#xa;product_name/price/status" vertex="1">
+          <mxGeometry height="100" width="180" x="80" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="vopt" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;" value="规格选项 [弱]&#xa;(option)&#xa;PK: option_id&#xa;业务标识: (spec_id, option_name)&#xa;option_name/price_adjust" vertex="1">
+          <mxGeometry height="100" width="180" x="680" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="vmem" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="会员&#xa;(member)&#xa;PK: member_id&#xa;候选: phone&#xa;member_name/points" vertex="1">
+          <mxGeometry height="90" width="180" x="360" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="vemp" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="员工&#xa;(employee)&#xa;PK: employee_id&#xa;候选: employee_code / phone&#xa;employee_name/role" vertex="1">
+          <mxGeometry height="90" width="180" x="920" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="vrq" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="补货申请&#xa;(restock_request)&#xa;PK: request_id&#xa;status/quantity/apply_time" vertex="1">
+          <mxGeometry height="90" width="180" x="1200" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="vord" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="订单&#xa;(orders)&#xa;PK: order_id&#xa;候选: order_no&#xa;source/status/amount" vertex="1">
+          <mxGeometry height="90" width="180" x="640" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="voi" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;" value="订单明细 [关联]&#xa;(order_item)&#xa;PK: order_item_id&#xa;quantity/unit_price/customization" vertex="1">
+          <mxGeometry height="90" width="180" x="920" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="vrecipe" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;" value="商品配方 [关联]&#xa;(recipe)&#xa;PK: recipe_id&#xa;业务标识: (product_id, material_id)&#xa;quantity(用量)" vertex="1">
+          <mxGeometry height="90" width="180" x="640" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="vpsp" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;" value="商品规格定价 [关联]&#xa;(product_spec_price)&#xa;PK: price_id&#xa;业务标识: (product_id, option_id)&#xa;price_adjust" vertex="1">
+          <mxGeometry height="90" width="180" x="400" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="vinv" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;" value="库存 [1:1]&#xa;(inventory)&#xa;PK: material_id (兼外码)&#xa;quantity/safety_stock/storage_location" vertex="1">
+          <mxGeometry height="90" width="200" x="1480" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="vinvlog" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="库存流水&#xa;(inventory_log)&#xa;PK: log_id&#xa;change_type/quantity/change_time&#xa;order_id (预扣/恢复必填)" vertex="1">
+          <mxGeometry height="110" width="200" x="1480" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="vloss" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="损耗报损&#xa;(loss_record)&#xa;PK: loss_id&#xa;loss_type/quantity/loss_amount&#xa;handler_id; approver_id(可空≠handler)" vertex="1">
+          <mxGeometry height="110" width="200" x="1760" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="vrrec" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="补货入库记录&#xa;(restock_record)&#xa;PK: record_id&#xa;quantity/in_time" vertex="1">
+          <mxGeometry height="90" width="200" x="1200" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="vbatch" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="原料批次&#xa;(material_batch)&#xa;PK: batch_id&#xa;候选: batch_no&#xa;remaining_quantity/expire_time" vertex="1">
+          <mxGeometry height="90" width="200" x="1760" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="vcat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" target="vprod" value="1:N 分类">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="vspec" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="vopt" value="1:N 维度→选项">
+          <mxGeometry relative="1" y="-18" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="vprod" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;startFill=0;endArrow=ERmany;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="vpsp" value="M:N 规格加价">
+          <mxGeometry relative="1" y="-16" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="vopt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;startFill=0;endArrow=ERmany;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="vpsp" value="M:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="vprod" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;startFill=0;endArrow=ERmany;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="vrecipe" value="M:N 配方">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="vmat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;startFill=0;endArrow=ERmany;endFill=0;exitX=0;exitY=0.4;entryX=1;entryY=0.5;" target="vrecipe" value="M:N 用料">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="vmat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERone;endFill=0;exitX=0.6;exitY=0;entryX=0;entryY=0.5;" target="vinv" value="1:1 当前量">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="vmat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;exitX=1;exitY=0;entryX=0.5;entryY=0;" target="vbatch" value="1:N 批次">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1100" y="60" />
+              <mxPoint x="1860" y="60" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="vmat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" target="vrq" value="1:N 补货申请">
+          <mxGeometry relative="1" y="22" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="vmat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="vrrec" value="1:N 到货">
+          <mxGeometry relative="1" y="40" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="vmat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;exitX=0;exitY=0.75;entryX=0;entryY=0.3;" target="vloss" value="1:N 报损">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="900" y="900" />
+              <mxPoint x="1700" y="900" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="vbatch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="vloss" value="0..1:N 批次报损(可空)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="vbatch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;exitX=0.2;exitY=1;entryX=1;entryY=0.5;" target="vinvlog" value="0..1:N 批次流水(可空)">
+          <mxGeometry relative="1" x="-40" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="vinv" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="vinvlog" value="1:N 库存流水">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="vmem" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="vord" value="0..1:N 下单(散客可空)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="vord" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontColor=#B85450;" target="voi" value="1:N (≥1 明细 业务,DB未强制)">
+          <mxGeometry relative="1" y="70" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="voi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitX=0.5;exitY=1;entryX=0.15;entryY=1;" target="vprod" value="N:1 商品">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1010" y="1240" />
+              <mxPoint x="107" y="1240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="vemp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;exitX=1;exitY=0.2;entryX=0;entryY=0.9;" target="vrq" value="1:N 申请人">
+          <mxGeometry relative="1" y="-14" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="vemp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;exitX=0.7;exitY=0;entryX=0.8;entryY=1;" target="vrq" value="0..1:N 审核人(待审核可空)">
+          <mxGeometry relative="1" y="14" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1046" y="530" />
+              <mxPoint x="1344" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="1" source="vemp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;exitX=1;exitY=0.8;entryX=0;entryY=0.5;" target="vrrec" value="1:N 经手人">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" edge="1" parent="1" source="vemp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;exitX=0.9;exitY=1;entryX=0;entryY=0.7;" target="vloss" value="1:N 经办人">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1140" y="780" />
+              <mxPoint x="1140" y="1120" />
+              <mxPoint x="1700" y="1120" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e22" edge="1" parent="1" source="vemp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;exitX=1;exitY=1;entryX=0.5;entryY=1;" target="vloss" value="0..1:N 审批人(可空≠经办)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1120" y="780" />
+              <mxPoint x="1120" y="1180" />
+              <mxPoint x="1860" y="1180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e23" edge="1" parent="1" source="vemp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;exitX=0.4;exitY=1;entryX=0.3;entryY=1;" target="vinvlog" value="0..1:N 操作(自动流水可空)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="992" y="830" />
+              <mxPoint x="1540" y="830" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e24" edge="1" parent="1" source="vord" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;exitX=0.9;exitY=1;entryX=0.5;entryY=1;" target="vinvlog" value="0..1:N 预扣/恢复(必挂单)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="802" y="1080" />
+              <mxPoint x="1580" y="1080" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e25" edge="1" parent="1" source="vrq" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="vrrec" value="1:N 到货">
+          <mxGeometry relative="1" y="-16" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

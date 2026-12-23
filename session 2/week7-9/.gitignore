@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.env
+.venv/
+.venv*/
+.runtime/
+.audit-source-*/
+.pytest_cache/
+.preview-stop
+logs/
+*.bak

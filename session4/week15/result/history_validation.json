@@ -1,0 +1,76 @@
+{
+  "database": "HeyTeaStoreDB_W15_ab0fb762f27f",
+  "version": "W15-v1.0",
+  "seed": 2026,
+  "time_utc": "2026-12-21T13:59:39.351197+00:00",
+  "files": {
+    "history_product.csv": {
+      "rows": 10,
+      "sha256": "1b3581e9f404c2b04a7c7222fef74fd1832b84f578f8603132f0eb0365087d0e"
+    },
+    "history_orders.csv": {
+      "rows": 4816,
+      "sha256": "4777284d777f96ec095e1bbb56d9e79b70a833842a864f9bf08fdd76e396af36"
+    },
+    "history_order_items.csv": {
+      "rows": 7184,
+      "sha256": "33ffe7edc1d7a966e19fcd84364738ce2ad5280ab095da55562cbc4b78ac4131"
+    },
+    "history_inventory.csv": {
+      "rows": 1980,
+      "sha256": "17f18aa352785bd1bb218d584f6c867f0d13d7b0b58e19b2d3b70683a201d160"
+    }
+  },
+  "feature_sql_sha256": "337af6d74a90af65e19270f7075cbae7a6480a985b89ddd3e920d8d87c66c251",
+  "loads": [
+    {
+      "rows": 900,
+      "zero_days": 30,
+      "cancelled_only_days": 2,
+      "total_cups": 7327,
+      "cancelled_cups": 322,
+      "completed_sales": "204288.00",
+      "days": {
+        "工作日": 59,
+        "周末": 23,
+        "节假日": 8
+      },
+      "daily_avg_cups": {
+        "工作日": 69.9,
+        "周末": 93.83,
+        "节假日": 130.63
+      },
+      "train_rows": 750,
+      "test_rows": 150,
+      "statuses": {
+        "已完成": 4607,
+        "已取消": 209
+      }
+    },
+    {
+      "rows": 900,
+      "zero_days": 30,
+      "cancelled_only_days": 2,
+      "total_cups": 7327,
+      "cancelled_cups": 322,
+      "completed_sales": "204288.00",
+      "days": {
+        "工作日": 59,
+        "周末": 23,
+        "节假日": 8
+      },
+      "daily_avg_cups": {
+        "工作日": 69.9,
+        "周末": 93.83,
+        "节假日": 130.63
+      },
+      "train_rows": 750,
+      "test_rows": 150,
+      "statuses": {
+        "已完成": 4607,
+        "已取消": 209
+      }
+    }
+  ],
+  "retained": false
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>02_首轮_Q08_INNER_JOIN漏掉非会员订单</title><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #eef1f5; font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif;
+       color: #1b2430; -webkit-font-smoothing: antialiased; }
+.page { padding: 22px 26px 26px; width: 1280px; }
+.banner { background: #0f2a43; color: #e8f1fa; border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; }
+.banner .t1 { font-size: 19px; font-weight: 700; letter-spacing: .2px; }
+.banner .t2 { margin-top: 6px; font-size: 13px; color: #a9c4dc; }
+.banner code { font-family: Consolas, "Cascadia Mono", monospace; color: #ffe9a8; }
+.pane { background: #ffffff; border: 1px solid #d3dbe4; border-radius: 10px; margin-bottom: 16px; overflow: hidden;
+        box-shadow: 0 1px 2px rgba(15,42,67,.06); }
+.pane .head { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px;
+              background: #f4f7fa; border-bottom: 1px solid #dde5ed; }
+.pane .head .who { font-size: 14px; font-weight: 700; color: #16324a; }
+.pane .head .db { font-size: 12px; color: #5b6b7c; font-family: Consolas, "Cascadia Mono", monospace; }
+.sql { margin: 0; padding: 12px 16px; background: #fbfcfe; font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+       font-size: 13.5px; line-height: 1.5; color: #10263a; white-space: pre-wrap; word-break: break-word;
+       border-bottom: 1px solid #e3e9ef; }
+.status { padding: 8px 14px; font-size: 13px; font-weight: 700; }
+.ok { background: #e8f6ec; color: #146c33; border-bottom: 1px solid #cfe9d6; }
+.bad { background: #fdecec; color: #a01b1b; border-bottom: 1px solid #f3c9c9; }
+.err { margin: 12px 16px 14px; padding: 10px 12px; border-radius: 6px; background: #fff3f3; border: 1px solid #efc4c4;
+       color: #8f1717; font-family: Consolas, "Cascadia Mono", monospace; font-size: 13px; white-space: pre-wrap; }
+table { border-collapse: collapse; margin: 12px 16px 16px; font-size: 13px; }
+th { background: #edf3f9; color: #16324a; text-align: left; padding: 6px 12px; border: 1px solid #c9d6e3; white-space: nowrap; }
+td { padding: 5px 12px; border: 1px solid #d7e0e9; font-family: Consolas, "Cascadia Mono", monospace; white-space: nowrap; }
+tr:nth-child(even) td { background: #fafcfe; }
+td.null { color: #8a97a6; font-style: italic; }
+.meta { margin: 10px 16px 14px; font-size: 12px; color: #5b6b7c; }
+.foot { margin-top: 4px; font-size: 12px; color: #5b6b7c; line-height: 1.6; }
+.judge { display: inline-block; margin: 10px 16px 0; padding: 4px 10px; border-radius: 12px; font-size: 12.5px; font-weight: 700; }
+.judge.ok { background: #e2f4e8; color: #146c33; border: 1px solid #bfe3ca; }
+.judge.bad { background: #fdecec; color: #a01b1b; border: 1px solid #f0c4c4; }
+</style></head><body><div class="page"><div class="banner"><div class="t1">第 14 周 · 自然语言转 SQL · 测试库实际执行记录</div><div class="t2">数据库：<code>HeyTeaStoreDB_W2Test_41b915a8880a</code>（一次性测试库，执行后已删除）　|　实例：<code>lpc:.\SQLEXPRESS</code>　|　Microsoft SQL Server 2025 (RTM) - 17.0.1000.7 (X64)　|　排序规则 Chinese_PRC_CI_AS　|　执行时间(UTC) 2026-12-16T06:38:55Z　|　只读用户 + 结束回滚</div></div><div class="pane"><div class="head"><span class="who">首轮 · 模型原文 · Q08</span><span class="db">数据库 HeyTeaStoreDB_W2Test_41b915a8880a @ Microsoft SQL Server 2025</span></div><pre class="sql">-- 查询已完成订单中实收金额最高的5笔订单
+SELECT TOP 5
+    o.order_no AS 订单号,
+    o.amount AS 实收金额,
+    m.member_name AS 会员姓名,
+    o.order_time AS 下单时间
+FROM
+    orders o
+JOIN
+    member m ON o.member_id = m.member_id
+WHERE
+    o.status = '已完成'
+ORDER BY
+    o.amount DESC</pre><div class="status ok">✓ 执行成功 · 返回 5 行</div><table><thead><tr><th>订单号</th><th>实收金额</th><th>会员姓名</th><th>下单时间</th></tr></thead><tbody><tr><td>20260925001</td><td>149.00</td><td>孙七</td><td>2026-09-25 09:08:00</td></tr><tr><td>20260909001</td><td>105.00</td><td>郑十</td><td>2026-09-09 12:41:00</td></tr><tr><td>20260912003</td><td>102.00</td><td>郑十</td><td>2026-09-12 17:20:00</td></tr><tr><td>20260914001</td><td>101.00</td><td>张三</td><td>2026-09-14 15:46:00</td></tr><tr><td>20260926002</td><td>91.00</td><td>孙七</td><td>2026-09-26 17:05:00</td></tr></tbody></table><div class="judge bad">✗ 首轮 Q08：未通过 · 连接条件错误（漏非会员订单）</div><div class="meta">题目：列出已完成订单中实收金额最高的5笔订单，显示订单号、实收金额、会员姓名和下单时间。</div></div><div class="pane"><div class="head"><span class="who">参考 SQL（expected_checks.sql） · Q08</span><span class="db">数据库 HeyTeaStoreDB_W2Test_41b915a8880a @ Microsoft SQL Server 2025</span></div><pre class="sql">SELECT TOP 5 o.order_no,o.amount,m.member_name,o.order_time FROM dbo.orders o LEFT JOIN dbo.member m ON m.member_id=o.member_id WHERE o.status=N'已完成' ORDER BY o.amount DESC,o.order_no;</pre><div class="status ok">✓ 执行成功 · 返回 5 行</div><table><thead><tr><th>order_no</th><th>amount</th><th>member_name</th><th>order_time</th></tr></thead><tbody><tr><td>20260925001</td><td>149.00</td><td>孙七</td><td>2026-09-25 09:08:00</td></tr><tr><td>20260918001</td><td>134.00</td><td class="null">NULL</td><td>2026-09-18 10:58:00</td></tr><tr><td>20260912001</td><td>122.00</td><td class="null">NULL</td><td>2026-09-12 17:06:00</td></tr><tr><td>20260922001</td><td>121.00</td><td class="null">NULL</td><td>2026-09-22 15:31:00</td></tr><tr><td>20260909001</td><td>105.00</td><td>郑十</td><td>2026-09-09 12:41:00</td></tr></tbody></table><div class="judge ok">✓ 正确结果：会员列为空的行保留</div><div class="meta">题目：列出已完成订单中实收金额最高的5笔订单，显示订单号、实收金额、会员姓名和下单时间。</div></div><div class="foot">说明：首轮代表性业务错误：INNER JOIN member 把会员为空的 3 笔高额订单滤掉。以上 SQL 均为模型原文（未改写），在测试库以只读用户实际执行；参考 SQL 来自 expected_checks.sql。截图由 tools/make_screenshots.py 依据 execution-evidence.json 生成。</div></div></body></html>

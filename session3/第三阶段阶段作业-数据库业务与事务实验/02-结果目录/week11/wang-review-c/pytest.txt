@@ -1,0 +1,4 @@
+........................................................................ [ 91%]
+.......                                                                  [100%]
+- generated xml file: E:\Desktop\数据库\实验\session3\week11\result\wang-review-c\pytest.xml -
+79 passed in 242.52s (0:04:02)

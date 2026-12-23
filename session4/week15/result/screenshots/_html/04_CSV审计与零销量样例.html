@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>04_CSV审计与零销量样例</title><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #eef1f5; font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif;
+       color: #1b2430; -webkit-font-smoothing: antialiased; }
+.page { padding: 22px 26px 26px; width: 1280px; }
+.banner { background: #0f2a43; color: #e8f1fa; border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; }
+.banner .t1 { font-size: 19px; font-weight: 700; letter-spacing: .2px; }
+.banner .t2 { margin-top: 6px; font-size: 13px; color: #a9c4dc; line-height: 1.55; }
+.banner code { font-family: Consolas, "Cascadia Mono", monospace; color: #ffe9a8; }
+.kpis { display: flex; gap: 12px; margin-bottom: 16px; }
+.kpi { flex: 1; background: #fff; border: 1px solid #d3dbe4; border-radius: 10px; padding: 12px 14px; }
+.kpi .n { font-size: 24px; font-weight: 800; color: #0f2a43; font-family: Consolas, "Cascadia Mono", monospace; }
+.kpi .l { font-size: 12px; color: #5b6b7c; margin-top: 3px; }
+.kpi.ok .n { color: #146c33; }
+.pane { background: #fff; border: 1px solid #d3dbe4; border-radius: 10px; margin-bottom: 16px; overflow: hidden;
+        box-shadow: 0 1px 2px rgba(15,42,67,.06); }
+.pane .head { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px;
+              background: #f4f7fa; border-bottom: 1px solid #dde5ed; }
+.pane .head .who { font-size: 14px; font-weight: 700; color: #16324a; }
+.pane .head .db { font-size: 12px; color: #5b6b7c; font-family: Consolas, "Cascadia Mono", monospace; }
+table { border-collapse: collapse; margin: 12px 16px 16px; font-size: 12.5px; }
+th { background: #edf3f9; color: #16324a; text-align: left; padding: 6px 10px; border: 1px solid #c9d6e3; white-space: nowrap; }
+td { padding: 5px 10px; border: 1px solid #d7e0e9; font-family: Consolas, "Cascadia Mono", monospace; white-space: nowrap; }
+td.txt { font-family: "Microsoft YaHei UI", "Microsoft YaHei", sans-serif; white-space: normal; }
+tr:nth-child(even) td { background: #fafcfe; }
+.pass { color: #146c33; font-weight: 700; }
+.fail { color: #a01b1b; font-weight: 700; }
+.split { display: flex; margin: 14px 16px 6px; border-radius: 8px; overflow: hidden; border: 1px solid #c9d6e3; }
+.seg { padding: 14px 16px; color: #fff; }
+.seg .a { font-size: 15px; font-weight: 800; }
+.seg .b { font-size: 12px; margin-top: 4px; opacity: .95; font-family: Consolas, monospace; }
+.train { background: #2c6e49; width: 83.3%; }
+.test { background: #9c4a1a; width: 16.7%; }
+.meta { margin: 8px 16px 14px; font-size: 12px; color: #5b6b7c; line-height: 1.6; }
+.foot { margin-top: 4px; font-size: 12px; color: #5b6b7c; line-height: 1.6; }
+.note { margin: 10px 16px 14px; padding: 9px 12px; border-radius: 6px; background: #fff7e6; border: 1px solid #f0d9a8;
+        color: #7a5300; font-size: 12.5px; line-height: 1.6; }
+</style></head><body><div class="page"><div class="banner"><div class="t1">第 15 周 · 销量数据集构造 · CSV 审计与零销量补 0 样例</div><div class="t2">数据库：<code>HeyTeaStoreDB_W15Test_a46886afc4df</code>（一次性测试库，执行后已删除）　|　实例：<code>lpc:.\SQLEXPRESS</code>　|　SQL Server 17.0.1000.7　|　输入模式：<code>upstream</code>　|　特征 SQL：<code>sql/feature_dataset.sql</code>　|　生成时间(UTC)：<code>2026-12-22T09:43:50Z</code></div></div><div class="pane"><div class="head"><span class="who">导出文件审计 P01—P10（不依赖数据库）</span><span class="db">10/10 通过</span></div><table><thead><tr><th>编号</th><th>检查项</th><th>实际</th><th>结果</th></tr></thead><tbody><tr><td>P01</td><td class="txt">三个 CSV 表头均为 12 列且顺序一致</td><td>feature=12 列，train=12 列，test=12 列</td><td class="txt pass">通过</td></tr><tr><td>P02</td><td class="txt">行数：feature=900，train=750，test=150</td><td>900 / 750 / 150</td><td class="txt pass">通过</td></tr><tr><td>P03</td><td class="txt">训练集 75 个日期、测试集 15 个日期</td><td>75 / 15</td><td class="txt pass">通过</td></tr><tr><td>P04</td><td class="txt">MAX(train.sale_date) &lt; MIN(test.sale_date)</td><td>2026-11-27 &lt; 2026-11-28</td><td class="txt pass">通过</td></tr><tr><td>P05</td><td class="txt">train 与 test 日期无交集、无交叉</td><td>交集=0</td><td class="txt pass">通过</td></tr><tr><td>P06</td><td class="txt">train 与 test 并集等于全部 90 个日期且无遗漏</td><td>并集=90</td><td class="txt pass">通过</td></tr><tr><td>P07</td><td class="txt">train ∪ test 逐行等于 feature_dataset（不重不漏）</td><td>行数 750+150=900，feature=900</td><td class="txt pass">通过</td></tr><tr><td>P08</td><td class="txt">test 为日期最晚的 15 天连续区间</td><td>2026-11-28 ~ 2026-12-12</td><td class="txt pass">通过</td></tr><tr><td>P09</td><td class="txt">train 为日期最早的 75 天连续区间</td><td>2026-09-14 ~ 2026-11-27</td><td class="txt pass">通过</td></tr><tr><td>P10</td><td class="txt">三个 CSV 的 sha256 与 export-manifest.json 一致</td><td>feature_dataset.csv=一致；train.csv=一致；test.csv=一致</td><td class="txt pass">通过</td></tr></tbody></table></div><div class="pane"><div class="head"><span class="who">零销量行样例（sales_qty = 0 的行仍保留在数据集中）</span><span class="db">共 30 行</span></div><table><thead><tr><th>sale_date</th><th>product_code</th><th>product_name</th><th>price</th><th>sales_qty</th><th>order_count</th><th>sales_amount</th><th>is_weekend</th><th>is_holiday</th><th>holiday_name</th></tr></thead><tbody><tr><td>2026-09-14</td><td class="txt">P010</td><td>三倍厚抹</td><td>28.00</td><td>0</td><td>0</td><td>0.00</td><td>0</td><td>0</td><td></td></tr><tr><td>2026-09-17</td><td class="txt">P006</td><td>芝芝金凤茶王</td><td>27.00</td><td>0</td><td>0</td><td>0.00</td><td>0</td><td>0</td><td></td></tr><tr><td>2026-09-17</td><td class="txt">P008</td><td>茉莉初雪</td><td>18.00</td><td>0</td><td>0</td><td>0.00</td><td>0</td><td>0</td><td></td></tr></tbody></table></div><div class="pane"><div class="head"><span class="who">节假日行样例（is_holiday = 1，holiday_name 非空）</span><span class="db">手工映射：中秋节 1 天 + 国庆节 7 天</span></div><table><thead><tr><th>sale_date</th><th>product_code</th><th>product_name</th><th>price</th><th>sales_qty</th><th>order_count</th><th>sales_amount</th><th>is_weekend</th><th>is_holiday</th><th>holiday_name</th></tr></thead><tbody><tr><td>2026-09-25</td><td class="txt">P001</td><td>芝芝莓莓</td><td>32.00</td><td>21</td><td>19</td><td>672.00</td><td>0</td><td>1</td><td>中秋节</td></tr><tr><td>2026-09-25</td><td class="txt">P002</td><td>多肉葡萄</td><td>29.00</td><td>26</td><td>23</td><td>754.00</td><td>0</td><td>1</td><td>中秋节</td></tr><tr><td>2026-09-25</td><td class="txt">P003</td><td>多肉芒芒甘露</td><td>32.00</td><td>10</td><td>8</td><td>320.00</td><td>0</td><td>1</td><td>中秋节</td></tr></tbody></table></div><div class="note">本次输入模式为 upstream：历史数据来自 data/history_*.csv，特征 SQL 来自 sql/feature_dataset.sql。</div></div></body></html>
